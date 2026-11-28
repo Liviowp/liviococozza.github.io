@@ -1722,3 +1722,91 @@ header.site-nav .aquatic-shortcut {
   header.site-nav nav ul.nav-links .nav-link { font-size:10px !important; }
   header.site-nav .aquatic-shortcut { font-size:8.8px !important; padding:4px 5px !important; }
 }
+
+
+/* DESKTOP APP NAV ITEM + BRAND WAVE — isolated to wide desktop screens */
+@media (min-width: 1101px) {
+  /* Make room for the app link by tightening the brand-to-navigation spacing. */
+  header.site-nav .nav-content {
+    gap: 1rem !important;
+  }
+  header.site-nav .brand-name {
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+  }
+  header.site-nav .brand-name .brand-logo {
+    width: clamp(132px, 13vw, 165px) !important;
+    max-width: none !important;
+  }
+  header.site-nav .brand-name .brand-name-text {
+    margin-left: -25px !important;
+    font-size: clamp(2rem, 2.7vw, 2.75rem) !important;
+  }
+  header.site-nav .nav-stack {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    align-items: flex-end !important;
+  }
+  header.site-nav .nav-stack nav {
+    width: 100% !important;
+    margin-left: 0 !important;
+  }
+  header.site-nav .nav-links {
+    justify-content: flex-end !important;
+    gap: clamp(.72rem, 1.28vw, 1.35rem) !important;
+  }
+  header.site-nav .nav-link {
+    font-size: clamp(.68rem, .78vw, .82rem) !important;
+  }
+  header.site-nav .app-nav-link {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: .42rem !important;
+    margin-left: .15rem !important;
+    padding: .52rem 0 .52rem .9rem !important;
+    border-left: 1px solid rgba(226,242,255,.78) !important;
+    color: #20c9ec !important;
+    font-family: var(--font-heading) !important;
+    font-size: .92rem !important;
+    font-weight: 800 !important;
+    letter-spacing: .045em !important;
+    text-decoration: none !important;
+    text-transform: uppercase !important;
+    white-space: nowrap !important;
+  }
+  header.site-nav .app-nav-link svg {
+    width: 23px !important;
+    height: 29px !important;
+    flex: 0 0 auto !important;
+    stroke: currentColor !important;
+  }
+  header.site-nav .app-nav-link:hover {
+    color: #7cecff !important;
+    text-shadow: 0 0 12px rgba(32,201,236,.35) !important;
+  }
+  header.site-nav .app-nav-link::after {
+    content: none !important;
+  }
+
+  /* A discreet aquatic signature directly beneath the name, not the full logo. */
+  header.site-nav .brand-name {
+    position: relative !important;
+    padding-bottom: 13px !important;
+  }
+  header.site-nav .brand-name::after {
+    content: "" !important;
+    position: absolute !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    width: min(100%, 340px) !important;
+    height: 12px !important;
+    pointer-events: none !important;
+    background: linear-gradient(90deg, #078bd8 0%, #19d8f2 52%, #087fd2 100%) !important;
+    clip-path: polygon(0 52%, 16% 18%, 34% 10%, 51% 42%, 67% 80%, 83% 65%, 100% 27%, 100% 52%, 83% 91%, 67% 100%, 51% 62%, 34% 30%, 16% 38%, 0 72%) !important;
+    filter: drop-shadow(0 0 5px rgba(0,190,240,.35)) !important;
+  }
+}
+@media (max-width: 1100px) {
+  header.site-nav .app-nav-link { display: none !important; }
+}
