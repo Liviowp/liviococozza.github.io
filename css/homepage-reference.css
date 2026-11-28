@@ -1811,11 +1811,11 @@ header.site-nav .aquatic-shortcut {
   header.site-nav .app-nav-link { display: none !important; }
 }
 
-/* DESKTOP HEADER REFINEMENT — app inline, balanced vertical spacing, refined wave */
+/* DESKTOP HEADER REFINEMENT — larger brand and right-shifted menu */
 @media (min-width: 1101px) {
   header.site-nav .nav-content {
     align-items: center !important;
-    gap: clamp(.85rem, 1.5vw, 1.35rem) !important;
+    gap: clamp(1rem, 1.7vw, 1.55rem) !important;
     min-height: 112px !important;
     padding-top: 8px !important;
   }
@@ -1833,13 +1833,10 @@ header.site-nav .aquatic-shortcut {
   }
   header.site-nav .brand-name .brand-name-text {
     margin-left: -18px !important;
-    font-size: clamp(2rem, 2.45vw, 2.55rem) !important;
+    font-size: clamp(2.3rem, 2.85vw, 3.05rem) !important;
     line-height: 1.05 !important;
   }
-  /* A smooth, short wave under the name only — not across the shield/logo. */
-  header.site-nav .brand-name::after {
-    content: none !important;
-  }
+  header.site-nav .brand-name::after { content: none !important; }
   header.site-nav .brand-name .brand-name-text {
     position: relative !important;
     display: inline-block !important;
@@ -1862,57 +1859,34 @@ header.site-nav .aquatic-shortcut {
     align-items: flex-end !important;
     gap: 13px !important;
     padding-top: 2px !important;
+    margin-left: clamp(12px, 1.5vw, 24px) !important;
+    transform: translateX(12px) !important;
   }
-  header.site-nav nav {
-    width: 100% !important;
-    margin-left: 0 !important;
-  }
+  header.site-nav nav { width: 100% !important; margin-left: 0 !important; }
   header.site-nav .nav-links {
     justify-content: flex-end !important;
     align-items: center !important;
-    gap: clamp(.62rem, 1.08vw, 1.12rem) !important;
+    gap: clamp(.52rem, .92vw, .98rem) !important;
   }
   header.site-nav .nav-link {
     font-size: clamp(.67rem, .74vw, .8rem) !important;
     padding: .55rem 0 !important;
   }
   header.site-nav .nav-links .app-nav-item {
-    display: flex !important;
-    flex: 0 0 auto !important;
-    align-items: center !important;
+    display: flex !important; flex: 0 0 auto !important; align-items: center !important;
   }
   header.site-nav .nav-links .app-nav-link {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: .38rem !important;
-    margin-left: .12rem !important;
-    padding: .5rem 0 .5rem .75rem !important;
+    display: inline-flex !important; align-items: center !important; gap: .38rem !important;
+    margin-left: .12rem !important; padding: .5rem 0 .5rem .75rem !important;
     border-left: 1px solid rgba(226,242,255,.75) !important;
-    color: #20c9ec !important;
-    font-family: var(--font-heading) !important;
-    font-size: .86rem !important;
-    font-weight: 800 !important;
-    letter-spacing: .04em !important;
-    text-decoration: none !important;
-    text-transform: uppercase !important;
-    white-space: nowrap !important;
+    color: #20c9ec !important; font-family: var(--font-heading) !important;
+    font-size: .86rem !important; font-weight: 800 !important; letter-spacing: .04em !important;
+    text-decoration: none !important; text-transform: uppercase !important; white-space: nowrap !important;
   }
-  header.site-nav .nav-links .app-nav-link svg {
-    width: 21px !important;
-    height: 27px !important;
-    flex: 0 0 auto !important;
-  }
+  header.site-nav .nav-links .app-nav-link svg { width: 21px !important; height: 27px !important; flex: 0 0 auto !important; }
   header.site-nav .nav-links .app-nav-link::after { content: none !important; }
-  header.site-nav .nav-links .app-nav-link:hover {
-    color: #7cecff !important;
-    text-shadow: 0 0 10px rgba(32,201,236,.3) !important;
-  }
-  header.site-nav .aquatic-shortcuts {
-    justify-content: flex-end !important;
-    gap: 9px !important;
-    width: auto !important;
-    margin-right: 0 !important;
-  }
+  header.site-nav .nav-links .app-nav-link:hover { color: #7cecff !important; text-shadow: 0 0 10px rgba(32,201,236,.3) !important; }
+  header.site-nav .aquatic-shortcuts { justify-content: flex-end !important; gap: 9px !important; width: auto !important; margin-right: 0 !important; }
 }
 @media (max-width: 1100px) {
   header.site-nav .nav-links .app-nav-item { display: none !important; }
