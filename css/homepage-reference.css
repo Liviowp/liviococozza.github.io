@@ -1811,29 +1811,110 @@ header.site-nav .aquatic-shortcut {
   header.site-nav .app-nav-link { display: none !important; }
 }
 
-/* FIX APP NAV: inline with the main menu, desktop only */
+/* DESKTOP HEADER REFINEMENT — app inline, balanced vertical spacing, refined wave */
 @media (min-width: 1101px) {
-  header.site-nav .nav-links .app-nav-item { display:flex !important; flex:0 0 auto !important; align-items:center !important; }
-  header.site-nav .nav-links .app-nav-link {
-    display:inline-flex !important; align-items:center !important; gap:.4rem !important;
-    margin-left:.1rem !important; padding:.52rem 0 .52rem .85rem !important;
-    border-left:1px solid rgba(226,242,255,.75) !important;
-    color:#20c9ec !important; font-family:var(--font-heading) !important;
-    font-size:.9rem !important; font-weight:800 !important; letter-spacing:.04em !important;
-    text-decoration:none !important; text-transform:uppercase !important; white-space:nowrap !important;
+  header.site-nav .nav-content {
+    align-items: center !important;
+    gap: clamp(.85rem, 1.5vw, 1.35rem) !important;
+    min-height: 112px !important;
+    padding-top: 8px !important;
   }
-  header.site-nav .nav-links .app-nav-link svg { width:22px !important;height:28px !important;flex:0 0 auto !important; }
-  header.site-nav .nav-links .app-nav-link::after { content:none !important; }
-  header.site-nav .nav-links .app-nav-link:hover { color:#7cecff !important; text-shadow:0 0 10px rgba(32,201,236,.3) !important; }
-  header.site-nav .brand-name { padding-bottom:14px !important; width:max-content !important; }
+  header.site-nav .brand-name {
+    position: relative !important;
+    padding-bottom: 9px !important;
+    width: max-content !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    gap: 0 !important;
+  }
+  header.site-nav .brand-name .brand-logo {
+    width: clamp(110px, 10.5vw, 138px) !important;
+    max-width: none !important;
+  }
+  header.site-nav .brand-name .brand-name-text {
+    margin-left: -18px !important;
+    font-size: clamp(2rem, 2.45vw, 2.55rem) !important;
+    line-height: 1.05 !important;
+  }
+  /* A smooth, short wave under the name only — not across the shield/logo. */
   header.site-nav .brand-name::after {
-    content:"" !important; position:absolute !important; left:0 !important; bottom:0 !important;
-    width:100% !important; height:12px !important; pointer-events:none !important;
-    background:linear-gradient(90deg,#078bd8 0%,#19d8f2 52%,#087fd2 100%) !important;
-    clip-path:polygon(0 55%,14% 20%,30% 10%,48% 40%,65% 80%,82% 65%,100% 25%,100% 52%,82% 90%,65% 100%,48% 60%,30% 30%,14% 40%,0 75%) !important;
-    filter:drop-shadow(0 0 5px rgba(0,190,240,.35)) !important;
+    content: none !important;
+  }
+  header.site-nav .brand-name .brand-name-text {
+    position: relative !important;
+    display: inline-block !important;
+    padding-bottom: 12px !important;
+  }
+  header.site-nav .brand-name .brand-name-text::after {
+    content: "" !important;
+    position: absolute !important;
+    left: 4% !important;
+    bottom: 0 !important;
+    width: 92% !important;
+    height: 11px !important;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 16'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop stop-color='%23078bd8'/%3E%3Cstop offset='.52' stop-color='%2319d8f2'/%3E%3Cstop offset='1' stop-color='%23087fd2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M2 8 C42 1 72 1 110 8 S180 15 220 8 S290 1 358 8' fill='none' stroke='url(%23g)' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat !important;
+    filter: drop-shadow(0 0 4px rgba(0,190,240,.35)) !important;
+    pointer-events: none !important;
+  }
+  header.site-nav .nav-stack {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    align-items: flex-end !important;
+    gap: 13px !important;
+    padding-top: 2px !important;
+  }
+  header.site-nav nav {
+    width: 100% !important;
+    margin-left: 0 !important;
+  }
+  header.site-nav .nav-links {
+    justify-content: flex-end !important;
+    align-items: center !important;
+    gap: clamp(.62rem, 1.08vw, 1.12rem) !important;
+  }
+  header.site-nav .nav-link {
+    font-size: clamp(.67rem, .74vw, .8rem) !important;
+    padding: .55rem 0 !important;
+  }
+  header.site-nav .nav-links .app-nav-item {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+  }
+  header.site-nav .nav-links .app-nav-link {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: .38rem !important;
+    margin-left: .12rem !important;
+    padding: .5rem 0 .5rem .75rem !important;
+    border-left: 1px solid rgba(226,242,255,.75) !important;
+    color: #20c9ec !important;
+    font-family: var(--font-heading) !important;
+    font-size: .86rem !important;
+    font-weight: 800 !important;
+    letter-spacing: .04em !important;
+    text-decoration: none !important;
+    text-transform: uppercase !important;
+    white-space: nowrap !important;
+  }
+  header.site-nav .nav-links .app-nav-link svg {
+    width: 21px !important;
+    height: 27px !important;
+    flex: 0 0 auto !important;
+  }
+  header.site-nav .nav-links .app-nav-link::after { content: none !important; }
+  header.site-nav .nav-links .app-nav-link:hover {
+    color: #7cecff !important;
+    text-shadow: 0 0 10px rgba(32,201,236,.3) !important;
+  }
+  header.site-nav .aquatic-shortcuts {
+    justify-content: flex-end !important;
+    gap: 9px !important;
+    width: auto !important;
+    margin-right: 0 !important;
   }
 }
 @media (max-width: 1100px) {
-  header.site-nav .nav-links .app-nav-item { display:none !important; }
+  header.site-nav .nav-links .app-nav-item { display: none !important; }
+  header.site-nav .brand-name .brand-name-text::after { content: none !important; }
 }
