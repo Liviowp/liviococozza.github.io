@@ -1894,7 +1894,7 @@ header.site-nav .aquatic-shortcut {
     gap: 10px !important;
     width: 100% !important;
     margin: 0 auto !important;
-    transform: translate(-5px, -15px) !important;
+    transform: translate(-20px, -15px) !important;
   }
 }
 @media (max-width: 1100px) {
