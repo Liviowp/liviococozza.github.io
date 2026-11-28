@@ -1832,7 +1832,7 @@ header.site-nav .aquatic-shortcut {
     max-width: none !important;
   }
   header.site-nav .brand-name .brand-name-text {
-    margin-left: -24px !important;
+    margin-left: -34px !important;
     font-size: clamp(2.8rem, 3.55vw, 3.8rem) !important;
     line-height: 1.05 !important;
   }
@@ -1889,7 +1889,13 @@ header.site-nav .aquatic-shortcut {
   header.site-nav .nav-links .app-nav-link svg { width: 21px !important; height: 27px !important; flex: 0 0 auto !important; }
   header.site-nav .nav-links .app-nav-link::after { content: none !important; }
   header.site-nav .nav-links .app-nav-link:hover { color: #7cecff !important; text-shadow: 0 0 10px rgba(32,201,236,.3) !important; }
-  header.site-nav .aquatic-shortcuts { justify-content: center !important; gap: 9px !important; width: 100% !important; margin: 0 auto !important; }
+  header.site-nav .aquatic-shortcuts {
+    justify-content: center !important;
+    gap: 10px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    transform: translateX(-10px) !important;
+  }
 }
 @media (max-width: 1100px) {
   header.site-nav .nav-links .app-nav-item { display: none !important; }
