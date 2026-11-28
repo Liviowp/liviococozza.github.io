@@ -1828,12 +1828,12 @@ header.site-nav .aquatic-shortcut {
     gap: 0 !important;
   }
   header.site-nav .brand-name .brand-logo {
-    width: clamp(128px, 11.7vw, 158px) !important;
+    width: clamp(142px, 12.5vw, 172px) !important;
     max-width: none !important;
   }
   header.site-nav .brand-name .brand-name-text {
-    margin-left: -42px !important;
-    font-size: clamp(2.8rem, 3.55vw, 3.8rem) !important;
+    margin-left: -50px !important;
+    font-size: clamp(3rem, 3.8vw, 4rem) !important;
     line-height: 1.05 !important;
   }
   header.site-nav .brand-name::after { content: none !important; }
@@ -1894,7 +1894,7 @@ header.site-nav .aquatic-shortcut {
     gap: 10px !important;
     width: 100% !important;
     margin: 0 auto !important;
-    transform: translateX(-18px) !important;
+    transform: translate(-18px, -7px) !important;
   }
 }
 @media (max-width: 1100px) {
