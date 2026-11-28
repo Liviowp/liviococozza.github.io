@@ -287,6 +287,22 @@ let deferredPrompt;
 const installCTA=document.querySelector('.cta');
 const installGuide=document.getElementById('installGuide');
 const installGuideText=document.getElementById('installGuideText');
+function isInstalledAppMode(){
+ return window.matchMedia('(display-mode: standalone)').matches ||
+        window.matchMedia('(display-mode: fullscreen)').matches ||
+        window.matchMedia('(display-mode: minimal-ui)').matches ||
+        navigator.standalone===true;
+}
+function setInstalledCTA(){
+ installCTA.textContent='APP INSTALLED ✓';
+ installCTA.removeAttribute('href');
+ installCTA.style.pointerEvents='none';
+ installCTA.style.opacity='0.9';
+ installCTA.style.background='#163e59';
+ installCTA.style.color='#8ceaff';
+ installCTA.style.border='1px solid rgba(140,234,255,.6)';
+ installCTA.setAttribute('aria-disabled','true');
+}
 function showInstallGuide(){
  const ua=navigator.userAgent;
  const isIOS=/iPhone|iPad|iPod/i.test(ua);
@@ -298,20 +314,24 @@ function showInstallGuide(){
  : '<ol><li>Open this page in Chrome or Edge.</li><li>Look for the <b>Install</b> icon in the address bar or open the browser menu.</li><li>Select <b>Install app</b>.</li></ol>';
  installGuide.classList.add('open');
 }
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;});
-installCTA.onclick=async ev=>{
- ev.preventDefault();
- if(deferredPrompt){
-  deferredPrompt.prompt();
-  const choice=await deferredPrompt.userChoice;
-  deferredPrompt=null;
-  if(choice?.outcome==='accepted')installCTA.textContent='App installation started';
-  else showInstallGuide();
- }else showInstallGuide();
-};
+if(isInstalledAppMode()){
+ setInstalledCTA();
+}else{
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;});
+ installCTA.onclick=async ev=>{
+  ev.preventDefault();
+  if(deferredPrompt){
+   deferredPrompt.prompt();
+   const choice=await deferredPrompt.userChoice;
+   deferredPrompt=null;
+   if(choice?.outcome==='accepted')installCTA.textContent='Installation started…';
+   else showInstallGuide();
+  }else showInstallGuide();
+ };
+}
 document.getElementById('installGuideClose').onclick=()=>installGuide.classList.remove('open');
 installGuide.addEventListener('click',e=>{if(e.target===installGuide)installGuide.classList.remove('open');});
-window.addEventListener('appinstalled',()=>{installCTA.textContent='App installed';});
+window.addEventListener('appinstalled',()=>{setInstalledCTA();});
 const posts=[
 {category:"PE",title:"Acrobatics in Physical Education: Balance, Trust and Cooperation",desc:"A learning experience built around movement, balance, teamwork and mutual trust.",date:"Latest blog",url:"https://liviococozza.com/blog/acrobatics-physical-education-balance-trust-cooperation.html",image:""},
 {category:"Methodology",title:"Action and Reaction: Every Choice Has a Consequence",desc:"A reflection on choices, responsibility and how actions shape our sporting and everyday lives.",date:"Blog",url:"https://liviococozza.com/blog/action-and-reaction-every-choice-has-a-consequence.html",image:"https://liviococozza.com/images/Azione%20e%20reazione_%20sport%20e%20vita%20quotidiana.png"},
