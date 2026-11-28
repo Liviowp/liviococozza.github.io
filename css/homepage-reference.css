@@ -1832,7 +1832,7 @@ header.site-nav .aquatic-shortcut {
     max-width: none !important;
   }
   header.site-nav .brand-name .brand-name-text {
-    margin-left: -50px !important;
+    margin-left: -70px !important;
     font-size: clamp(3rem, 3.8vw, 4rem) !important;
     line-height: 1.05 !important;
   }
