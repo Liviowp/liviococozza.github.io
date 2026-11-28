@@ -1828,12 +1828,12 @@ header.site-nav .aquatic-shortcut {
     gap: 0 !important;
   }
   header.site-nav .brand-name .brand-logo {
-    width: clamp(110px, 10.5vw, 138px) !important;
+    width: clamp(128px, 11.7vw, 158px) !important;
     max-width: none !important;
   }
   header.site-nav .brand-name .brand-name-text {
-    margin-left: -22px !important;
-    font-size: clamp(2.55rem, 3.15vw, 3.35rem) !important;
+    margin-left: -24px !important;
+    font-size: clamp(2.8rem, 3.55vw, 3.8rem) !important;
     line-height: 1.05 !important;
   }
   header.site-nav .brand-name::after { content: none !important; }
@@ -1862,7 +1862,7 @@ header.site-nav .aquatic-shortcut {
     gap: 13px !important;
     padding-top: 2px !important;
     margin-left: clamp(12px, 1.5vw, 24px) !important;
-    transform: translateX(26px) !important;
+    transform: translateX(38px) !important;
   }
   header.site-nav nav { width: 100% !important; margin-left: 0 !important; }
   header.site-nav .nav-links {
@@ -1889,7 +1889,7 @@ header.site-nav .aquatic-shortcut {
   header.site-nav .nav-links .app-nav-link svg { width: 21px !important; height: 27px !important; flex: 0 0 auto !important; }
   header.site-nav .nav-links .app-nav-link::after { content: none !important; }
   header.site-nav .nav-links .app-nav-link:hover { color: #7cecff !important; text-shadow: 0 0 10px rgba(32,201,236,.3) !important; }
-  header.site-nav .aquatic-shortcuts { justify-content: flex-end !important; gap: 9px !important; width: auto !important; margin-right: 0 !important; }
+  header.site-nav .aquatic-shortcuts { justify-content: center !important; gap: 9px !important; width: 100% !important; margin: 0 auto !important; }
 }
 @media (max-width: 1100px) {
   header.site-nav .nav-links .app-nav-item { display: none !important; }
