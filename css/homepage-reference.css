@@ -1810,3 +1810,30 @@ header.site-nav .aquatic-shortcut {
 @media (max-width: 1100px) {
   header.site-nav .app-nav-link { display: none !important; }
 }
+
+/* FIX APP NAV: inline with the main menu, desktop only */
+@media (min-width: 1101px) {
+  header.site-nav .nav-links .app-nav-item { display:flex !important; flex:0 0 auto !important; align-items:center !important; }
+  header.site-nav .nav-links .app-nav-link {
+    display:inline-flex !important; align-items:center !important; gap:.4rem !important;
+    margin-left:.1rem !important; padding:.52rem 0 .52rem .85rem !important;
+    border-left:1px solid rgba(226,242,255,.75) !important;
+    color:#20c9ec !important; font-family:var(--font-heading) !important;
+    font-size:.9rem !important; font-weight:800 !important; letter-spacing:.04em !important;
+    text-decoration:none !important; text-transform:uppercase !important; white-space:nowrap !important;
+  }
+  header.site-nav .nav-links .app-nav-link svg { width:22px !important;height:28px !important;flex:0 0 auto !important; }
+  header.site-nav .nav-links .app-nav-link::after { content:none !important; }
+  header.site-nav .nav-links .app-nav-link:hover { color:#7cecff !important; text-shadow:0 0 10px rgba(32,201,236,.3) !important; }
+  header.site-nav .brand-name { padding-bottom:14px !important; width:max-content !important; }
+  header.site-nav .brand-name::after {
+    content:"" !important; position:absolute !important; left:0 !important; bottom:0 !important;
+    width:100% !important; height:12px !important; pointer-events:none !important;
+    background:linear-gradient(90deg,#078bd8 0%,#19d8f2 52%,#087fd2 100%) !important;
+    clip-path:polygon(0 55%,14% 20%,30% 10%,48% 40%,65% 80%,82% 65%,100% 25%,100% 52%,82% 90%,65% 100%,48% 60%,30% 30%,14% 40%,0 75%) !important;
+    filter:drop-shadow(0 0 5px rgba(0,190,240,.35)) !important;
+  }
+}
+@media (max-width: 1100px) {
+  header.site-nav .nav-links .app-nav-item { display:none !important; }
+}
