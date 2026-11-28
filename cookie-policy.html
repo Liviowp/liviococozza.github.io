@@ -33,6 +33,24 @@
     .legal-wrap{width:100%;box-sizing:border-box}
     .legal-back{display:inline-block;margin-bottom:2rem;color:#48d9f2;text-decoration:none}
     .legal-note{border:1px solid rgba(72,217,242,.3);border-radius:12px;padding:1rem;background:rgba(15,45,70,.55)}
+  
+    /* Responsive legal pages: tablet and mobile */
+    @media (max-width: 900px) {
+      .legal-wrap { max-width: 100%; padding: 2.5rem 5% 4rem; }
+      .legal-wrap h1 { font-size: clamp(1.9rem, 5.8vw, 2.65rem); }
+      .legal-wrap h2 { font-size: clamp(1.15rem, 3.5vw, 1.4rem); }
+      .legal-wrap p, .legal-wrap li { font-size: .98rem; line-height: 1.65; }
+    }
+    @media (max-width: 600px) {
+      .legal-wrap { padding: 1.5rem 5% 3rem; }
+      .legal-back { margin-bottom: 1.25rem; }
+      .legal-wrap h1 { font-size: 1.85rem; line-height: 1.12; }
+      .legal-wrap h2 { margin-top: 1.5rem; font-size: 1.16rem; }
+      .legal-wrap p, .legal-wrap li { font-size: .93rem; line-height: 1.62; }
+      .legal-wrap ul, .legal-wrap ol { padding-left: 1.25rem; }
+      .legal-note { padding: .8rem; }
+    }
+
   </style>
 </head>
 <body>
