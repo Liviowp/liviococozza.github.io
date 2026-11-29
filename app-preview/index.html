@@ -287,47 +287,24 @@ let deferredPrompt;
 const installCTA=document.querySelector('.cta');
 const installGuide=document.getElementById('installGuide');
 const installGuideText=document.getElementById('installGuideText');
+function isIOSDevice(){
+ const ua=navigator.userAgent||'';
+ return /iPhone|iPad|iPod/i.test(ua) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+}
 function isInstalledAppMode(){
- return window.matchMedia('(display-mode: standalone)').matches ||
-        window.matchMedia('(display-mode: fullscreen)').matches ||
-        window.matchMedia('(display-mode: minimal-ui)').matches ||
-        navigator.standalone===true;
+ return window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches || window.matchMedia('(display-mode: minimal-ui)').matches || navigator.standalone===true;
 }
 function setInstalledCTA(){
- installCTA.textContent='APP INSTALLED ✓';
- installCTA.removeAttribute('href');
- installCTA.style.pointerEvents='none';
- installCTA.style.opacity='0.9';
- installCTA.style.background='#163e59';
- installCTA.style.color='#8ceaff';
- installCTA.style.border='1px solid rgba(140,234,255,.6)';
- installCTA.setAttribute('aria-disabled','true');
+ installCTA.textContent='APP INSTALLED ✓'; installCTA.removeAttribute('href'); installCTA.style.pointerEvents='none'; installCTA.style.opacity='0.9'; installCTA.style.background='#163e59'; installCTA.style.color='#8ceaff'; installCTA.style.border='1px solid rgba(140,234,255,.6)'; installCTA.setAttribute('aria-disabled','true');
 }
 function showInstallGuide(){
- const ua=navigator.userAgent;
- const isIOS=/iPhone|iPad|iPod/i.test(ua);
- const isAndroid=/Android/i.test(ua);
- installGuideText.innerHTML=isIOS
- ? '<ol><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button.</li><li>Select <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>.</li></ol>'
- : isAndroid
- ? '<ol><li>Open this page in <b>Chrome</b>.</li><li>Tap the browser menu <b>⋮</b>.</li><li>Choose <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Confirm <b>Install</b>.</li></ol>'
- : '<ol><li>Open this page in Chrome or Edge.</li><li>Look for the <b>Install</b> icon in the address bar or open the browser menu.</li><li>Select <b>Install app</b>.</li></ol>';
+ const isIOS=isIOSDevice(); const isAndroid=/Android/i.test(navigator.userAgent||'');
+ installGuideText.innerHTML=isIOS ? '<ol><li>Open this page in <b>Safari</b> (not inside Facebook, Instagram or another app).</li><li>Tap Safari’s <b>Share</b> icon <b>↑</b>.</li><li>Scroll the menu and choose <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b> at the top-right.</li></ol>' : isAndroid ? '<ol><li>Open this page in <b>Chrome</b>.</li><li>Tap the browser menu <b>⋮</b>.</li><li>Choose <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Confirm <b>Install</b>.</li></ol>' : '<ol><li>Open this page in Chrome, Edge or Safari.</li><li>Use the browser menu or address-bar install icon.</li><li>Select <b>Install app</b> or <b>Add to Home Screen</b> and confirm.</li></ol>';
  installGuide.classList.add('open');
 }
-if(isInstalledAppMode()){
- setInstalledCTA();
-}else{
+if(isInstalledAppMode()){ setInstalledCTA(); } else {
  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;});
- installCTA.onclick=async ev=>{
-  ev.preventDefault();
-  if(deferredPrompt){
-   deferredPrompt.prompt();
-   const choice=await deferredPrompt.userChoice;
-   deferredPrompt=null;
-   if(choice?.outcome==='accepted')installCTA.textContent='Installation started…';
-   else showInstallGuide();
-  }else showInstallGuide();
- };
+ installCTA.addEventListener('click',async ev=>{ ev.preventDefault(); ev.stopPropagation(); if(isIOSDevice()){showInstallGuide();return;} if(deferredPrompt){try{deferredPrompt.prompt();const choice=await deferredPrompt.userChoice;deferredPrompt=null;if(choice&&choice.outcome==='accepted')installCTA.textContent='Installation started…';else showInstallGuide();}catch(err){showInstallGuide();}}else showInstallGuide(); },{passive:false});
 }
 document.getElementById('installGuideClose').onclick=()=>installGuide.classList.remove('open');
 installGuide.addEventListener('click',e=>{if(e.target===installGuide)installGuide.classList.remove('open');});
