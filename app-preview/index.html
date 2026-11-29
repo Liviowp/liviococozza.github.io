@@ -304,7 +304,7 @@ function showInstallGuide(){
 }
 if(isInstalledAppMode()){ setInstalledCTA(); } else {
  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;});
- installCTA.addEventListener('click',async ev=>{ ev.preventDefault(); ev.stopPropagation(); if(isIOSDevice()){showInstallGuide();return;} if(deferredPrompt){try{deferredPrompt.prompt();const choice=await deferredPrompt.userChoice;deferredPrompt=null;if(choice&&choice.outcome==='accepted')installCTA.textContent='Installation started…';else showInstallGuide();}catch(err){showInstallGuide();}}else showInstallGuide(); },{passive:false});
+ installCTA.addEventListener('click',async ev=>{ ev.preventDefault(); ev.stopPropagation(); if(isIOSDevice()){installCTA.textContent='ADD TO HOME SCREEN';installCTA.style.background='linear-gradient(135deg,#0b91e7,#086bd2)';showInstallGuide();return;} if(deferredPrompt){try{deferredPrompt.prompt();const choice=await deferredPrompt.userChoice;deferredPrompt=null;if(choice&&choice.outcome==='accepted')installCTA.textContent='Installation started…';else showInstallGuide();}catch(err){showInstallGuide();}}else showInstallGuide(); },{passive:false});
 }
 document.getElementById('installGuideClose').onclick=()=>installGuide.classList.remove('open');
 installGuide.addEventListener('click',e=>{if(e.target===installGuide)installGuide.classList.remove('open');});
