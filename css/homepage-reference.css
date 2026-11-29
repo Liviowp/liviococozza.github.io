@@ -1971,36 +1971,39 @@ header.site-nav .aquatic-shortcut {
   .service-card, .info-card, .gallery-card { min-width:0 !important; }
 }
 
-/* MOBILE APP BUTTON — positioned beside the personal brand, not below shortcuts */
+/* MOBILE APP BUTTON — compact, right-aligned on the brand row */
 @media (max-width:700px) {
   header.site-nav .nav-content {
     display:grid !important;
     grid-template-columns:minmax(0,1fr) auto !important;
     grid-template-areas:"brand app" "nav nav" !important;
     align-items:center !important;
-    column-gap:10px !important;
+    column-gap:8px !important;
     row-gap:8px !important;
   }
   header.site-nav .brand-name { grid-area:brand !important; justify-self:center !important; width:max-content !important; }
   header.site-nav .mobile-header-app-link {
     grid-area:app !important;
     display:inline-flex !important;
+    flex-direction:row !important;
     align-items:center !important;
     justify-content:center !important;
-    gap:5px !important;
-    padding:7px 10px !important;
-    border:1px solid rgba(32,201,236,.48) !important;
-    border-radius:9px !important;
-    background:rgba(8,30,48,.72) !important;
-    color:#20c9ec !important;
-    font-size:.72rem !important;
+    gap:4px !important;
+    padding:6px 9px !important;
+    border:1px solid rgba(255,190,70,.75) !important;
+    border-radius:8px !important;
+    background:rgba(36,28,10,.65) !important;
+    color:#ffc45a !important;
+    font-size:.7rem !important;
     font-weight:800 !important;
     letter-spacing:.04em !important;
     text-decoration:none !important;
     white-space:nowrap !important;
-    box-shadow:0 0 10px rgba(32,201,236,.08) !important;
+    box-shadow:0 0 9px rgba(255,190,70,.12) !important;
+    align-self:center !important;
   }
-  header.site-nav .mobile-header-app-link svg { width:15px !important; height:20px !important; flex:0 0 auto !important; }
+  header.site-nav .mobile-header-app-link svg { width:13px !important; height:18px !important; flex:0 0 auto !important; }
+  header.site-nav .mobile-header-app-link span { display:inline !important; }
   header.site-nav .nav-stack { grid-area:nav !important; width:100% !important; }
   header.site-nav .nav-links .app-nav-item { display:none !important; }
 }
