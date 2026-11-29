@@ -2027,3 +2027,14 @@ header.site-nav .aquatic-shortcut {
   header.site-nav .nav-links li { flex:0 0 auto !important; }
   header.site-nav .nav-link { padding:5px 2px !important; }
 }
+
+
+/* DESKTOP HEADER — tighten the gap between brand and navigation */
+@media (min-width:1101px) {
+  header.site-nav .nav-stack {
+    margin-right:clamp(24px,4vw,58px) !important;
+  }
+  header.site-nav .nav-links {
+    gap:clamp(.8rem,1.45vw,1.7rem) !important;
+  }
+}
