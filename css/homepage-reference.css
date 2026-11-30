@@ -2127,3 +2127,8 @@ header.site-nav .aquatic-shortcut {
   letter-spacing:.2em !important;
   margin-bottom:.6rem !important;
 }
+
+/* Slightly raise the main hero background image on desktop */
+@media (min-width:701px) {
+  html body main #hero.hero-section { background-position:center 12% !important; }
+}
