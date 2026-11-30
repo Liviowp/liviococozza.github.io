@@ -2130,5 +2130,5 @@ header.site-nav .aquatic-shortcut {
 
 /* Slightly raise the main hero background image on desktop */
 @media (min-width:701px) {
-  html body main #hero.hero-section { background-position:center 16% !important; }
+  html body main #hero.hero-section { background-position:center 55px !important; }
 }
