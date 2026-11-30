@@ -2169,6 +2169,6 @@ html body main section#contact.contact-section > .container { z-index:2 !importa
   header.site-nav .nav-links { width:100% !important; justify-content:space-between !important; gap:clamp(1rem,1.8vw,2rem) !important; }
   header.site-nav .nav-link { font-size:clamp(.82rem,1vw,1.02rem) !important; padding:7px 3px !important; }
   header.site-nav .app-nav-link { font-size:clamp(.9rem,1vw,1.05rem) !important; padding-left:1rem !important; }
-  header.site-nav .aquatic-shortcuts { width:100% !important; justify-content:space-between !important; gap:clamp(12px,1.5vw,24px) !important; }
+  header.site-nav .aquatic-shortcuts { width:100% !important; justify-content:center !important; gap:clamp(8px,.8vw,12px) !important; }
   header.site-nav .aquatic-shortcut { font-size:clamp(.8rem,.95vw,1rem) !important; padding:7px 12px !important; }
 }
