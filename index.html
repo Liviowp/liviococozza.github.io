@@ -383,6 +383,40 @@
           </div>
         </article>
       </div>
+      <div class="lc-blog-loadmore-wrap"><button type="button" class="lc-blog-loadmore">Load More Articles</button></div>
+      <script>
+      (function(){
+        const section=document.getElementById('blog'); if(!section)return;
+        const list=section.querySelector('.lc-blog-list');
+        const cards=[...list.querySelectorAll('.lc-blog-row')];
+        const filters=[...section.querySelectorAll('.lc-blog-filter')];
+        const more=section.querySelector('.lc-blog-loadmore');
+        const batch=5; let active='all',shown=batch;
+        function category(card){
+          const label=(card.querySelector('.lc-blog-category')?.textContent||'').toLowerCase();
+          if(/swimming/.test(label))return 'swimming';
+          if(/water polo|tactics/.test(label))return 'waterpolo';
+          if(/physical education|methodology/.test(label))return 'pe';
+          if(/career|education/.test(label))return 'careers';
+          if(/people|life/.test(label))return 'people';
+          return 'other';
+        }
+        function render(){
+          const filtered=cards.filter(c=>active==='all'||category(c)===active);
+          list.classList.toggle('is-filtered',active!=='all');
+          cards.forEach(c=>c.hidden=true);
+          filtered.forEach((c,i)=>c.hidden=i>=shown);
+          more.style.display=filtered.length>shown?'inline-block':'none';
+        }
+        filters.forEach(btn=>btn.addEventListener('click',()=>{
+          active=btn.dataset.filter;shown=batch;
+          filters.forEach(b=>b.classList.toggle('is-active',b===btn));
+          render();
+        }));
+        more.addEventListener('click',()=>{shown+=batch;render();});
+        render();
+      })();
+      </script>
       <style>
         #courses .courses-resource-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;max-width:960px;margin:0 auto}
         #courses .courses-resource-card{overflow:hidden;border:1px solid rgba(73,148,201,.3);border-radius:16px;background:linear-gradient(135deg,rgba(9,31,57,.98),rgba(5,18,37,.98));box-shadow:0 12px 30px rgba(0,0,0,.2);transition:transform .25s ease,border-color .25s ease}
@@ -478,6 +512,14 @@
           <p class="lc-blog-intro">Ideas, experience and reflections from the world of sport.</p>
         </div>
       </div>
+      <div class="lc-blog-filters" role="group" aria-label="Filter blog articles">
+        <button class="lc-blog-filter is-active" type="button" data-filter="all">All Articles</button>
+        <button class="lc-blog-filter" type="button" data-filter="swimming">Swimming</button>
+        <button class="lc-blog-filter" type="button" data-filter="waterpolo">Water Polo &amp; Tactics</button>
+        <button class="lc-blog-filter" type="button" data-filter="pe">Physical Education</button>
+        <button class="lc-blog-filter" type="button" data-filter="careers">Careers &amp; Education</button>
+        <button class="lc-blog-filter" type="button" data-filter="people">People &amp; Life</button>
+      </div>
       <div class="lc-blog-list">
       <article class="lc-blog-row">
 <a class="lc-blog-row-image" href="blog/fins-training-tool-not-shortcut-better-technique.html" aria-label="Read Fins: A Training Tool, Not a Shortcut to Better Technique"><img src="images/swimmer_fins_no_text.webp" alt="Swimmer training with yellow fins in a pool" loading="lazy"></a>
@@ -542,7 +584,35 @@
         #blog.lc-editorial-blog{padding:4.25rem 1.5rem 4.75rem;max-width:1240px}
         #blog .lc-blog-heading{margin-bottom:1.5rem}
         #blog .lc-blog-intro{margin:.6rem 0 0;color:#9bb4cc;font-size:1rem}
-        #blog .lc-blog-list{display:flex;flex-direction:column;gap:.65rem}
+        #blog .lc-blog-filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.2rem}
+        #blog .lc-blog-filter{appearance:none;border:1px solid rgba(73,148,201,.3);background:rgba(8,24,46,.75);color:#a9c9e2;padding:.48rem .8rem;border-radius:999px;font:700 .72rem/1.2 inherit;cursor:pointer;transition:all .2s}
+        #blog .lc-blog-filter:hover,#blog .lc-blog-filter.is-active{border-color:#16ddf5;background:rgba(22,221,245,.12);color:#eafaff}
+        #blog .lc-blog-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
+        #blog .lc-blog-row{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:.7rem;min-width:0;position:relative;overflow:hidden}
+        #blog .lc-blog-row-image{width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;margin-bottom:.65rem}
+        #blog .lc-blog-row-copy{padding:.05rem .15rem .2rem}
+        #blog .lc-blog-row-copy h3{font-size:1rem;line-height:1.32}
+        #blog .lc-blog-row-copy p{font-size:.8rem;line-height:1.5}
+        #blog .lc-blog-row-arrow{position:absolute;right:.85rem;bottom:.85rem;width:30px;height:30px}
+        #blog .lc-blog-row-copy{padding-right:2.3rem}
+        #blog .lc-blog-row:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(240px,36%) minmax(0,1fr) 34px;align-items:center;gap:1rem;padding:1rem}
+        #blog .lc-blog-row:first-child .lc-blog-row-image{width:100%;height:auto;aspect-ratio:16/9;margin:0}
+        #blog .lc-blog-row:first-child .lc-blog-row-copy{padding:0}
+        #blog .lc-blog-row:first-child .lc-blog-row-copy h3{font-size:clamp(1.15rem,2vw,1.45rem)}
+        #blog .lc-blog-row:first-child .lc-blog-row-copy p{font-size:.9rem}
+        #blog .lc-blog-row:first-child .lc-blog-row-arrow{position:static;width:34px;height:34px}
+        #blog .lc-blog-list.is-filtered .lc-blog-row:first-child{grid-column:auto;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:.7rem}
+        #blog .lc-blog-list.is-filtered .lc-blog-row:first-child .lc-blog-row-image{width:100%;height:auto;aspect-ratio:16/9;margin-bottom:.65rem}
+        #blog .lc-blog-list.is-filtered .lc-blog-row:first-child .lc-blog-row-copy{padding:.05rem .15rem .2rem;padding-right:2.3rem}
+        #blog .lc-blog-list.is-filtered .lc-blog-row:first-child .lc-blog-row-copy h3{font-size:1rem}
+        #blog .lc-blog-list.is-filtered .lc-blog-row:first-child .lc-blog-row-arrow{position:absolute;right:.85rem;bottom:.85rem;width:30px;height:30px}
+        #blog .lc-blog-row[hidden]{display:none!important}
+        #blog .lc-blog-loadmore-wrap{text-align:center;margin:1.4rem 0 0}
+        #blog .lc-blog-loadmore{border:1px solid rgba(22,221,245,.4);background:rgba(22,221,245,.1);color:#dffaff;border-radius:999px;padding:.75rem 1.4rem;font-weight:800;cursor:pointer}
+        #blog .lc-blog-loadmore:hover{background:#16ddf5;color:#06172c}
+        @media(max-width:900px){#blog .lc-blog-list{gap:.75rem}#blog .lc-blog-row:first-child{grid-template-columns:minmax(200px,38%) minmax(0,1fr) 30px;padding:.85rem}}
+        @media(max-width:650px){#blog.lc-editorial-blog{padding:3.5rem 1rem 4rem}#blog .lc-blog-filters{gap:.4rem;margin-bottom:1rem}#blog .lc-blog-filter{padding:.42rem .65rem;font-size:.68rem}#blog .lc-blog-list{grid-template-columns:1fr;gap:.7rem}#blog .lc-blog-row{padding:.65rem}#blog .lc-blog-row-image{aspect-ratio:16/9}#blog .lc-blog-row-arrow{display:flex}#blog .lc-blog-row-copy h3{font-size:.95rem}#blog .lc-blog-row-copy p{font-size:.78rem}#blog .lc-blog-row:first-child{grid-column:auto;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:.65rem}#blog .lc-blog-row:first-child .lc-blog-row-image{width:100%;height:auto;aspect-ratio:16/9;margin-bottom:.65rem}#blog .lc-blog-row:first-child .lc-blog-row-copy{padding:.05rem .15rem .2rem;padding-right:2.3rem}#blog .lc-blog-row:first-child .lc-blog-row-copy h3{font-size:.95rem}#blog .lc-blog-row:first-child .lc-blog-row-arrow{position:absolute;right:.85rem;bottom:.85rem;width:30px;height:30px}}
+        @media(max-width:380px){#blog .lc-blog-filter{font-size:.63rem;padding:.38rem .55rem}}
         #blog .lc-blog-row{display:grid;grid-template-columns:132px minmax(0,1fr) 32px;align-items:center;gap:1rem;padding:.6rem;border:1px solid rgba(73,148,201,.24);border-radius:14px;background:rgba(8,24,46,.78);transition:border-color .2s ease,background .2s ease,transform .2s ease}
         #blog .lc-blog-row:hover{border-color:rgba(0,218,255,.58);background:rgba(9,31,57,.96);transform:translateX(3px)}
         #blog .lc-blog-row-image{display:block;width:132px;height:90px;overflow:hidden;border-radius:9px;background:#06172c}
