@@ -2133,3 +2133,10 @@ header.site-nav .aquatic-shortcut {
 @media (min-width:701px) {
   html body main #hero.hero-section { background-position:center 55px !important; }
 }
+
+/* Ensure navigation area fades smoothly over hero at the top */
+@media (min-width:701px) {
+  html body header.site-nav {
+    background:linear-gradient(to bottom,#031522 0%,rgba(3,21,34,.98) 48%,rgba(3,21,34,.88) 72%,rgba(3,21,34,.42) 90%,rgba(3,21,34,0) 100%) !important;
+  }
+}
