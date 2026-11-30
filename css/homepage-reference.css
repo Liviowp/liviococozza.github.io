@@ -2140,3 +2140,25 @@ header.site-nav .aquatic-shortcut {
     background:linear-gradient(to bottom,#031522 0%,rgba(3,21,34,.98) 48%,rgba(3,21,34,.88) 72%,rgba(3,21,34,.42) 90%,rgba(3,21,34,0) 100%) !important;
   }
 }
+
+/* Fade the Contact section upward across the visible gap below the wave */
+html body main section#contact.contact-section {
+  background-image: linear-gradient(to bottom,rgba(15,26,54,0) 0%,rgba(15,26,54,.22) 12%,rgba(15,26,54,.58) 28%,rgba(15,26,54,.88) 45%,#0f1a36 62%,#0f1a36 100%) !important;
+}
+html body main section#contact.contact-section::before {
+  z-index:1 !important;
+}
+html body main section#contact.contact-section::after {
+  content:"" !important;
+  display:block !important;
+  position:absolute !important;
+  top:-125px !important;
+  bottom:auto !important;
+  left:-2% !important;
+  right:-2% !important;
+  height:175px !important;
+  z-index:0 !important;
+  pointer-events:none !important;
+  background:linear-gradient(to bottom,rgba(15,26,54,0) 0%,rgba(15,26,54,.12) 22%,rgba(15,26,54,.38) 46%,rgba(15,26,54,.76) 72%,rgba(15,26,54,1) 100%) !important;
+}
+html body main section#contact.contact-section > .container { z-index:2 !important; }
