@@ -2084,3 +2084,12 @@ header.site-nav .aquatic-shortcut {
   header.site-nav .nav-links li { width:100% !important; text-align:center !important; }
   header.site-nav .nav-link { font-size:clamp(10px,2.65vw,12px) !important; padding:5px 1px !important; }
 }
+
+
+/* Blog section label — enlarged for stronger hierarchy */
+#blog .lc-blog-heading .section-label {
+  font-size:1.4rem !important;
+  font-weight:800 !important;
+  letter-spacing:.2em !important;
+  margin-bottom:.65rem !important;
+}
