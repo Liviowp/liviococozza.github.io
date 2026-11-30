@@ -1560,13 +1560,13 @@ html body main section .section-label {
 
 /* Contact transition cleanup: keep project content and navigation unobstructed */
 html body main section#contact.contact-section {
-  margin-top: -72px !important;
-  padding-top: 6.5rem !important;
+  margin-top: 28px !important;
+  padding-top: 5.2rem !important;
   position: relative !important;
   z-index: auto !important;
   isolation: auto !important;
   background-color: rgba(15,26,54,.4) !important;
-  background-image: linear-gradient(to bottom, rgba(2,8,20,0) 0%, rgba(2,8,20,.08) 14%, rgba(2,8,20,.2) 28%, rgba(15,26,54,.45) 48%, rgba(15,26,54,.72) 66%, rgba(15,26,54,.94) 82%, rgba(15,26,54,1) 100%) !important;
+  background-image: linear-gradient(to bottom, rgba(2,8,20,0) 0%, rgba(2,8,20,.04) 8%, rgba(2,8,20,.12) 18%, rgba(2,8,20,.25) 30%, rgba(15,26,54,.42) 45%, rgba(15,26,54,.65) 62%, rgba(15,26,54,.86) 78%, rgba(15,26,54,1) 100%) !important;
   border-top: 0 !important;
 }
 html body main section#contact.contact-section::after { content: none !important; }
@@ -1587,7 +1587,7 @@ html body footer.site-footer { background: linear-gradient(to bottom, #0f1a36 0%
   #services .service-mobile-card p{font-size:11.5px;line-height:1.5;text-align:center;margin:0;color:#aebed1;}
   #services .services-projects-cta{margin-top:22px;text-align:center;padding-bottom:36px;}
   #services .services-projects-cta .btn{font-size:13px;padding:14px 18px;max-width:100%;white-space:normal;}
-  #contact.contact-section{padding-top:6.4rem !important;padding-bottom:3rem !important;}
+  #contact.contact-section{margin-top:18px !important;padding-top:5.8rem !important;padding-bottom:3rem !important;}
   #contact.contact-section::before{top:-88px !important;height:105px !important;left:-1% !important;right:-1% !important;background-size:100% 100%,100% 100% !important;}
   #contact .section-heading{font-size:clamp(2rem,8vw,2.55rem) !important;line-height:1.12 !important;}
   #contact p{font-size:1rem !important;line-height:1.65 !important;}
