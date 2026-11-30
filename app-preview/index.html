@@ -310,6 +310,7 @@ document.getElementById('installGuideClose').onclick=()=>installGuide.classList.
 installGuide.addEventListener('click',e=>{if(e.target===installGuide)installGuide.classList.remove('open');});
 window.addEventListener('appinstalled',()=>{setInstalledCTA();});
 const posts=[
+{category:"Swimming",title:"Fins: A Training Tool, Not a Shortcut to Better Technique",desc:"How fins change swimming mechanics, when they can support training, and why their value must be assessed once they are removed.",date:"Latest blog",url:"https://www.liviococozza.com/blog/fins-training-tool-not-shortcut-better-technique.html",image:"https://www.liviococozza.com/images/swimmer_fins_no_text.webp"},
 {category:"PE",title:"Acrobatics in Physical Education: Balance, Trust and Cooperation",desc:"A learning experience built around movement, balance, teamwork and mutual trust.",date:"Latest blog",url:"https://liviococozza.com/blog/acrobatics-physical-education-balance-trust-cooperation.html",image:""},
 {category:"Methodology",title:"Action and Reaction: Every Choice Has a Consequence",desc:"A reflection on choices, responsibility and how actions shape our sporting and everyday lives.",date:"Blog",url:"https://liviococozza.com/blog/action-and-reaction-every-choice-has-a-consequence.html",image:"https://liviococozza.com/images/Azione%20e%20reazione_%20sport%20e%20vita%20quotidiana.png"},
 {category:"Methodology",title:"Empathy Is Built Through Experience",desc:"Why experience, observation and shared moments can develop empathy in sport and education.",date:"Blog",url:"https://liviococozza.com/blog/empathy-is-built-through-experience.html",image:"https://liviococozza.com/images/Allenatore%20di%20nuoto%20tra%20onde%20turchesi.webp"},
@@ -329,7 +330,8 @@ async function syncBlogPosts(){
   if(!response.ok)return;
   const xml=new DOMParser().parseFromString(await response.text(),'application/xml');
   const urls=[...xml.querySelectorAll('loc')].map(x=>x.textContent.trim()).filter(u=>u.includes('/blog/'));
-  const latest=urls.slice(0,4);
+  const featuredUrl='https://www.liviococozza.com/blog/fins-training-tool-not-shortcut-better-technique.html';
+  const latest=[featuredUrl,...urls.filter(u=>u!==featuredUrl).slice(0,3)];
   const dynamicPosts=await Promise.all(latest.map(async url=>{
    try{
     const page=await fetch(url,{cache:'no-store'});if(!page.ok)return null;
