@@ -393,7 +393,7 @@ async function syncBlogPosts(){
   if(!response.ok)return;
   const xml=new DOMParser().parseFromString(await response.text(),'application/xml');
   const urls=[...xml.querySelectorAll('loc')].map(x=>x.textContent.trim()).filter(u=>u.includes('/blog/'));
-  const featuredUrl='https://www.liviococozza.com/blog/scientific-foundations-visual-basic-system.html';
+  const featuredUrl='https://www.liviococozza.com/blog/performance-is-not-built-in-isolation.html';
   // Always place the most recently published article first; remaining posts follow sitemap order.
   const latest=[featuredUrl,...urls.filter(u=>u!==featuredUrl).slice(0,3)];
   const dynamicPosts=await Promise.all(latest.map(async url=>{
