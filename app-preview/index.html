@@ -263,6 +263,69 @@ body:before{animation:colorFlow 1.8s ease-in-out infinite alternate!important}
 @media(max-width:360px){.top .logo{width:43px!important;height:51px!important;flex-basis:43px!important}}
 
 .install-guide{position:fixed;inset:0;z-index:9999;background:rgba(1,8,20,.78);display:none;align-items:center;justify-content:center;padding:20px}.install-guide.open{display:flex}.install-guide-card{width:min(100%,440px);background:#0b2344;border:1px solid rgba(36,197,232,.45);border-radius:22px;padding:22px;color:#f7fbff;box-shadow:0 18px 60px rgba(0,0,0,.45)}.install-guide-card h2{margin:0 0 8px;font-size:22px}.install-guide-card p{color:#c1d2e6;font-size:13px;line-height:1.5}.install-guide-card ol{padding-left:22px;color:#e7f2fc;font-size:14px;line-height:1.65}.install-guide-card .guide-close{border:0;border-radius:11px;background:#24c5e8;color:#05203d;font-weight:800;padding:11px 16px;width:100%;margin-top:10px;cursor:pointer}.install-guide-card .guide-note{font-size:11px;color:#9db4ce;margin-top:12px}
+
+/* Responsive refinements: app tablet and phone */
+@media(max-width:900px){
+ .app{max-width:760px;padding-left:clamp(14px,3vw,22px);padding-right:clamp(14px,3vw,22px)}
+ .top{padding-top:clamp(16px,3vw,24px)}
+ .hero{min-height:clamp(190px,28vw,250px);padding:clamp(20px,4vw,30px)}
+ .topic-icons{gap:clamp(7px,1.5vw,11px)}
+ .topic-icons a{min-height:96px;padding:12px 5px}
+ .topic-icons span{font-size:clamp(30px,5vw,38px)}
+ .feature{grid-template-columns:clamp(100px,18vw,140px) minmax(0,1fr);gap:12px}
+ .thumb{width:100%;min-height:110px}
+ .bottom{padding-left:12px;padding-right:12px}
+}
+@media(max-width:600px){
+ .app{padding:0 12px calc(105px + env(safe-area-inset-bottom))}
+ .top{padding:14px 0 12px;gap:8px}
+ .brand{gap:7px;min-width:0}
+ .logo{width:48px;height:58px;flex-basis:48px}
+ .brandtext{font-size:clamp(16px,4.6vw,19px);white-space:nowrap}
+ .brandtext small{font-size:9px;letter-spacing:.8px;margin-top:4px}
+ .iconbtn{width:38px;height:38px;flex:0 0 38px;border-radius:12px}
+ .hero{padding:19px 16px;min-height:190px;border-radius:18px;background-position:58% center}
+ .eyebrow{font-size:9px;letter-spacing:1.4px}
+ h1{font-size:clamp(23px,7vw,29px);max-width:100%;overflow-wrap:anywhere}
+ .hero p{font-size:12px;max-width:95%}
+ .hero .cta{margin-top:13px;padding:8px 11px;font-size:11px}
+ .sectionhead{margin:20px 2px 11px;gap:8px;align-items:center}
+ .sectionhead h2{font-size:16px}
+ .sectionhead button{font-size:11px;white-space:nowrap}
+ .searchbox input{padding:11px;font-size:12px}
+ .topic-icons{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 4px}
+ .topic-icons a{min-height:88px;padding:12px 5px;border-radius:15px;gap:7px}
+ .topic-icons span{font-size:32px}
+ .topic-icons b{font-size:11px;white-space:normal;line-height:1.2}
+ .feature{grid-template-columns:88px minmax(0,1fr);gap:10px;padding:9px;border-radius:15px}
+ .thumb{width:88px;min-height:88px;border-radius:10px}
+ .tag{font-size:8px;letter-spacing:.8px;margin:2px 0 4px}
+ .feature h3{font-size:13px;line-height:1.25}
+ .feature p{font-size:10px;line-height:1.4}
+ .meta{font-size:9px;margin-top:7px}
+ .quickgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .quick{padding:11px;min-height:90px;border-radius:14px}
+ .quick .emoji{font-size:20px}
+ .quick strong{font-size:12px;margin:6px 0 3px}
+ .quick small{font-size:9px}
+ .bottom{padding:8px 7px calc(8px + env(safe-area-inset-bottom))}
+ .nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .navbtn{font-size:9px;padding:3px;gap:4px;min-width:0}
+ .navbtn .symbol{font-size:18px}
+ footer{font-size:9px;padding:18px 0 6px}
+}
+@media(max-width:380px){
+ .app{padding-left:9px;padding-right:9px}
+ .brandtext{font-size:15px}
+ .brandtext small{font-size:8px}
+ .hero{padding:17px 13px;min-height:180px}
+ .feature{grid-template-columns:76px minmax(0,1fr);gap:8px;padding:8px}
+ .thumb{width:76px;min-height:78px}
+ .feature h3{font-size:12px}
+ .feature p{font-size:9px}
+ .quick{padding:9px}
+}
+
 </style>
 </head>
 <body>
