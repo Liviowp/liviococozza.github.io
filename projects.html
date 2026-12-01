@@ -40,6 +40,58 @@
     .project-lightbox img{max-width:94vw;max-height:90vh;object-fit:contain;border-radius:10px;box-shadow:0 18px 60px rgba(0,0,0,.5)}
     .project-lightbox button{position:absolute;top:18px;right:24px;border:0;background:transparent;color:#fff;font-size:2.4rem;cursor:pointer}
 \n    @media(max-width:700px){.projects-page{padding:7.5rem 1rem 4rem}.projects-grid{grid-template-columns:1fr;gap:1rem}.project-item img{height:235px}}
+  
+    /* Responsive refinements for Projects page: tablet and mobile */
+    .projects-page,.projects-page *{box-sizing:border-box}
+    .projects-intro{width:100%;padding-inline:clamp(0px,2vw,20px)}
+    .projects-intro p{line-height:1.55}
+    .projects-grid{width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}
+    .project-item img{height:clamp(220px,24vw,310px);object-fit:contain;background:#f8fafc}
+    .project-item figcaption{padding:clamp(.85rem,2vw,1.25rem)}
+    .project-item h2{overflow-wrap:anywhere}
+    .project-item p{line-height:1.55}
+    .project-collection{margin-top:clamp(2.5rem,5vw,4.2rem)}
+    .collection-heading{width:100%;max-width:780px}
+    .project-lightbox{padding:2vh 2vw}
+    .project-lightbox img{max-width:96vw;max-height:88svh}
+    @media(max-width:900px){
+      .projects-page{padding:10.5rem 1.25rem 4rem!important}
+      .projects-intro{margin-bottom:2.25rem}
+      .projects-intro .section-label{font-size:.72rem;letter-spacing:.16em}
+      .projects-intro h1.section-heading{font-size:clamp(2rem,5vw,2.7rem);line-height:1.1}
+      .projects-intro p{font-size:1rem;max-width:680px}
+      .projects-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+      .project-item img{height:clamp(200px,30vw,260px)}
+      .collection-heading{margin-bottom:1.2rem}
+      .project-category{font-size:.66rem;letter-spacing:.1em}
+      .project-item h2{font-size:1.08rem}
+      .project-item p{font-size:.82rem}
+    }
+    @media(max-width:620px){
+      .projects-page{padding:9.5rem 1rem 3.25rem!important}
+      .projects-intro{padding:0 .2rem;margin-bottom:1.8rem}
+      .projects-intro .section-label{font-size:.65rem;letter-spacing:.12em}
+      .projects-intro h1.section-heading{font-size:2rem;margin:.25rem 0 .55rem}
+      .projects-intro p{font-size:.9rem;line-height:1.5}
+      .projects-grid{grid-template-columns:1fr;gap:.9rem}
+      .project-item{border-radius:12px}
+      .project-item img{height:auto;max-height:260px;min-height:180px;object-fit:contain;background:#f8fafc}
+      .project-item figcaption{padding:.85rem 1rem 1rem}
+      .project-category{font-size:.62rem}
+      .project-item h2{font-size:1.05rem}
+      .project-item p{font-size:.82rem;line-height:1.5}
+      .project-collection{margin-top:2.5rem}
+      .collection-heading h2{font-size:1.45rem}
+      .collection-heading p{font-size:.9rem;line-height:1.5}
+      .project-lightbox button{top:8px;right:12px;font-size:2rem}
+    }
+    @media(max-width:380px){
+      .projects-page{padding-left:.75rem!important;padding-right:.75rem!important}
+      .projects-intro h1.section-heading{font-size:1.8rem}
+      .project-item figcaption{padding:.75rem}
+      .project-item p{font-size:.78rem}
+    }
+
   </style>
 
 
