@@ -1800,7 +1800,7 @@ header.site-nav .brand-copy { display:flex !important; flex-direction:column !im
 }
 
 
-/* Animated waterline beneath the homepage wordmark */
+/* Single moving waterline positioned clearly below the complete wordmark */
 header.site-nav a.brand-name {
   position:relative !important;
   overflow:visible !important;
@@ -1809,61 +1809,50 @@ header.site-nav .brand-waterline {
   position:absolute !important;
   display:block !important;
   left:124px !important;
-  top:57px !important;
+  top:79px !important;
   width:clamp(205px,21vw,280px) !important;
-  height:27px !important;
+  height:24px !important;
   overflow:visible !important;
   pointer-events:none !important;
 }
-.brand-waterline path {
+.brand-waterline-main {
   fill:none;
+  stroke:#19c8f5;
+  stroke-width:2.6;
   stroke-linecap:round;
   stroke-linejoin:round;
   vector-effect:non-scaling-stroke;
+  stroke-dasharray:58 16;
+  filter:drop-shadow(0 0 3px rgba(0,191,255,.55));
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:brand-water-motion 3.8s ease-in-out infinite alternate,
+            brand-water-flow 5.2s linear infinite;
 }
-.brand-waterline-glow {
-  stroke:#00bfff;
-  stroke-width:8;
-  opacity:.22;
-  filter:blur(4px);
-  stroke-dasharray:34 16;
-  animation:brand-water-drift 5.5s linear infinite;
+@keyframes brand-water-motion {
+  0% { transform:translateY(-2px) scaleY(.78) skewX(-2deg); }
+  50% { transform:translateY(2px) scaleY(1.18) skewX(1deg); }
+  100% { transform:translateY(-1px) scaleY(.88) skewX(-1deg); }
 }
-.brand-waterline-main {
-  stroke:#13bff5;
-  stroke-width:2.4;
-  stroke-dasharray:42 14;
-  animation:brand-water-drift 4.2s linear infinite;
-}
-.brand-waterline-highlight {
-  stroke:#72eaff;
-  stroke-width:1.15;
-  opacity:.72;
-  stroke-dasharray:26 18;
-  animation:brand-water-drift-reverse 6s linear infinite;
-}
-@keyframes brand-water-drift {
-  to { stroke-dashoffset:-112; }
-}
-@keyframes brand-water-drift-reverse {
-  to { stroke-dashoffset:88; }
+@keyframes brand-water-flow {
+  to { stroke-dashoffset:-148; }
 }
 @media(max-width:900px) {
   header.site-nav .brand-waterline {
     left:91px !important;
-    top:43px !important;
+    top:61px !important;
     width:clamp(155px,28vw,215px) !important;
-    height:22px !important;
+    height:21px !important;
   }
 }
 @media(max-width:620px) {
   header.site-nav .brand-waterline {
     left:80px !important;
-    top:39px !important;
+    top:55px !important;
     width:clamp(135px,43vw,185px) !important;
-    height:19px !important;
+    height:18px !important;
   }
 }
 @media(prefers-reduced-motion:reduce) {
-  .brand-waterline path { animation:none !important; }
+  .brand-waterline-main { animation:none !important; }
 }
