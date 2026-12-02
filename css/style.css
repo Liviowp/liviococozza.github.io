@@ -1848,7 +1848,7 @@ header.site-nav .brand-waterline {
   filter:blur(4px);
   transform-box:fill-box;
   transform-origin:center;
-  animation:brand-water-back 4.2s ease-in-out infinite alternate;
+  animation:brand-water-back 3.6s ease-in-out infinite alternate;
 }
 .brand-waterline-main {
   stroke:#13bff5;
@@ -1856,7 +1856,7 @@ header.site-nav .brand-waterline {
   filter:drop-shadow(0 0 2px rgba(0,191,255,.35));
   transform-box:fill-box;
   transform-origin:center;
-  animation:brand-water-main 3s ease-in-out infinite alternate;
+  animation:brand-water-main 2.5s ease-in-out infinite alternate;
 }
 .brand-waterline-highlight {
   stroke:#72eaff;
@@ -1864,7 +1864,7 @@ header.site-nav .brand-waterline {
   opacity:.72;
   transform-box:fill-box;
   transform-origin:center;
-  animation:brand-water-front 3.6s ease-in-out infinite alternate;
+  animation:brand-water-front 3.1s ease-in-out infinite alternate;
 }
 @keyframes brand-water-back {
   0% { transform:translate(-5px,2px) scaleY(.88) skewX(-1deg); }
