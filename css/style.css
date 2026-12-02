@@ -1889,11 +1889,11 @@ header.site-nav .brand-waterline {
 }
 @media(max-width:620px) {
   header.site-nav .brand-waterline {
-    left:70px !important;
-    right:0 !important;
+    left:5px !important;
+    right:auto !important;
     top:52px !important;
-    width:calc(100% - 70px) !important;
-    max-width:260px !important;
+    width:240px !important;
+    max-width:calc(100vw - 270px) !important;
     height:15px !important;
   }
 }
