@@ -1758,3 +1758,43 @@ header.site-nav .brand-copy { display:flex !important; flex-direction:column !im
   .site-nav .nav-stack nav { transform: translateY(-14px) !important; }
   .site-nav .aquatic-shortcuts { transform: translateY(-6px) !important; }
 }
+
+
+/* Natural water movement for the homepage wave transition */
+.home-about-wave svg {
+  overflow: visible;
+}
+.home-about-wave .wave-flow {
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform;
+}
+.home-about-wave .wave-flow-back {
+  animation: water-flow-back 8s ease-in-out infinite alternate;
+  opacity: .48;
+}
+.home-about-wave .wave-flow-main {
+  animation: water-flow-main 6.5s ease-in-out infinite alternate;
+}
+.home-about-wave .wave-flow-front {
+  animation: water-flow-front 5.2s ease-in-out infinite alternate;
+  opacity: .78;
+}
+@keyframes water-flow-back {
+  0% { transform: translate(-9px, 3px) scaleY(.94); }
+  100% { transform: translate(10px, -4px) scaleY(1.06); }
+}
+@keyframes water-flow-main {
+  0% { transform: translate(10px, -3px) scaleY(.92); }
+  100% { transform: translate(-10px, 4px) scaleY(1.08); }
+}
+@keyframes water-flow-front {
+  0% { transform: translate(-7px, 2px) scaleY(1.04); }
+  100% { transform: translate(8px, -3px) scaleY(.94); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-about-wave .wave-flow {
+    animation: none !important;
+    will-change: auto;
+  }
+}
