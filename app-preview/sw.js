@@ -1,4 +1,4 @@
-const CACHE_NAME = 'scm-preview-shell-v46';
+const CACHE_NAME = 'scm-preview-shell-v47';
 const SHELL = ['./', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {
