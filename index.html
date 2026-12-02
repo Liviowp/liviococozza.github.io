@@ -477,7 +477,7 @@
     </div>
   </div>
   <div class="lc-blog-list lc-blog-latest"><article class="lc-blog-card"><a class="lc-blog-card-image" href="blog/the-cost-of-educating.html" aria-label="Read The Cost of Educating"><img src="images/education-beyond-teaching.png" alt="Teacher encouraging students to think independently and take responsibility" loading="lazy"></a><div class="lc-blog-card-copy"><span class="lc-blog-category">EDUCATION &amp; COACHING</span><h3><a href="blog/the-cost-of-educating.html">The Cost of Educating: When Teachers Are No Longer Allowed to Teach</a></h3><p>A personal reflection on modern education, parental overprotection and the changing role of teachers.</p></div><a class="lc-blog-card-arrow" href="blog/the-cost-of-educating.html" aria-label="Read article">↗</a></article><article class="lc-blog-card"><a class="lc-blog-card-image" href="blog/breaststroke-timing.html" aria-label="Read Breaststroke Timing"><img src="images/Infografica%20sul%20tempismo%20della%20rana%20in%20piscina.png" alt="Breaststroke swimmer demonstrating pull, kick and glide" loading="lazy"></a><div class="lc-blog-card-copy"><span class="lc-blog-category">SWIMMING TECHNIQUE &amp; METHODOLOGY</span><h3><a href="blog/breaststroke-timing.html">Breaststroke Timing</a></h3><p>The coordination of pull, kick and glide, and how technique adapts to race distance and individual characteristics.</p></div><a class="lc-blog-card-arrow" href="blog/breaststroke-timing.html" aria-label="Read article">↗</a></article>
-<article class="lc-blog-card"><a class="lc-blog-card-image" href="blog/from-training-stimulus-to-performance-adaptation.html" aria-label="Read From Training Stimulus to Performance Adaptation"><img src="images/chapter2-original-cover.jpg" alt="Training adaptation and practical 8 by 100 metre threshold set" loading="lazy"></a><div class="lc-blog-card-copy"><span class="lc-blog-category">SWIMMING PERFORMANCE</span><h3><a href="blog/from-training-stimulus-to-performance-adaptation.html">From Training Stimulus to Performance Adaptation</a></h3><p>Training load, fatigue, recovery and technical quality — and how coaches adjust the work in the pool.</p></div><a class="lc-blog-card-arrow" href="blog/from-training-stimulus-to-performance-adaptation.html" aria-label="Read article">↗</a></article>
+
 </div>
   <div class="lc-blog-all-cta"><a href="https://www.liviococozza.com/blog.html" class="btn btn-primary">View All Articles <span aria-hidden="true">↗</span></a></div>
   <style>
@@ -486,6 +486,8 @@
     #blog .lc-blog-heading .section-label{font-size:.8rem!important;font-weight:700!important;letter-spacing:.2em!important;margin-bottom:.5rem!important;display:inline-block!important;text-align:center!important;text-transform:uppercase!important}
     #blog .lc-blog-intro{margin:.5rem 0 0;color:#9bb4cc;font-size:1rem}
     #blog .lc-blog-latest{display:flex;flex-direction:column;gap:.5rem;max-width:850px;margin:0 auto}
+    /* Keep the homepage concise: show no more than the two latest articles. */
+    #blog .lc-blog-latest>.lc-blog-card:nth-of-type(n+3){display:none}
 #blog .lc-blog-card{display:grid;grid-template-columns:135px minmax(0,1fr);gap:.75rem;align-items:center;min-width:0;overflow:hidden;padding:.5rem;border:1px solid rgba(73,148,201,.24);border-radius:11px;background:rgba(8,24,46,.78);transition:border-color .2s,transform .2s}
 #blog .lc-blog-card:hover{border-color:rgba(0,218,255,.58);transform:translateY(-1px)}
 #blog .lc-blog-card .lc-blog-card-image{display:block;width:135px;height:82px;overflow:hidden;border-radius:7px;margin:0}
