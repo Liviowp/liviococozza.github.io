@@ -1800,10 +1800,23 @@ header.site-nav .brand-copy { display:flex !important; flex-direction:column !im
 }
 
 
-/* Original layered waterline restored, positioned below the full name */
+/* Replace the former static brand underline with one continuous animated water wave */
 header.site-nav a.brand-name {
   position:relative !important;
   overflow:visible !important;
+  text-decoration:none !important;
+  border-bottom:0 !important;
+  background-image:none !important;
+}
+header.site-nav a.brand-name::before,
+header.site-nav a.brand-name::after,
+header.site-nav .brand-name-text::before,
+header.site-nav .brand-name-text::after {
+  content:none !important;
+  display:none !important;
+  border:0 !important;
+  background:none !important;
+  box-shadow:none !important;
 }
 header.site-nav .brand-waterline {
   position:absolute !important;
@@ -1820,33 +1833,45 @@ header.site-nav .brand-waterline {
   stroke-linecap:round;
   stroke-linejoin:round;
   vector-effect:non-scaling-stroke;
+  stroke-dasharray:none !important;
 }
 .brand-waterline-glow {
   stroke:#00bfff;
   stroke-width:8;
   opacity:.22;
   filter:blur(4px);
-  stroke-dasharray:34 16;
-  animation:brand-water-drift 5.5s linear infinite;
+  animation:brand-water-back 7s ease-in-out infinite alternate;
+  transform-box:fill-box;
+  transform-origin:center;
 }
 .brand-waterline-main {
   stroke:#13bff5;
   stroke-width:2.4;
-  stroke-dasharray:42 14;
-  animation:brand-water-drift 4.2s linear infinite;
+  filter:drop-shadow(0 0 2px rgba(0,191,255,.35));
+  animation:brand-water-main 5s ease-in-out infinite alternate;
+  transform-box:fill-box;
+  transform-origin:center;
 }
 .brand-waterline-highlight {
   stroke:#72eaff;
   stroke-width:1.15;
   opacity:.72;
-  stroke-dasharray:26 18;
-  animation:brand-water-drift-reverse 6s linear infinite;
+  animation:brand-water-front 6s ease-in-out infinite alternate;
+  transform-box:fill-box;
+  transform-origin:center;
 }
-@keyframes brand-water-drift {
-  to { stroke-dashoffset:-112; }
+@keyframes brand-water-back {
+  0% { transform:translate(-5px,2px) scaleY(.88); }
+  100% { transform:translate(6px,-2px) scaleY(1.12); }
 }
-@keyframes brand-water-drift-reverse {
-  to { stroke-dashoffset:88; }
+@keyframes brand-water-main {
+  0% { transform:translate(5px,-2px) scaleY(.86) skewX(-1deg); }
+  50% { transform:translate(-3px,2px) scaleY(1.14) skewX(1deg); }
+  100% { transform:translate(4px,-1px) scaleY(.94) skewX(-.5deg); }
+}
+@keyframes brand-water-front {
+  0% { transform:translate(-4px,1px) scaleY(1.1); }
+  100% { transform:translate(5px,-2px) scaleY(.9); }
 }
 @media(max-width:900px) {
   header.site-nav .brand-waterline {
