@@ -429,10 +429,16 @@ async function syncBlogPosts(){
   const response=await fetch('/sitemap.xml',{cache:'no-store'});
   if(!response.ok)return;
   const xml=new DOMParser().parseFromString(await response.text(),'application/xml');
-  const urls=[...xml.querySelectorAll('loc')].map(x=>x.textContent.trim()).filter(u=>u.includes('/blog/'));
-  const featuredUrl='https://www.liviococozza.com/blog/breaststroke-timing.html';
-  // Always place the most recently published article first; remaining posts follow sitemap order.
-  const latest=[featuredUrl,...urls.filter(u=>u!==featuredUrl).slice(0,3)];
+  const entries=[...xml.querySelectorAll('url')].map(node=>({
+   url:node.querySelector('loc')?.textContent?.trim()||'',
+   lastmod:node.querySelector('lastmod')?.textContent?.trim()||''
+  })).filter(item=>item.url.includes('/blog/'));
+  // Sitemap lastmod is the publication/update source of truth; entries without it retain sitemap order.
+  entries.sort((a,b)=>{
+   const da=Date.parse(a.lastmod)||0,db=Date.parse(b.lastmod)||0;
+   return db-da;
+  });
+  const latest=entries.slice(0,4).map(item=>item.url);
   const dynamicPosts=await Promise.all(latest.map(async url=>{
    try{
     const page=await fetch(url,{cache:'no-store'});if(!page.ok)return null;
