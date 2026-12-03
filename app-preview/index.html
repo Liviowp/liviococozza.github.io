@@ -445,13 +445,13 @@ async function syncBlogPosts(){
     const doc=new DOMParser().parseFromString(await page.text(),'text/html');
     const title=doc.querySelector('h1')?.textContent?.trim()||doc.querySelector('title')?.textContent?.trim()||'Article';
     const desc=doc.querySelector('meta[name="description"]')?.content||doc.querySelector('meta[property="og:description"]')?.content||'Read the latest article.';
-    const image=doc.querySelector('meta[property="og:image"]')?.content||doc.querySelector('img')?.src||'';
+    const image=doc.querySelector('meta[property="og:image"]')?.content||doc.querySelector('.article-body figure img')?.src||doc.querySelector('main figure img')?.src||'';
     const txt=(title+' '+desc+' '+url).toLowerCase();
     let category='Methodology';
     if(/water.?polo|polo/.test(txt))category='Water Polo';
     else if(/physical education|pe teacher|school|student|acrobatics/.test(txt))category='PE';
     else if(/swim|freestyle|stroke|pool/.test(txt))category='Swimming';
-    return {category,title,desc,date:'From blog',url:url+(url.includes('?')?'&':'?')+'v=20261203-1843',image};
+    return {category,title,desc,date:'From blog',url:url+(url.includes('?')?'&':'?')+'v=20261203-1957',image};
    }catch(e){return null;}
   }));
   const valid=dynamicPosts.filter(Boolean);
