@@ -44,7 +44,7 @@
   banner.setAttribute('aria-modal','false');
   banner.setAttribute('aria-label','Cookie preferences');
   banner.hidden=true;
-  banner.innerHTML='<p class="lc-cookie-title">Your privacy matters</p><p>We use optional Google Analytics cookies to understand how visitors use this website and improve its content. Analytics is activated only if you choose “Accept analytics”. You can reject optional cookies or change your choice at any time. Read our <a href="'+(location.pathname.indexOf('/blog/')===0?'../cookie-policy.html':'cookie-policy.html')+'">Cookie Policy</a>.</p><div class="lc-cookie-actions"><button type="button" class="lc-reject">Reject optional</button><button type="button" class="lc-accept">Accept analytics</button></div>';
+  banner.innerHTML='<p class="lc-cookie-title">Your privacy matters</p><p>We use optional Google Analytics cookies to understand how visitors use this website and improve its content. Analytics is activated only if you choose “Accept analytics”. You can reject optional cookies or change your choice at any time. Read our <a href="'+'https://www.liviococozza.com/cookie-policy.html'+'">Cookie Policy</a>.</p><div class="lc-cookie-actions"><button type="button" class="lc-reject">Reject optional</button><button type="button" class="lc-accept">Accept analytics</button></div>';
   var settings=document.createElement('button');
   settings.id='lc-cookie-settings';
   settings.type='button';
