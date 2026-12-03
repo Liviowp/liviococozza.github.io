@@ -451,7 +451,7 @@ async function syncBlogPosts(){
     if(/water.?polo|polo/.test(txt))category='Water Polo';
     else if(/physical education|pe teacher|school|student|acrobatics/.test(txt))category='PE';
     else if(/swim|freestyle|stroke|pool/.test(txt))category='Swimming';
-    return {category,title,desc,date:'From blog',url,image};
+    return {category,title,desc,date:'From blog',url:url+(url.includes('?')?'&':'?')+'v=20261203-1843',image};
    }catch(e){return null;}
   }));
   const valid=dynamicPosts.filter(Boolean);
