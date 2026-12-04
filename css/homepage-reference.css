@@ -2706,3 +2706,18 @@ html body #blog .lc-blog-card-copy h3 a:active {
   border-bottom:0 !important;
   box-shadow:none !important;
 }
+
+
+/* Blog archive category pills: no underlines in any interaction state */
+html body main.blog-archive .blog-category-nav a,
+html body main.blog-archive .blog-category-nav a:link,
+html body main.blog-archive .blog-category-nav a:visited,
+html body main.blog-archive .blog-category-nav a:hover,
+html body main.blog-archive .blog-category-nav a:focus,
+html body main.blog-archive .blog-category-nav a:active {
+  text-decoration:none !important;
+  text-decoration-line:none !important;
+  text-decoration-thickness:0 !important;
+  border-bottom:0 !important;
+  box-shadow:none !important;
+}
