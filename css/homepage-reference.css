@@ -2197,3 +2197,9 @@ html body main section#contact.contact-section > .container { z-index:2 !importa
   header.site-nav .aquatic-shortcuts { gap:3px !important; }
   header.site-nav .aquatic-shortcut { font-size:8.5px !important; padding:3px 4px !important; }
 }
+
+
+/* Restore the earlier breathing room below the fixed site navigation on every article */
+html body main.article-page {
+  margin-top: 24px !important;
+}
