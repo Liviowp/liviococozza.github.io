@@ -2691,3 +2691,18 @@ html body .article-title-row > a.article-back:focus {
     padding:.45rem .7rem !important;
   }
 }
+
+
+/* Homepage latest-articles titles: remove browser/theme underlines in every state */
+html body #blog .lc-blog-card-copy h3 a,
+html body #blog .lc-blog-card-copy h3 a:link,
+html body #blog .lc-blog-card-copy h3 a:visited,
+html body #blog .lc-blog-card-copy h3 a:hover,
+html body #blog .lc-blog-card-copy h3 a:focus,
+html body #blog .lc-blog-card-copy h3 a:active {
+  text-decoration:none !important;
+  text-decoration-line:none !important;
+  text-decoration-thickness:0 !important;
+  border-bottom:0 !important;
+  box-shadow:none !important;
+}
