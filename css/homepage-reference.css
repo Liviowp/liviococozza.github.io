@@ -2360,3 +2360,42 @@ html body main.article-wrap .references a:hover {
   color:#a8edff !important;
   -webkit-text-fill-color:#a8edff !important;
 }
+
+
+/* FINAL SITE-WIDE TEXT COLOUR ENFORCEMENT — desktop, tablet and mobile.
+   Purple, dark blue and black are not permitted for readable text. */
+html body :is(p,li,dt,dd,blockquote,figcaption,label,small,summary,
+  .site-footer,.site-footer div,.site-footer span,.site-footer p,
+  .article-meta,.article-deck,.archive-card p,.section-subheading) {
+  color:#DCE7F1 !important;
+  -webkit-text-fill-color:#DCE7F1 !important;
+}
+html body a,
+html body a:link,
+html body a:visited,
+html body footer.site-footer a,
+html body footer.site-footer a:link,
+html body footer.site-footer a:visited,
+html body footer.site-footer nav a,
+html body footer.site-footer nav a:link,
+html body footer.site-footer nav a:visited {
+  color:#67DDF4 !important;
+  -webkit-text-fill-color:#67DDF4 !important;
+  text-decoration-color:#67DDF4 !important;
+}
+html body a:hover,
+html body a:focus-visible,
+html body footer.site-footer a:hover,
+html body footer.site-footer a:focus-visible {
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+  text-decoration-color:#FFFFFF !important;
+}
+html body :is(h1,h2,h3,h4,h5,h6,.section-heading,.category-heading h2,
+  .article-shell h1,.article-body h2,.site-footer strong) {
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+}
+html body :is(button,.btn,.btn-primary,.btn-secondary,input,textarea,select) {
+  -webkit-text-fill-color:currentColor;
+}
