@@ -2419,3 +2419,19 @@ html body header.site-nav a.brand-name:visited .brand-name-text {
     text-shadow:0 2px 3px rgba(0,0,0,.72),0 0 18px rgba(255,255,255,.2) !important;
   }
 }
+
+
+/* Main navigation uses the same light-blue accent as the aquatic category links. */
+html body header.site-nav nav ul.nav-links a.nav-link,
+html body header.site-nav nav ul.nav-links a.nav-link:link,
+html body header.site-nav nav ul.nav-links a.nav-link:visited,
+html body header.site-nav nav ul.nav-links a.nav-link.active {
+  color:#7DD3FC !important;
+  -webkit-text-fill-color:#7DD3FC !important;
+  opacity:1 !important;
+}
+html body header.site-nav nav ul.nav-links a.nav-link:hover,
+html body header.site-nav nav ul.nav-links a.nav-link:focus-visible {
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+}
