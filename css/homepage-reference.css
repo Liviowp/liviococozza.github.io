@@ -2349,3 +2349,46 @@ article a:focus {
  html body header.site-nav .mobile-header-app-link{top:8px!important}
  html body main.article-page{padding-top:15.5rem!important}
 }
+
+
+/* Final correction: navigation and CTA labels must never inherit article-link underlines */
+header.site-nav a,
+header.site-nav a:visited,
+header.site-nav a:hover,
+header.site-nav a:focus,
+header.site-nav a:active,
+.mobile-header-app-link,
+.mobile-header-app-link:visited,
+.mobile-header-app-link:hover,
+.mobile-header-app-link:focus,
+a.article-back,
+a.article-back:visited,
+a.article-back:hover,
+a.article-back:focus,
+a.btn,
+a.button,
+.button a,
+.cta-button,
+.hero a,
+.project-card a,
+.service-card a {
+  text-decoration:none!important;
+  text-decoration-line:none!important;
+}
+@media(max-width:900px){
+ html body header.site-nav .nav-links{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ html body header.site-nav .nav-links>li:nth-child(5){grid-column:2!important}
+ html body header.site-nav .nav-links>li:nth-child(6){grid-column:3!important}
+ html body header.site-nav .nav-links>li:nth-child(7){grid-column:4!important}
+ html body header.site-nav .nav-links>li>a{text-decoration:none!important;text-decoration-line:none!important}
+ html body header.site-nav .aquatic-shortcuts a{text-decoration:none!important;text-decoration-line:none!important}
+}
+/* Preserve a subtle underline only for genuine inline article references, not buttons/navigation */
+.article-page p a:not(.article-back),
+.article-page li a,
+article p a,
+article li a {
+ text-decoration:underline;
+ text-decoration-color:rgba(244,246,248,.58);
+ text-underline-offset:3px;
+}
