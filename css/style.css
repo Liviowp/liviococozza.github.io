@@ -1892,3 +1892,46 @@ header.site-nav .brand-waterline {
 @media(prefers-reduced-motion:reduce) {
   .brand-waterline path { animation:none !important; }
 }
+
+
+/* GLOBAL READABILITY STANDARD — avoid low-contrast text on the dark site theme.
+   Text palette: white / light grey / bright cyan only. Dark colours remain
+   available for backgrounds, borders and decorative elements, never for text. */
+:root {
+  --color-text-main: #F4F8FC;
+  --color-text-dim: #D1DCE8;
+  --color-pool-light: #67DDF4;
+}
+body {
+  color: #F4F8FC;
+}
+body :is(h1,h2,h3,h4,h5,h6,.section-heading,.category-heading h2,.article-shell h1,.article-body h2) {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+body :is(p,li,dt,dd,blockquote,figcaption,label,small,.section-subheading,.article-deck,.article-meta,.category-heading p,.archive-card p,.site-footer,.site-footer p) {
+  color: #DCE7F1 !important;
+  -webkit-text-fill-color: #DCE7F1 !important;
+}
+body a,
+body a:link,
+body a:visited {
+  color: #67DDF4;
+  -webkit-text-fill-color: #67DDF4;
+}
+body a:hover,
+body a:focus-visible {
+  color: #FFFFFF;
+  -webkit-text-fill-color: #FFFFFF;
+}
+body :is(.nav-link,.nav-link:visited,.aquatic-shortcut,.lc-blog-category,.gallery-pill,.hero-badge-top,.section-label) {
+  color: #8BE8FA !important;
+  -webkit-text-fill-color: #8BE8FA !important;
+}
+body :is(.btn,.btn-primary,.btn-secondary,.btn-primary:visited,.btn-secondary:visited,.mobile-header-app-link) {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+body :is(input,textarea,select,option) {
+  color: #F4F8FC;
+}
