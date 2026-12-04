@@ -2426,8 +2426,8 @@ html body header.site-nav nav ul.nav-links a.nav-link,
 html body header.site-nav nav ul.nav-links a.nav-link:link,
 html body header.site-nav nav ul.nav-links a.nav-link:visited,
 html body header.site-nav nav ul.nav-links a.nav-link.active {
-  color:#7DD3FC !important;
-  -webkit-text-fill-color:#7DD3FC !important;
+  color:#8BE8FA !important;
+  -webkit-text-fill-color:#8BE8FA !important;
   opacity:1 !important;
 }
 html body header.site-nav nav ul.nav-links a.nav-link:hover,
