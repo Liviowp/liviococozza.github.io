@@ -2628,3 +2628,66 @@ html body .article-kicker-row > a.article-back {
  html body main.article-shell > .article-kicker-row {gap:.55rem .8rem !important}
  html body .article-kicker-row > a.article-back {font-size:.76rem !important;padding:.4rem .6rem !important}
 }
+
+
+/* Article title row: heading on the left, Back to Blog on the far right */
+html body main.article-page > .article-title-row,
+html body main.article-wrap > .article-title-row,
+html body main.article-shell > .article-title-row,
+html body main.article-container > .article-title-row {
+  display:flex !important;
+  align-items:flex-start !important;
+  justify-content:space-between !important;
+  gap:1.25rem !important;
+  width:100% !important;
+  margin:0 0 1.1rem !important;
+}
+html body .article-title-row > h1 {
+  flex:1 1 auto !important;
+  min-width:0 !important;
+  margin:0 !important;
+}
+html body .article-title-row > a.article-back {
+  display:inline-flex !important;
+  flex:0 0 auto !important;
+  align-items:center !important;
+  justify-content:center !important;
+  margin:.45rem 0 0 auto !important;
+  padding:.55rem .85rem !important;
+  position:relative !important;
+  z-index:20 !important;
+  color:#f4f6f8 !important;
+  background:#0b2943 !important;
+  border:1px solid #00bce8 !important;
+  border-radius:8px !important;
+  font-size:.82rem !important;
+  font-weight:700 !important;
+  letter-spacing:.04em !important;
+  line-height:1.35 !important;
+  text-align:center !important;
+  text-decoration:none !important;
+  white-space:nowrap !important;
+  visibility:visible !important;
+  opacity:1 !important;
+}
+html body .article-title-row > a.article-back:hover,
+html body .article-title-row > a.article-back:focus {
+  color:#fff !important;
+  background:#103a59 !important;
+  border-color:#31d4f4 !important;
+}
+@media(max-width:700px) {
+  html body main.article-page > .article-title-row,
+  html body main.article-wrap > .article-title-row,
+  html body main.article-shell > .article-title-row,
+  html body main.article-container > .article-title-row {
+    flex-wrap:wrap !important;
+    gap:.75rem !important;
+  }
+  html body .article-title-row > h1 { flex:1 1 100% !important; }
+  html body .article-title-row > a.article-back {
+    margin:0 0 0 auto !important;
+    font-size:.76rem !important;
+    padding:.45rem .7rem !important;
+  }
+}
