@@ -2399,3 +2399,23 @@ html body :is(h1,h2,h3,h4,h5,h6,.section-heading,.category-heading h2,
 html body :is(button,.btn,.btn-primary,.btn-secondary,input,textarea,select) {
   -webkit-text-fill-color:currentColor;
 }
+
+
+/* BRAND WORDMARK EXCEPTION — the owner's name must remain pure white,
+   even though general site links use light cyan for readability. */
+html body header.site-nav a.brand-name .brand-name-text,
+html body header.site-nav a.brand-name:link .brand-name-text,
+html body header.site-nav a.brand-name:visited .brand-name-text {
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+  font-weight:850 !important;
+  text-shadow:0 2px 3px rgba(0,0,0,.72),0 0 16px rgba(255,255,255,.16) !important;
+}
+@media (max-width:700px) {
+  html body header.site-nav a.brand-name .brand-name-text {
+    color:#FFFFFF !important;
+    -webkit-text-fill-color:#FFFFFF !important;
+    font-weight:850 !important;
+    text-shadow:0 2px 3px rgba(0,0,0,.72),0 0 18px rgba(255,255,255,.2) !important;
+  }
+}
