@@ -2334,3 +2334,18 @@ article a:focus {
   color:#ffffff !important;
   text-decoration-color:#ffffff !important;
 }
+
+
+/* Final mobile header alignment — keep APP beside the centered brand */
+@media(max-width:900px){
+ html body header.site-nav .nav-content{position:relative!important}
+ html body header.site-nav .brand-name{position:static!important;padding:0 74px!important}
+ html body header.site-nav .mobile-header-app-link{position:absolute!important;right:0!important;top:10px!important;left:auto!important;bottom:auto!important;transform:none!important;z-index:20!important}
+ html body header.site-nav .nav-stack{position:relative!important}
+}
+@media(max-width:620px){
+ html body header.site-nav .nav-content{gap:.42rem!important}
+ html body header.site-nav .brand-name{padding:0 72px!important}
+ html body header.site-nav .mobile-header-app-link{top:8px!important}
+ html body main.article-page{padding-top:15.5rem!important}
+}
