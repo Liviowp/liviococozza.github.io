@@ -2438,3 +2438,46 @@ article li a {
   color:#f4f6f8 !important;
   text-decoration:none !important;
 }
+
+
+/* Mobile blog: center the second navigation row and keep Back to Blog fully visible */
+@media (max-width: 900px) {
+  html body header.site-nav .nav-links {
+    display:grid!important;
+    grid-template-columns:repeat(12,minmax(0,1fr))!important;
+    grid-auto-flow:row!important;
+    justify-items:center!important;
+    align-items:center!important;
+  }
+  html body header.site-nav .nav-links > li:nth-child(-n+4) {
+    grid-column:span 3!important;
+  }
+  html body header.site-nav .nav-links > li:nth-child(5) {
+    grid-column:1 / span 4!important;
+  }
+  html body header.site-nav .nav-links > li:nth-child(6) {
+    grid-column:5 / span 4!important;
+  }
+  html body header.site-nav .nav-links > li:nth-child(7) {
+    grid-column:9 / span 4!important;
+  }
+  html body header.site-nav .nav-links > li {
+    justify-self:stretch!important;
+    text-align:center!important;
+  }
+  html body header.site-nav .nav-links > li > a {
+    text-align:center!important;
+  }
+  html body main.article-shell,
+  html body main.article-page {
+    padding-top:2.5rem!important;
+    margin-top:0!important;
+    box-sizing:border-box!important;
+  }
+}
+@media (max-width: 620px) {
+  html body main.article-shell,
+  html body main.article-page {
+    padding-top:2.75rem!important;
+  }
+}
