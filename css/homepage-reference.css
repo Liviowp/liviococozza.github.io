@@ -2481,3 +2481,68 @@ article li a {
     padding-top:2.75rem!important;
   }
 }
+
+
+/* Definitive mobile article clearance: fixed header is about 270px tall */
+@media (max-width: 900px) {
+  html body main.article-shell,
+  html body main.article-page,
+  html body main.article-wrap,
+  html body main.article-container {
+    padding-top: 18rem !important;
+    margin-top: 0 !important;
+    box-sizing: border-box !important;
+  }
+  html body main.article-shell > .article-back,
+  html body main.article-page > .article-back,
+  html body main.article-wrap > .article-back,
+  html body main.article-container > .article-back {
+    display: inline-block !important;
+    position: relative !important;
+    z-index: 2 !important;
+    color: #f4f6f8 !important;
+    font-size: 1rem !important;
+    line-height: 1.5 !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    margin: 0 0 1.6rem !important;
+    padding: .35rem 0 !important;
+  }
+  html body header.site-nav .nav-links {
+    display: grid !important;
+    grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    justify-items: center !important;
+    align-items: center !important;
+  }
+  html body header.site-nav .nav-links > li:nth-child(-n+4) {
+    grid-column: span 3 !important;
+  }
+  html body header.site-nav .nav-links > li:nth-child(5) {
+    grid-column: 1 / span 4 !important;
+  }
+  html body header.site-nav .nav-links > li:nth-child(6) {
+    grid-column: 5 / span 4 !important;
+  }
+  html body header.site-nav .nav-links > li:nth-child(7) {
+    grid-column: 9 / span 4 !important;
+  }
+  html body header.site-nav .nav-links > li {
+    width: 100% !important;
+    text-align: center !important;
+    justify-self: stretch !important;
+  }
+  html body header.site-nav .nav-links > li > a {
+    display: inline-block !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+  }
+}
+@media (max-width: 620px) {
+  html body main.article-shell,
+  html body main.article-page,
+  html body main.article-wrap,
+  html body main.article-container {
+    padding-top: 18.5rem !important;
+  }
+}
