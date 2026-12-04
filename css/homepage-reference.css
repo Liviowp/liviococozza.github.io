@@ -2330,3 +2330,33 @@ html body main.article-page {
   }
   html body header.site-nav .nav-links .app-nav-item { display:none !important; }
 }
+
+
+/* BLOG ARTICLES: readable links and Related Articles — white or light cyan only */
+html body main.article-page a,
+html body main.article-shell a,
+html body main.article-wrap a,
+html body main.article-page .references a,
+html body main.article-shell .references a,
+html body main.article-wrap .references a {
+  color:#ffffff !important;
+  -webkit-text-fill-color:#ffffff !important;
+}
+html body main.article-page a:visited,
+html body main.article-shell a:visited,
+html body main.article-wrap a:visited,
+html body main.article-page .references a:visited,
+html body main.article-shell .references a:visited,
+html body main.article-wrap .references a:visited {
+  color:#ffffff !important;
+  -webkit-text-fill-color:#ffffff !important;
+}
+html body main.article-page a:hover,
+html body main.article-shell a:hover,
+html body main.article-wrap a:hover,
+html body main.article-page .references a:hover,
+html body main.article-shell .references a:hover,
+html body main.article-wrap .references a:hover {
+  color:#a8edff !important;
+  -webkit-text-fill-color:#a8edff !important;
+}
