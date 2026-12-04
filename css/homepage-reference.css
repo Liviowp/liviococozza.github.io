@@ -2749,3 +2749,49 @@ html body [role="button"] * {
   text-decoration:none !important;
   text-decoration-line:none !important;
 }
+
+
+/* FINAL homepage underline reset: CTA buttons, country tiles and every homepage link */
+html body .btn,
+html body .btn:link,
+html body .btn:visited,
+html body .btn:hover,
+html body .btn:focus,
+html body .btn:active,
+html body a.country-orb,
+html body a.country-orb:link,
+html body a.country-orb:visited,
+html body a.country-orb:hover,
+html body a.country-orb:focus,
+html body a.country-orb:active,
+html body .country-tile-name,
+html body #hero a,
+html body #hero a *,
+html body #blog a,
+html body #blog a *,
+html body #projects a,
+html body #projects a *,
+html body #experience a,
+html body #experience a *,
+html body #facilities a,
+html body #facilities a * {
+  text-decoration: none !important;
+  text-decoration-line: none !important;
+  text-decoration-style: solid !important;
+  text-decoration-color: transparent !important;
+  text-decoration-thickness: 0 !important;
+  -webkit-text-decoration: none !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+  background-image: none !important;
+}
+html body .btn *,
+html body a.country-orb *,
+html body .country-tile-name::before,
+html body .country-tile-name::after {
+  text-decoration: none !important;
+  text-decoration-line: none !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+  background-image: none !important;
+}
