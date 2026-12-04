@@ -363,6 +363,39 @@ body:before{animation:colorFlow 1.8s ease-in-out infinite alternate!important}
  .feature{margin:0;min-width:0}
  .quickgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+
+
+/* Mobile app footer: keep the cookie control clear of Contact and social links.
+   Place the site identity in one compact row to the right of the cookie control. */
+.app-footer-meta{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  flex-wrap:nowrap;
+  gap:clamp(5px,1.5vw,12px);
+  width:100%;
+  min-width:0;
+  margin:0 auto;
+  padding:12px 10px 8px 190px;
+  box-sizing:border-box;
+  text-align:right;
+  white-space:nowrap;
+  font-size:clamp(8px,1.45vw,10px);
+  line-height:1.25;
+  color:#DCE7F1;
+}
+.app-footer-meta a{
+  color:#67DDF4!important;
+  text-decoration:underline;
+}
+#lc-cookie-settings{
+  left:12px!important;
+  bottom:calc(76px + env(safe-area-inset-bottom))!important;
+}
+@media(max-width:390px){
+  .app-footer-meta{padding-left:178px;gap:4px;font-size:8px}
+}
+
 </style>
 <script src="../js/analytics-consent.js" defer></script>
 </head>
@@ -375,7 +408,7 @@ body:before{animation:colorFlow 1.8s ease-in-out infinite alternate!important}
 <div class="sectionhead"><h2>Latest updates</h2><a id="allBtn" href="https://liviococozza.com/#blog" target="_blank" rel="noopener">View all</a></div>
 <div id="feed"></div>
 <div class="sectionhead"><h2>Media & resources</h2></div><div class="quickgrid"><a class="quick" href="https://liviococozza.com/facilities.html"><span class="emoji">🏊‍♂️</span><strong>Facilities</strong><small>Explore swimming pools and aquatic facilities</small></a><a class="quick" href="https://liviococozza.com/projects.html"><span class="emoji">📚</span><strong>Resources</strong><small>Projects, practical materials & useful links</small></a></div><div id="notice" class="notice"></div>
-<footer>Swimming Coach & Methodology<br><a style="color:#24c5e8" href="https://liviococozza.com">liviococozza.com</a><br><a style="color:#8ca9c5;font-size:10px" href="https://liviococozza.com/privacy-policy.html">Privacy Policy</a> · <a style="color:#8ca9c5;font-size:10px" href="https://liviococozza.com/cookie-policy.html">Cookie Policy</a><br></footer>
+<footer class="app-footer-meta"><span>Swimming Coach &amp; Methodology</span><a href="https://liviococozza.com">liviococozza.com</a><a href="https://liviococozza.com/privacy-policy.html">Privacy</a><a href="https://liviococozza.com/cookie-policy.html">Cookies</a></footer>
 </div>
 <nav class="bottom social-bottom"><div class="social-nav"><a class="bottom-action contact" href="https://liviococozza.com/#contact" aria-label="Contact"><span class="brandicon">✉</span><small>Contact</small></a>
 <a class="bottom-action facebook" href="https://www.facebook.com/profile.php?id=61595436191128" target="_blank" rel="noopener" aria-label="Facebook"><span class="brandicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.8-.1-1.7-.2-2.5-.2-2.5 0-4.2 1.5-4.2 4.3V10H7.5v3h2.6v8z"/></svg></span><small>Facebook</small><em>wpsmethodology</em></a>
