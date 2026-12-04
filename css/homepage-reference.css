@@ -2311,3 +2311,26 @@ html body main section#contact.contact-section > .container { z-index:2 !importa
   html body header.site-nav .nav-link{font-size:.7rem!important}
   html body main.article-page{padding-top:15rem!important}
 }
+
+
+/* Neutral, high-contrast article links: avoid browser purple/blue visited defaults */
+.article-page a,
+.article-page a:visited,
+main a:not(.nav-link):not(.aquatic-shortcut),
+main a:not(.nav-link):not(.aquatic-shortcut):visited,
+article a,
+article a:visited {
+  color:#f4f6f8 !important;
+  text-decoration:underline !important;
+  text-decoration-color:rgba(244,246,248,.58) !important;
+  text-underline-offset:3px;
+}
+.article-page a:hover,
+.article-page a:focus,
+main a:not(.nav-link):not(.aquatic-shortcut):hover,
+main a:not(.nav-link):not(.aquatic-shortcut):focus,
+article a:hover,
+article a:focus {
+  color:#ffffff !important;
+  text-decoration-color:#ffffff !important;
+}
