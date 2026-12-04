@@ -2392,3 +2392,28 @@ article li a {
  text-decoration-color:rgba(244,246,248,.58);
  text-underline-offset:3px;
 }
+
+
+/* Mobile: keep all page content clear of the fixed navigation */
+@media (max-width: 900px) {
+  html body main.blog-archive,
+  html body main.projects-page,
+  html body main.facilities-page,
+  html body main.project-detail-page,
+  html body main.facility-detail-page {
+    padding-top: 2rem !important;
+    margin-top: 0 !important;
+  }
+  html body main.blog-archive .blog-archive-hero {
+    margin-top: 0 !important;
+  }
+}
+@media (max-width: 620px) {
+  html body main.blog-archive,
+  html body main.projects-page,
+  html body main.facilities-page,
+  html body main.project-detail-page,
+  html body main.facility-detail-page {
+    padding-top: 2.4rem !important;
+  }
+}
