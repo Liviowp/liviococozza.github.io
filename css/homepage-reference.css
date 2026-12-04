@@ -2721,3 +2721,31 @@ html body main.blog-archive .blog-category-nav a:active {
   border-bottom:0 !important;
   box-shadow:none !important;
 }
+
+
+/* Homepage: remove all text underlines from links, buttons and linked labels */
+html body a,
+html body a:link,
+html body a:visited,
+html body a:hover,
+html body a:focus,
+html body a:active,
+html body button,
+html body button:hover,
+html body button:focus,
+html body [role="button"],
+html body [role="button"]:hover,
+html body [role="button"]:focus {
+  text-decoration:none !important;
+  text-decoration-line:none !important;
+  text-decoration-thickness:0 !important;
+  text-underline-offset:0 !important;
+  border-bottom:0 !important;
+  box-shadow:none !important;
+}
+html body a *,
+html body button *,
+html body [role="button"] * {
+  text-decoration:none !important;
+  text-decoration-line:none !important;
+}
