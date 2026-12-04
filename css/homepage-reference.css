@@ -2417,3 +2417,24 @@ article li a {
     padding-top: 2.4rem !important;
   }
 }
+
+
+/* Article navigation and blog card title typography */
+.article-back,
+.article-back:visited,
+.article-back:hover,
+.article-back:focus {
+  color:#f4f6f8 !important;
+  text-decoration:none !important;
+}
+.blog-archive .archive-card h3 a,
+.blog-archive .archive-card h3 a:visited,
+.blog-archive .archive-card h3 a:hover,
+.blog-archive .archive-card h3 a:focus,
+.archive-card h3 a,
+.archive-card h3 a:visited,
+.archive-card h3 a:hover,
+.archive-card h3 a:focus {
+  color:#f4f6f8 !important;
+  text-decoration:none !important;
+}
