@@ -290,6 +290,17 @@
   #contact.contact-section{padding-top:0!important}
 }
 </style>
+
+<style id="wps-contact-gap-correction">
+/* The wave is a sibling of #wpsmethodology inside the Services section.
+   Pull the following Contact section upward to close the visible gap. */
+.wps-contact-wave{margin-bottom:-105px!important;height:76px!important}
+section#contact.contact-section{margin-top:-105px!important;padding-top:4.2rem!important}
+@media(max-width:700px){
+  .wps-contact-wave{margin-bottom:-70px!important}
+  section#contact.contact-section{margin-top:-70px!important;padding-top:3rem!important}
+}
+</style>
 </head>
 <body>
 
