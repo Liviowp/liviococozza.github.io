@@ -130,20 +130,25 @@
  #contact .contact-social-logo{width:26px;height:26px;flex-basis:26px}
 }
 
-/* Stack the projects CTA above the two social buttons */
+/* Align all three WPSMethodology action buttons on one row */
 .services-projects-cta{
-  display:flex!important;flex-direction:column!important;align-items:center!important;
-  justify-content:center!important;gap:.8rem!important;
+  display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+  align-items:center!important;justify-content:center!important;gap:1rem!important;
+  width:100%!important;max-width:1080px!important;margin:-.35rem auto 0!important;
 }
 .services-projects-primary-row,.services-projects-social-row{
-  display:flex!important;align-items:center!important;justify-content:center!important;
-  width:100%!important;gap:1rem!important;
+  display:contents!important;
 }
-.services-projects-primary-row>a{width:320px!important;min-width:320px!important;max-width:320px!important}
-.services-projects-social-row>a{width:320px!important;min-width:320px!important;max-width:320px!important}
-@media(max-width:700px){
- .services-projects-social-row{flex-wrap:wrap!important}
- .services-projects-primary-row>a,.services-projects-social-row>a{width:min(320px,100%)!important;min-width:min(320px,100%)!important}
+.services-projects-cta>a,
+.services-projects-primary-row>a,.services-projects-social-row>a{
+  flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:320px!important;
+}
+@media(max-width:900px){
+  .services-projects-cta{flex-wrap:wrap!important;gap:.7rem!important}
+  .services-projects-cta>a,
+  .services-projects-primary-row>a,.services-projects-social-row>a{
+    flex:1 1 220px!important;width:auto!important;min-width:220px!important
+  }
 }
 /* Balanced three-button WPSMethodology action row */
 .services-projects-cta{
