@@ -40,6 +40,103 @@ main.blog-archive .archive-card{margin-left:0!important;margin-right:auto!import
 @media(max-width:900px){.blog-archive{padding-top:9.5rem!important}}@media(max-width:600px){.blog-archive{padding-top:12rem!important;padding-left:.8rem!important;padding-right:.8rem!important}.blog-archive-hero .section-label{display:block!important;position:relative!important;z-index:2!important;visibility:visible!important;opacity:1!important;margin-top:.5rem!important;margin-bottom:.75rem!important;color:#19dafa!important;line-height:1.5!important}.blog-archive-hero h1.section-heading{font-size:clamp(1.65rem,7vw,2.1rem)!important;line-height:1.15!important}} 
 /* Force category navigation labels to stay pure white */
 main.blog-archive .blog-category-nav a,main.blog-archive .blog-category-nav a:visited,main.blog-archive .blog-category-nav a:hover,main.blog-archive .blog-category-nav a:focus,main.blog-archive .blog-category-nav a:active{color:#fff!important;-webkit-text-fill-color:#fff!important}
+
+/* Laptop/desktop archive redesign: four visual cards per row.
+   Tablet and mobile layouts are intentionally left unchanged. */
+@media(min-width:1200px){
+  main.blog-archive .blog-category-section{margin-bottom:3.1rem}
+  main.blog-archive .category-heading{border-bottom:2px solid rgba(255,255,255,.12);padding-bottom:.8rem;margin-bottom:1.15rem}
+  main.blog-archive .category-heading h2{font-size:1.55rem;font-weight:850;letter-spacing:-.02em}
+  main.blog-archive .article-grid{
+    display:grid!important;
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    gap:1.05rem!important;
+    width:100%!important;max-width:none!important;margin:0!important;
+    counter-reset:archive-card;
+  }
+  main.blog-archive .archive-card{
+    position:relative!important;
+    display:flex!important;flex-direction:column!important;align-items:stretch!important;
+    width:100%!important;max-width:none!important;min-width:0!important;
+    height:100%!important;min-height:0!important;overflow:hidden!important;
+    padding:.65rem!important;gap:.55rem!important;
+    border:1px solid var(--category-border,rgba(91,143,190,.34))!important;
+    border-radius:14px!important;
+    background:linear-gradient(160deg,var(--category-tint,rgba(15,35,60,.94)),rgba(5,15,29,.98) 78%)!important;
+    box-shadow:0 7px 20px rgba(0,0,0,.18)!important;
+    transition:transform .2s,border-color .2s,box-shadow .2s!important;
+    counter-increment:archive-card;
+  }
+  main.blog-archive .archive-card:hover{
+    transform:translateY(-3px)!important;
+    border-color:var(--category-accent,#19dafa)!important;
+    box-shadow:0 10px 24px rgba(0,0,0,.28),0 0 15px var(--category-glow,rgba(25,218,250,.12))!important;
+  }
+  main.blog-archive .archive-card:before{
+    content:"#" counter(archive-card,decimal-leading-zero);
+    position:absolute;top:.9rem;left:.9rem;z-index:2;
+    padding:.22rem .42rem;border-radius:5px;
+    color:var(--category-accent,#19dafa);background:rgba(3,10,20,.82);
+    border:1px solid var(--category-border,rgba(91,143,190,.34));
+    font-size:.65rem;font-weight:900;letter-spacing:.04em;
+  }
+  main.blog-archive .archive-card .archive-card-image,
+  main.blog-archive .archive-card .lc-blog-row-image{
+    display:block!important;position:relative!important;
+    width:100%!important;min-width:0!important;max-width:none!important;
+    height:auto!important;aspect-ratio:16/10!important;overflow:hidden!important;
+    margin:0!important;border-radius:9px!important;
+  }
+  main.blog-archive .archive-card .archive-card-image img,
+  main.blog-archive .archive-card .lc-blog-row-image img{
+    display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;
+    transition:transform .35s ease!important;
+  }
+  main.blog-archive .archive-card:hover .archive-card-image img,
+  main.blog-archive .archive-card:hover .lc-blog-row-image img{transform:scale(1.035)}
+  main.blog-archive .archive-card .archive-card-copy,
+  main.blog-archive .archive-card .lc-blog-row-copy{
+    display:flex!important;flex:1 1 auto!important;flex-direction:column!important;
+    min-width:0!important;width:100%!important;gap:.32rem!important;
+  }
+  main.blog-archive .archive-card .lc-blog-category{
+    display:inline-flex!important;align-self:flex-start!important;
+    width:max-content!important;max-width:100%!important;
+    color:var(--category-accent,#19dafa)!important;
+    background:var(--category-chip,rgba(25,218,250,.1))!important;
+    border:1px solid var(--category-border,rgba(91,143,190,.34))!important;
+    border-radius:5px!important;padding:.22rem .42rem!important;
+    font-size:.58rem!important;font-weight:850!important;letter-spacing:.055em!important;
+    line-height:1.25!important;margin:0 0 .1rem!important;
+  }
+  main.blog-archive .archive-card h3{
+    font-size:.96rem!important;line-height:1.3!important;font-weight:800!important;
+    margin:.08rem 0 .15rem!important;
+  }
+  main.blog-archive .archive-card h3 a{color:#f7f9fc!important;text-decoration:none!important}
+  main.blog-archive .archive-card h3 a:hover{color:var(--category-accent,#19dafa)!important}
+  main.blog-archive .archive-card p{
+    color:#b9c9dc!important;font-size:.73rem!important;line-height:1.42!important;
+    margin:0!important;
+  }
+  main.blog-archive .archive-card .archive-card-arrow,
+  main.blog-archive .archive-card .lc-blog-row-arrow{
+    display:flex!important;align-self:flex-end!important;justify-content:center!important;
+    align-items:center!important;margin-top:auto!important;padding:.28rem .1rem 0!important;
+    color:var(--category-accent,#19dafa)!important;font-size:.72rem!important;
+    font-weight:850!important;text-decoration:none!important;
+  }
+  #swimming{--category-accent:#28c7ff;--category-border:rgba(40,199,255,.38);--category-tint:rgba(12,48,75,.72);--category-chip:rgba(40,199,255,.12);--category-glow:rgba(40,199,255,.18)}
+  #water-polo{--category-accent:#ffb52e;--category-border:rgba(255,181,46,.4);--category-tint:rgba(67,43,12,.62);--category-chip:rgba(255,181,46,.12);--category-glow:rgba(255,181,46,.18)}
+  #physical-education{--category-accent:#65d69a;--category-border:rgba(101,214,154,.38);--category-tint:rgba(15,61,44,.64);--category-chip:rgba(101,214,154,.12);--category-glow:rgba(101,214,154,.16)}
+  #careers{--category-accent:#b69aff;--category-border:rgba(182,154,255,.4);--category-tint:rgba(45,31,76,.66);--category-chip:rgba(182,154,255,.13);--category-glow:rgba(182,154,255,.17)}
+  #people-life{--category-accent:#ff7785;--category-border:rgba(255,119,133,.4);--category-tint:rgba(70,25,39,.65);--category-chip:rgba(255,119,133,.12);--category-glow:rgba(255,119,133,.17)}
+  main.blog-archive #swimming .category-heading h2{color:#28c7ff}
+  main.blog-archive #water-polo .category-heading h2{color:#ffb52e}
+  main.blog-archive #physical-education .category-heading h2{color:#65d69a}
+  main.blog-archive #careers .category-heading h2{color:#b69aff}
+  main.blog-archive #people-life .category-heading h2{color:#ff7785}
+}
 </style><script src="js/analytics-consent.js" defer></script>
 </head><body><!-- Fullscreen Animated Bubbles Canvas Engine --><canvas id="bubblesCanvas"></canvas><header class="site-nav"><div class="container nav-content"><a href="index.html#hero" class="brand-name" aria-label="Livio Cocozza — Home"><img src="images/livio-cocozza-logo-trasparente.webp" alt="" class="brand-logo"><span class="brand-name-text">Livio Cocozza</span>
         <svg class="brand-waterline" viewBox="0 0 280 28" aria-hidden="true" focusable="false">
