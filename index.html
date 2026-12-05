@@ -105,6 +105,31 @@
 
 
 <script src="js/analytics-consent.js" defer></script>
+<style id="desktop-social-logo-layout">
+#wpsmethodology .wps-desktop-social{display:inline-flex;align-items:center;justify-content:center;gap:.8rem;min-height:64px;padding:.7rem 1.15rem;border-radius:12px;font-size:.95rem;font-weight:800;letter-spacing:.01em}
+#wpsmethodology .wps-desktop-social img{width:46px;height:46px;flex:0 0 46px;object-fit:contain;border-radius:9px;display:block}
+#wpsmethodology .wps-desktop-social.youtube{border-color:rgba(227,52,54,.55)}
+#wpsmethodology .wps-desktop-social.facebook{border-color:rgba(66,133,244,.55)}
+#contact .contact-social-logo{width:30px;height:30px;object-fit:contain;display:block;flex:0 0 30px;border-radius:6px}
+#contact [aria-label="Professional and social profiles"] a{min-height:54px}
+@media(min-width:901px){
+ #wpsmethodology{padding-top:2rem!important;padding-bottom:3.1rem!important}
+ #wpsmethodology>div{padding:2rem 2.2rem!important}
+ #wpsmethodology>div>p{max-width:980px!important;line-height:1.65}
+ #contact.contact-section{padding-top:4.2rem!important;padding-bottom:4.5rem!important}
+ #contact .contact-layout{align-items:start;gap:4rem}
+ #contact .contact-layout>div:first-child{padding:1.25rem 0}
+ #contact .contact-layout>div:first-child [aria-label="Professional and social profiles"]{max-width:540px;gap:.85rem}
+ #contact .contact-layout>div:first-child [aria-label="Professional and social profiles"] a{min-width:145px}
+ .site-footer{padding:2.4rem 0!important}
+ .site-footer>.container{row-gap:1.4rem!important}
+}
+@media(max-width:600px){
+ #wpsmethodology .wps-desktop-social{min-height:54px;font-size:.8rem;gap:.55rem;padding:.55rem .7rem}
+ #wpsmethodology .wps-desktop-social img{width:36px;height:36px;flex-basis:36px}
+ #contact .contact-social-logo{width:26px;height:26px;flex-basis:26px}
+}
+</style>
 </head>
 <body>
 
@@ -566,8 +591,8 @@
         <p style="color:var(--color-text-dim);max-width:850px;margin:0 0 1rem;">Founded in 2017, WPSMethodology is my knowledge-sharing project focused on swimming and water polo. Through technical articles, coaching insights, videos and practical experiences, it explores how we train, learn and develop in aquatic sports. The wider blog also brings together reflections on physical education, teaching and sport.</p>
         <div style="display:flex;flex-wrap:wrap;gap:.65rem;">
           <a href="#blog" class="btn btn-primary">Explore the blog <span aria-hidden="true">↗</span></a>
-          <a href="https://www.youtube.com/@wpsmethodology" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">WPSMethodology on YouTube</a>
-          <a href="https://www.facebook.com/profile.php?id=61595436191128" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">WPSMethodology on Facebook</a>
+          <a href="https://www.youtube.com/@wpsmethodology" target="_blank" rel="noopener noreferrer" class="btn btn-secondary wps-desktop-social youtube" aria-label="WPSMethodology on YouTube"><img src="images/5155caf2-c37a-4353-b5a2-5440fa6c4c10-photoaidcom-cropped-photoaidcom-cropped.png" alt="" loading="lazy">WPSMethodology on YouTube</a>
+          <a href="https://www.facebook.com/profile.php?id=61595436191128" target="_blank" rel="noopener noreferrer" class="btn btn-secondary wps-desktop-social facebook" aria-label="WPSMethodology on Facebook"><img src="images/Gemini_Generated_Image_fx68gefx68gefx68-photoaidcom-cropped.jpg" alt="" loading="lazy">WPSMethodology on Facebook</a>
         </div>
       </div>
     </section>
@@ -581,8 +606,8 @@
             <p style="color: var(--color-text-dim); margin-bottom: 1.5rem;">Whether representing a sporting club, national federation, academic institution, or elite athlete, reach out directly to discuss potential engagements.</p>
             <div aria-label="Professional and social profiles" style="display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.25rem;">
               <a href="https://www.linkedin.com/in/livio-cocozza-710257a2" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" style="display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.7rem 1rem;border:1px solid rgba(125,205,240,.28);border-radius:10px;color:var(--color-pool-light);text-decoration:none;font-weight:700;"><span aria-hidden="true" style="font-size:1.25rem;">in</span> LinkedIn</a>
-              <a href="https://www.facebook.com/profile.php?id=61595436191128" target="_blank" rel="noopener noreferrer" aria-label="Facebook WPS Methodology" style="display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.7rem 1rem;border:1px solid rgba(125,205,240,.28);border-radius:10px;color:var(--color-pool-light);text-decoration:none;font-weight:700;"><span aria-hidden="true" style="font-size:1.25rem;">f</span> Facebook</a>
-              <a href="https://www.youtube.com/@wpsmethodology" target="_blank" rel="noopener noreferrer" aria-label="YouTube WPS Methodology" style="display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.7rem 1rem;border:1px solid rgba(125,205,240,.28);border-radius:10px;color:var(--color-pool-light);text-decoration:none;font-weight:700;"><span aria-hidden="true" style="font-size:1.25rem;">▶</span> YouTube</a>
+              <a href="https://www.facebook.com/profile.php?id=61595436191128" target="_blank" rel="noopener noreferrer" aria-label="Facebook WPS Methodology" style="display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.7rem 1rem;border:1px solid rgba(125,205,240,.28);border-radius:10px;color:var(--color-pool-light);text-decoration:none;font-weight:700;"><img class="contact-social-logo" src="images/Gemini_Generated_Image_fx68gefx68gefx68-photoaidcom-cropped.jpg" alt="" loading="lazy"> Facebook</a>
+              <a href="https://www.youtube.com/@wpsmethodology" target="_blank" rel="noopener noreferrer" aria-label="YouTube WPS Methodology" style="display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.7rem 1rem;border:1px solid rgba(125,205,240,.28);border-radius:10px;color:var(--color-pool-light);text-decoration:none;font-weight:700;"><img class="contact-social-logo" src="images/5155caf2-c37a-4353-b5a2-5440fa6c4c10-photoaidcom-cropped-photoaidcom-cropped.png" alt="" loading="lazy"> YouTube</a>
               <a href="/app-preview/" aria-label="APP – Coaching & Teaching" title="APP – Coaching & Teaching" style="display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.7rem 1rem;border:1px solid rgba(32,201,236,.42);border-radius:10px;color:#20c9ec;text-decoration:none;font-weight:800;"><span aria-hidden="true" style="font-size:1.25rem;">📱</span> APP – Coaching &amp; Teaching</a>
             </div>
           </div>
