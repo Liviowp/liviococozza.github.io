@@ -130,22 +130,40 @@
  #contact .contact-social-logo{width:26px;height:26px;flex-basis:26px}
 }
 
-/* Match YouTube and Facebook CTA dimensions to Explore all projects */
-.services-projects-cta .wps-desktop-social{
-  display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  box-sizing:border-box!important;width:260px!important;min-width:260px!important;
-  height:50px!important;min-height:50px!important;max-height:50px!important;
-  padding:0 1rem!important;gap:.65rem!important;border-radius:8px!important;
+/* Balanced three-button WPSMethodology action row */
+.services-projects-cta{
+  display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+  justify-content:center!important;gap:1rem!important;
+  width:100%!important;max-width:900px!important;margin:.5rem auto 0!important;
+}
+.services-projects-cta>a{
+  box-sizing:border-box!important;display:inline-flex!important;
+  align-items:center!important;justify-content:center!important;
+  width:260px!important;min-width:260px!important;max-width:260px!important;
+  height:56px!important;min-height:56px!important;max-height:56px!important;
+  margin:0!important;padding:0 1rem!important;gap:.7rem!important;
+  border-radius:10px!important;white-space:nowrap!important;
   font-family:var(--font-heading)!important;font-size:.9rem!important;
-  font-weight:700!important;letter-spacing:.05em!important;text-transform:uppercase!important;
-  line-height:1!important;white-space:nowrap!important;
+  font-weight:800!important;letter-spacing:.035em!important;
+  line-height:1!important;text-align:center!important;
 }
+.services-projects-cta .wps-desktop-social{
+  background:linear-gradient(135deg,rgba(13,35,59,.98),rgba(7,19,34,.98))!important;
+  color:#f5f8fc!important;border:1px solid rgba(105,164,205,.42)!important;
+  box-shadow:0 5px 16px rgba(0,0,0,.2)!important;
+}
+.services-projects-cta .wps-desktop-social.youtube{border-color:rgba(227,52,54,.65)!important}
+.services-projects-cta .wps-desktop-social.facebook{border-color:rgba(66,133,244,.65)!important}
 .services-projects-cta .wps-desktop-social img{
-  display:block!important;width:32px!important;height:32px!important;
-  min-width:32px!important;flex:0 0 32px!important;object-fit:contain!important;
+  display:block!important;box-sizing:border-box!important;
+  width:30px!important;height:30px!important;min-width:30px!important;
+  max-width:30px!important;max-height:30px!important;flex:0 0 30px!important;
+  object-fit:contain!important;border-radius:6px!important;margin:0!important;padding:0!important;
 }
+.services-projects-cta .wps-desktop-social:hover{transform:translateY(-2px)!important}
 @media(max-width:900px){
-  .services-projects-cta .wps-desktop-social{width:260px!important;min-width:260px!important;height:50px!important;min-height:50px!important}
+  .services-projects-cta{gap:.7rem!important}
+  .services-projects-cta>a{width:min(260px,100%)!important;min-width:min(260px,100%)!important}
 }
 </style>
 <style id="contact-social-vertical-layout">
@@ -656,8 +674,8 @@
       </section>
       <div class="services-projects-cta" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.8rem;margin-top:.25rem;">
         <a href="projects.html" class="btn btn-primary">Explore all projects <span aria-hidden="true">↗</span></a>
-        <a href="https://www.youtube.com/@wpsmethodology" target="_blank" rel="noopener noreferrer" class="btn btn-secondary wps-desktop-social youtube" aria-label="WPSMethodology on YouTube"><img src="images/5155caf2-c37a-4353-b5a2-5440fa6c4c10-photoaidcom-cropped-photoaidcom-cropped.png" alt="" loading="lazy">WPSMethodology on YouTube</a>
-        <a href="https://www.facebook.com/profile.php?id=61595436191128" target="_blank" rel="noopener noreferrer" class="btn btn-secondary wps-desktop-social facebook" aria-label="WPSMethodology on Facebook"><img src="images/Gemini_Generated_Image_fx68gefx68gefx68-photoaidcom-cropped.jpg" alt="" loading="lazy">WPSMethodology on Facebook</a>
+        <a href="https://www.youtube.com/@wpsmethodology" target="_blank" rel="noopener noreferrer" class="btn btn-secondary wps-desktop-social youtube" aria-label="WPSMethodology on YouTube"><img src="images/5155caf2-c37a-4353-b5a2-5440fa6c4c10-photoaidcom-cropped-photoaidcom-cropped.png" alt="" loading="lazy">YouTube</a>
+        <a href="https://www.facebook.com/profile.php?id=61595436191128" target="_blank" rel="noopener noreferrer" class="btn btn-secondary wps-desktop-social facebook" aria-label="WPSMethodology on Facebook"><img src="images/Gemini_Generated_Image_fx68gefx68gefx68-photoaidcom-cropped.jpg" alt="" loading="lazy">Facebook</a>
       </div>
     </section>
 
