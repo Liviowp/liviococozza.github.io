@@ -130,6 +130,29 @@
  #contact .contact-social-logo{width:26px;height:26px;flex-basis:26px}
 }
 </style>
+<style id="contact-social-vertical-layout">
+@media(min-width:901px){
+  #contact .contact-layout{align-items:stretch!important;gap:4rem!important}
+  #contact .contact-layout>div:first-child{display:flex!important;flex-direction:column!important;align-items:stretch!important;padding:1.1rem 0!important;min-width:0}
+  #contact .contact-layout>div:first-child>p{max-width:470px;margin-bottom:1.15rem!important}
+  #contact .contact-layout>div:first-child [aria-label="Professional and social profiles"]{
+    display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;
+    gap:.8rem!important;margin-top:auto!important;max-width:460px!important;width:100%!important;flex:1 1 auto!important;
+  }
+  #contact .contact-layout>div:first-child [aria-label="Professional and social profiles"] a{
+    width:100%!important;min-width:0!important;min-height:68px!important;flex:1 1 0!important;
+    justify-content:flex-start!important;padding:.8rem 1.25rem!important;gap:1rem!important;
+    font-size:1.05rem!important;border-radius:12px!important;background:linear-gradient(110deg,rgba(13,44,72,.88),rgba(7,22,40,.72))!important;
+    box-shadow:0 5px 16px rgba(0,0,0,.14);transition:transform .18s ease,border-color .18s ease,background .18s ease;
+  }
+  #contact .contact-layout>div:first-child [aria-label="Professional and social profiles"] a:hover{transform:translateX(4px);border-color:rgba(32,201,236,.65)!important;background:linear-gradient(110deg,rgba(17,63,96,.96),rgba(7,28,49,.9))!important}
+  #contact .contact-social-logo{width:46px!important;height:46px!important;flex-basis:46px!important}
+  #contact .contact-layout>div:first-child [aria-label="Professional and social profiles"] a span[aria-hidden="true"]{font-size:1.65rem!important;min-width:46px;text-align:center}
+}
+@media(max-width:900px){
+  #contact .contact-layout>div:first-child [aria-label="Professional and social profiles"]{display:flex;flex-wrap:wrap}
+}
+</style>
 </head>
 <body>
 
