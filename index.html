@@ -161,6 +161,17 @@
   </header>
 
   <main>
+  <style>
+    .about-highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin:1.35rem 0 1.5rem}
+    .about-highlight{display:flex;flex-direction:column;gap:.2rem;padding:.9rem 1rem;border:1px solid rgba(31,157,211,.3);border-left:3px solid #e33436;border-radius:10px;background:linear-gradient(145deg,rgba(13,35,59,.9),rgba(5,17,32,.92))}
+    .about-highlight strong{font-size:1.8rem;line-height:1;color:#fff;font-weight:850}
+    .about-highlight span{font-size:.76rem;line-height:1.35;color:#a9c5dc}
+    .about-focus-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:1.1rem 0}
+    .about-focus{padding:.95rem 1rem;border:1px solid rgba(75,155,210,.2);border-radius:10px;background:rgba(7,22,40,.58)}
+    .about-focus h3{margin:0 0 .4rem;color:#f4f8fc;font-size:.98rem;line-height:1.3}
+    .about-focus p{margin:0;color:var(--color-text-dim);font-size:.88rem;line-height:1.55}
+    @media(max-width:600px){.about-highlights{gap:.45rem}.about-highlight{padding:.7rem .6rem}.about-highlight strong{font-size:1.5rem}.about-highlight span{font-size:.68rem}.about-focus-grid{grid-template-columns:1fr;gap:.6rem}}
+  </style>
     <!-- ==========================================================================
          Hero Section
          ========================================================================== -->
@@ -205,12 +216,31 @@
         <div class="about-copy">
           <span class="section-label">ABOUT ME</span>
           <h2 class="section-heading">A Coach. An Educator. A Programme Builder.</h2>
-          <p style="color:#CBD5E1;margin-bottom:1rem;">I am an international sports professional with over 20 years of experience in swimming, water polo and physical education. My career has taken me across Italy, the United Kingdom, the United States, Germany and Belgium, allowing me to develop a broad international perspective on coaching, athlete development, sports education and programme management.</p>
-          <p style="color:var(--color-text-dim);margin-bottom:1rem;">With a Bachelor's Degree in Sports and Exercise Sciences from the University of Perugia, and coaching qualifications including ASCA, ASA, DSV and FIN, I combine academic knowledge with extensive practical experience in competitive sport and education.</p>
-          <p style="color:var(--color-text-dim);margin-bottom:1rem;">Throughout my career, I have held positions as Head Coach, Technical Director, Swimming Coach and Physical Education Teacher, working with athletes of different ages and performance levels, from grassroots development to high-performance environments.</p>
-          <p style="color:var(--color-text-dim);margin-bottom:1rem;">My professional journey includes supporting the Italian National Team during the Mediterranean Games, coaching in the British National League, leading a women's water polo team in Germany, developing competitive swimming programmes in the United States and Italy, and leading an U18 team to a National Championship Gold Medal in Belgium. I have also completed coaching placements with the Spain U19 Men's National Water Polo Team, Ferencvárosi Water Polo Club in Hungary, and Posillipo Water Polo Club, Italy.</p>
-          <p style="color:var(--color-text-dim);margin-bottom:1rem;">Beyond coaching, I am passionate about developing people, building successful programmes and sharing knowledge. Through WPSMethodology, my technical publications and international educational activities, I aim to contribute to the continuous development of swimming and water polo.</p>
-          <p style="color:#CBD5E1;margin:1.5rem 0 0;font-weight:700;">I believe that successful coaching goes beyond performance and results. It is about creating opportunities, developing potential, building strong teams and inspiring people to achieve more than they thought possible.</p>
+          <p style="color:#CBD5E1;margin-bottom:1.1rem;">I am an international sports professional working across swimming, water polo and physical education. Over more than two decades, I have combined hands-on coaching with athlete development, education and programme management.</p>
+
+          <div class="about-highlights" aria-label="Career at a glance">
+            <div class="about-highlight"><strong>20+</strong><span>Years in sport</span></div>
+            <div class="about-highlight"><strong>7</strong><span>Countries in my coaching journey</span></div>
+            <div class="about-highlight"><strong>4</strong><span>Key professional roles</span></div>
+          </div>
+
+          <div class="about-focus-grid">
+            <article class="about-focus">
+              <h3>Coaching &amp; Performance</h3>
+              <p>From supporting the Italian National Team at the Mediterranean Games to coaching in the British National League, leading a women's water polo team in Germany and developing competitive swimming programmes in the United States and Italy.</p>
+            </article>
+            <article class="about-focus">
+              <h3>Education &amp; Development</h3>
+              <p>As a Physical Education Teacher, I work to develop physical literacy, confidence and participation. My experience also includes leading an U18 team to a National Championship Gold Medal in Belgium.</p>
+            </article>
+            <article class="about-focus">
+              <h3>Leadership &amp; Methodology</h3>
+              <p>I have worked as Head Coach, Technical Director, Swimming Coach and Physical Education Teacher. I hold a Bachelor's Degree in Sports and Exercise Sciences from the University of Perugia, alongside ASCA, ASA, DSV and FIN coaching qualifications.</p>
+            </article>
+          </div>
+
+          <p style="color:var(--color-text-dim);margin:1rem 0;">My coaching journey has also included placements with the Spain U19 Men's National Water Polo Team, Ferencvárosi Water Polo Club in Hungary and Posillipo Water Polo Club in Italy. Across these environments, I have learned to adapt, share knowledge and build relationships through sport.</p>
+          <p style="color:#CBD5E1;margin:1.25rem 0 0;font-weight:700;">I believe successful coaching goes beyond performance and results. It is about creating opportunities, developing potential, building strong teams and helping people achieve more than they thought possible.</p>
           <p style="color:#159FE8;margin-top:1rem;font-weight:800;letter-spacing:.04em;">DEVELOPING PEOPLE. BUILDING PERFORMANCE.</p>
         </div>
       </div>
