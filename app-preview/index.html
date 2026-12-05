@@ -406,23 +406,52 @@ body:before{animation:colorFlow 1.8s ease-in-out infinite alternate!important}
 #feed{scroll-margin-top:16px}
 .hero .hero-read-link{display:inline-flex;margin:17px 0 0 12px;color:#d9efff;text-decoration:none;font-size:12px;font-weight:800;position:relative;z-index:1}
 @media(max-width:390px){.hero .hero-read-link{display:flex;margin:11px 0 0}}
+
+/* Article cards: consistent, readable dimensions across devices */
+.article-grid{display:grid;grid-template-columns:1fr;gap:12px;align-items:stretch}
+.article-grid .feature{display:grid;grid-template-columns:116px minmax(0,1fr);align-items:stretch;gap:12px;min-height:138px;height:100%;margin:0;padding:10px;border-radius:15px;overflow:hidden}
+.article-grid .thumb{width:116px;height:116px;min-height:116px;align-self:center;background-size:cover;background-position:center;border-radius:11px}
+.article-grid .postcontent{display:flex;flex-direction:column;justify-content:center;min-width:0;overflow:hidden}
+.article-grid .feature h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:14px;line-height:1.28;margin:0 0 6px}
+.article-grid .feature p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:11px;line-height:1.42}
+.article-grid .feature .tag{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.article-grid .feature .meta{margin-top:7px;font-size:9px}
+.social-bottom{position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:1000!important;width:100%;padding:9px 12px calc(9px + env(safe-area-inset-bottom))!important;background:rgba(3,15,31,.97)!important;border-top:1px solid rgba(36,197,232,.28);box-shadow:0 -8px 26px rgba(0,0,0,.32);backdrop-filter:blur(16px)}
+.social-bottom .social-nav{width:100%;max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.social-bottom .bottom-action{min-height:54px;padding:5px 3px;gap:3px}
+.app{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+#latest-articles{scroll-margin-top:18px}
+@media(min-width:600px){
+ .article-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ .article-grid .feature{grid-template-columns:108px minmax(0,1fr);min-height:138px}
+ .article-grid .thumb{width:108px;height:116px;min-height:116px}
+}
+@media(max-width:599px){
+ .article-grid{grid-template-columns:1fr;gap:10px}
+ .article-grid .feature{grid-template-columns:104px minmax(0,1fr);min-height:126px;padding:9px;gap:10px}
+ .article-grid .thumb{width:104px;height:106px;min-height:106px}
+ .article-grid .feature h3{font-size:13px}
+ .article-grid .feature p{font-size:10.5px;-webkit-line-clamp:3}
+ .social-bottom .bottom-action{min-height:52px}
+ .social-bottom .bottom-action em{font-size:7px}
+}
 </style>
 <script src="../js/analytics-consent.js" defer></script>
 </head>
 <body>
 <div class="global-atmosphere" aria-hidden="true"><span class="bubble gb1"></span><span class="bubble gb2"></span><span class="bubble gb3"></span><span class="bubble gb4"></span><span class="bubble gb5"></span><span class="bubble gb6"></span><span class="bubble gb7"></span><span class="bubble gb8"></span><span class="lightbeam gbeam1"></span><span class="lightbeam gbeam2"></span></div><div class="app">
 <header class="top"><div class="brand"><div class="logo"><img src="../images/livio-cocozza-logo-trasparente.webp" alt="Livio Cocozza logo"></div><div class="brandtext">LIVIO COCOZZA<small>COACHING • TEACHING</small></div></div><button class="iconbtn" id="notifyBtn" aria-label="Notifications">🔔</button></header>
-<section class="hero"><div class="eyebrow">LIVIO COCOZZA • DIGITAL HUB</div><h1>Coaching &amp; Teaching</h1><p>A space for coaches, teachers, athletes and sports enthusiasts to learn, explore ideas and develop through sport.</p><a class="cta" href="#install">Install the app</a><a class="hero-read-link" href="#feed">Explore latest articles ↓</a></section>
+<section class="hero"><div class="eyebrow">LIVIO COCOZZA • DIGITAL HUB</div><h1>Coaching &amp; Teaching</h1><p>A space for coaches, teachers, athletes and sports enthusiasts to learn, explore ideas and develop through sport.</p><a class="cta" href="#install">Install the app</a><a class="hero-read-link" href="#latest-articles">Explore latest articles ↓</a></section>
 <section class="intro-panel"><span class="tag">THE BLOG IS AT THE HEART</span><h2>Learn. Share. Develop.</h2><p>Read articles, professional insights and practical experiences across swimming, water polo and physical education. Explore new ideas, deepen your knowledge and connect coaching with teaching.</p></section>
 <div class="sectionhead topics-head"><h2>Explore topics</h2><div class="topic-audio-controls"><button class="music-toggle" id="musicToggle" aria-label="Play background music" title="Play music">🎵</button><button class="mute-toggle" id="muteToggle" aria-label="Mute music" title="Mute music">🔊</button></div></div>
 <div class="topic-icons" aria-label="Explore sections"><a href="https://liviococozza.com/swimming.html"><span>🏊</span><b>Swimming</b></a><a href="https://liviococozza.com/water-polo.html"><span>🤽</span><b>Water Polo</b></a><a href="https://liviococozza.com/physical-education.html"><span>🎓</span><b>PE & Education</b></a></div>
-<div class="sectionhead" id="feed"><h2>Latest articles</h2><a id="allBtn" href="https://liviococozza.com/#blog" target="_blank" rel="noopener">View all</a></div>
-<div id="feed"></div>
+<div class="sectionhead" id="latest-articles"><h2>Latest articles</h2><a id="allBtn" href="https://liviococozza.com/#blog" target="_blank" rel="noopener">View all</a></div>
+<div id="feed" class="article-grid"></div>
 <section class="wps-panel"><span class="tag">KNOWLEDGE-SHARING PROJECT</span><h2>WPSMethodology</h2><p>Founded in 2017, WPSMethodology shares technical knowledge and practical experiences in swimming and water polo through articles, videos and coaching insights. It is part of a wider conversation about learning, teaching and developing through sport.</p><div class="wps-links"><a href="https://liviococozza.com/#blog">Read the blog</a><a href="https://www.youtube.com/@wpsmethodology" target="_blank" rel="noopener">YouTube</a><a href="https://www.facebook.com/profile.php?id=61595436191128" target="_blank" rel="noopener">Facebook</a></div></section>
 <div class="sectionhead"><h2>More resources</h2></div><div class="quickgrid"><a class="quick" href="https://liviococozza.com/facilities.html"><span class="emoji">🏊‍♂️</span><strong>Facilities</strong><small>Explore swimming pools and aquatic facilities</small></a><a class="quick" href="https://liviococozza.com/projects.html"><span class="emoji">📚</span><strong>Resources</strong><small>Projects, practical materials & useful links</small></a></div><div id="notice" class="notice"></div>
 <footer class="app-footer-meta"><span>APP – Coaching &amp; Teaching</span><a href="https://liviococozza.com">liviococozza.com</a><a href="https://liviococozza.com/privacy-policy.html">Privacy</a><a href="https://liviococozza.com/cookie-policy.html">Cookies</a></footer>
 </div>
-<nav class="bottom social-bottom"><div class="social-nav"><a class="bottom-action contact" href="https://liviococozza.com/#contact" aria-label="Contact"><span class="brandicon">✉</span><small>Contact</small></a>
+<nav class="bottom social-bottom" aria-label="Social and contact links"><div class="social-nav"><a class="bottom-action contact" href="https://liviococozza.com/#contact" aria-label="Contact"><span class="brandicon">✉</span><small>Contact</small></a>
 <a class="bottom-action facebook" href="https://www.facebook.com/profile.php?id=61595436191128" target="_blank" rel="noopener" aria-label="Facebook"><span class="brandicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.8-.1-1.7-.2-2.5-.2-2.5 0-4.2 1.5-4.2 4.3V10H7.5v3h2.6v8z"/></svg></span><small>Facebook</small><em>wpsmethodology</em></a>
 <a class="bottom-action linkedin" href="https://www.linkedin.com/in/livio-cocozza-710257a2" target="_blank" rel="noopener" aria-label="LinkedIn"><span class="brandicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4M3.5 9h3.4v11.5H3.5zm5.5 0h3.3v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.4v6.3h-3.4v-5.6c0-1.4 0-3.2-2-3.2s-2.3 1.5-2.3 3.1v5.7H9z"/></svg></span><small>LinkedIn</small><em>Livio Cocozza</em></a>
 <a class="bottom-action youtube" href="https://www.youtube.com/@wpsmethodology" target="_blank" rel="noopener" aria-label="YouTube"><span class="brandicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2C.5 9 .5 12 .5 12s0 3 .5 4.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.5-1.8.5-4.8.5-4.8s0-3-.5-4.8M9.5 15.5v-7l6 3.5z"/></svg></span><small>YouTube</small><em>wpsmethodology</em></a></div></nav>
