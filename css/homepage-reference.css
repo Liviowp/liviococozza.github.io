@@ -2435,3 +2435,34 @@ html body header.site-nav nav ul.nav-links a.nav-link:focus-visible {
   color:#FFFFFF !important;
   -webkit-text-fill-color:#FFFFFF !important;
 }
+
+
+/* Aquatic navigation shortcuts — subtle cyan glow */
+header.site-nav .aquatic-shortcut {
+  border:1px solid rgba(71,220,255,.48)!important;
+  background:linear-gradient(135deg,rgba(0,177,232,.16),rgba(4,44,75,.34))!important;
+  box-shadow:
+    0 0 5px rgba(0,190,255,.18),
+    inset 0 0 7px rgba(0,190,255,.08)!important;
+  text-shadow:0 0 7px rgba(89,224,255,.28)!important;
+  opacity:1!important;
+  transition:transform .22s ease,background .22s ease,border-color .22s ease,box-shadow .22s ease,text-shadow .22s ease!important;
+}
+header.site-nav .aquatic-shortcut:hover,
+header.site-nav .aquatic-shortcut:focus-visible {
+  border-color:rgba(116,239,255,.9)!important;
+  background:linear-gradient(135deg,rgba(0,190,245,.28),rgba(5,63,101,.48))!important;
+  box-shadow:
+    0 0 7px rgba(0,200,255,.42),
+    0 0 16px rgba(0,190,255,.24),
+    inset 0 0 10px rgba(70,220,255,.14)!important;
+  text-shadow:0 0 10px rgba(150,245,255,.62)!important;
+  transform:translateY(-1px)!important;
+}
+header.site-nav .aquatic-shortcut:focus-visible {
+  outline:2px solid rgba(140,240,255,.9)!important;
+  outline-offset:3px!important;
+}
+@media (prefers-reduced-motion:reduce) {
+  header.site-nav .aquatic-shortcut { transition:none!important; }
+}
