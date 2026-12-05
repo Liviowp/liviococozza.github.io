@@ -162,15 +162,24 @@
 
   <main>
   <style>
-    .about-highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin:1.35rem 0 1.5rem}
-    .about-highlight{display:flex;flex-direction:column;gap:.2rem;padding:.9rem 1rem;border:1px solid rgba(31,157,211,.3);border-left:3px solid #e33436;border-radius:10px;background:linear-gradient(145deg,rgba(13,35,59,.9),rgba(5,17,32,.92))}
-    .about-highlight strong{font-size:1.8rem;line-height:1;color:#fff;font-weight:850}
-    .about-highlight span{font-size:.76rem;line-height:1.35;color:#a9c5dc}
-    .about-focus-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:1.1rem 0}
-    .about-focus{padding:.95rem 1rem;border:1px solid rgba(75,155,210,.2);border-radius:10px;background:rgba(7,22,40,.58)}
-    .about-focus h3{margin:0 0 .4rem;color:#f4f8fc;font-size:.98rem;line-height:1.3}
-    .about-focus p{margin:0;color:var(--color-text-dim);font-size:.88rem;line-height:1.55}
-    @media(max-width:600px){.about-highlights{gap:.45rem}.about-highlight{padding:.7rem .6rem}.about-highlight strong{font-size:1.5rem}.about-highlight span{font-size:.68rem}.about-focus-grid{grid-template-columns:1fr;gap:.6rem}}
+    .philosophy-grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:2rem;align-items:stretch}
+    .about-copy{display:flex;flex-direction:column;justify-content:center;min-width:0}
+    .about-copy .section-heading{margin-bottom:.55rem}
+    .about-lead{color:#CBD5E1;margin:0 0 .65rem;font-size:.94rem;line-height:1.5}
+    .about-highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;margin:.45rem 0 .75rem}
+    .about-highlight{display:flex;flex-direction:column;gap:.16rem;min-width:0;padding:.65rem .75rem;border:1px solid rgba(31,157,211,.3);border-left:3px solid #e33436;border-radius:9px;background:linear-gradient(145deg,rgba(13,35,59,.9),rgba(5,17,32,.92))}
+    .about-highlight strong{font-size:1.65rem;line-height:1;color:#fff;font-weight:850}
+    .about-highlight span{font-size:.7rem;line-height:1.3;color:#a9c5dc}
+    .about-focus-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin:.1rem 0 .65rem}
+    .about-focus{min-width:0;padding:.72rem .8rem;border:1px solid rgba(75,155,210,.22);border-radius:9px;background:rgba(7,22,40,.58)}
+    .about-focus h3{margin:0 0 .28rem;color:#f4f8fc;font-size:.88rem;line-height:1.25}
+    .about-focus p{margin:0;color:var(--color-text-dim);font-size:.78rem;line-height:1.42}
+    .about-focus--international{border-left:3px solid rgba(227,52,54,.8)}
+    .about-belief{color:#CBD5E1;margin:.2rem 0 0;font-weight:650;font-size:.86rem;line-height:1.45}
+    .about-signoff{color:#159FE8;margin:.45rem 0 0;font-weight:800;letter-spacing:.04em;font-size:.78rem}
+    @media(min-width:901px){.philosophy-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:2rem}.about-photo-stack{height:100%!important}.about-photo-stack .philosophy-img{height:auto!important;min-height:0;flex:1 1 0}.about-copy{align-self:stretch}}
+    @media(max-width:900px){.philosophy-grid{grid-template-columns:1fr;gap:1.5rem}.about-photo-stack{height:auto!important}.about-photo-stack .philosophy-img{height:220px!important;flex:none!important}}
+    @media(max-width:600px){.about-highlights{gap:.4rem}.about-highlight{padding:.62rem .5rem}.about-highlight strong{font-size:1.45rem}.about-highlight span{font-size:.66rem}.about-focus-grid{grid-template-columns:1fr;gap:.55rem}.about-focus{padding:.75rem}.about-focus p{font-size:.84rem}}
   </style>
     <!-- ==========================================================================
          Hero Section
@@ -216,32 +225,35 @@
         <div class="about-copy">
           <span class="section-label">ABOUT ME</span>
           <h2 class="section-heading">A Coach. An Educator. A Programme Builder.</h2>
-          <p style="color:#CBD5E1;margin-bottom:1.1rem;">I am an international sports professional working across swimming, water polo and physical education. Over more than two decades, I have combined hands-on coaching with athlete development, education and programme management.</p>
+          <p class="about-lead">I work across swimming, water polo and physical education, combining more than two decades of hands-on coaching, athlete development and programme leadership.</p>
 
           <div class="about-highlights" aria-label="Career at a glance">
-            <div class="about-highlight"><strong>20+</strong><span>Years in sport</span></div>
-            <div class="about-highlight"><strong>7</strong><span>Countries in my coaching journey</span></div>
-            <div class="about-highlight"><strong>4</strong><span>Key professional roles</span></div>
+            <div class="about-highlight"><strong>20+</strong><span>Years of experience</span></div>
+            <div class="about-highlight"><strong>7</strong><span>Countries</span></div>
+            <div class="about-highlight"><strong>4</strong><span>Professional roles</span></div>
           </div>
 
           <div class="about-focus-grid">
             <article class="about-focus">
               <h3>Coaching &amp; Performance</h3>
-              <p>From supporting the Italian National Team at the Mediterranean Games to coaching in the British National League, leading a women's water polo team in Germany and developing competitive swimming programmes in the United States and Italy.</p>
+              <p>Italian National Team at the Mediterranean Games; British National League; head coach of a women's team in Germany; competitive swimming programmes in the USA and Italy.</p>
             </article>
             <article class="about-focus">
               <h3>Education &amp; Development</h3>
-              <p>As a Physical Education Teacher, I work to develop physical literacy, confidence and participation. My experience also includes leading an U18 team to a National Championship Gold Medal in Belgium.</p>
+              <p>Physical Education teaching focused on physical literacy, confidence and participation. Led an U18 team to a National Championship Gold Medal in Belgium.</p>
             </article>
             <article class="about-focus">
               <h3>Leadership &amp; Methodology</h3>
-              <p>I have worked as Head Coach, Technical Director, Swimming Coach and Physical Education Teacher. I hold a Bachelor's Degree in Sports and Exercise Sciences from the University of Perugia, alongside ASCA, ASA, DSV and FIN coaching qualifications.</p>
+              <p>Head Coach, Technical Director, Swimming Coach and PE Teacher. Sports and Exercise Sciences degree (University of Perugia); ASCA, ASA, DSV and FIN qualifications.</p>
+            </article>
+            <article class="about-focus about-focus--international">
+              <h3>International Experience</h3>
+              <p>Coaching placements with Spain U19 Men's National Water Polo Team, Ferencváros in Hungary and Posillipo in Italy.</p>
             </article>
           </div>
 
-          <p style="color:var(--color-text-dim);margin:1rem 0;">My coaching journey has also included placements with the Spain U19 Men's National Water Polo Team, Ferencvárosi Water Polo Club in Hungary and Posillipo Water Polo Club in Italy. Across these environments, I have learned to adapt, share knowledge and build relationships through sport.</p>
-          <p style="color:#CBD5E1;margin:1.25rem 0 0;font-weight:700;">I believe successful coaching goes beyond performance and results. It is about creating opportunities, developing potential, building strong teams and helping people achieve more than they thought possible.</p>
-          <p style="color:#159FE8;margin-top:1rem;font-weight:800;letter-spacing:.04em;">DEVELOPING PEOPLE. BUILDING PERFORMANCE.</p>
+          <p class="about-belief">I believe coaching goes beyond results: it is about creating opportunities, developing potential and building strong teams.</p>
+          <p class="about-signoff">DEVELOPING PEOPLE. BUILDING PERFORMANCE.</p>
         </div>
       </div>
     </section>
