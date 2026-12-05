@@ -480,7 +480,7 @@ async function syncBlogPosts(){
     const title=doc.querySelector('h1')?.textContent?.trim()||doc.querySelector('title')?.textContent?.trim()||'Article';
     const desc=doc.querySelector('meta[name="description"]')?.content||doc.querySelector('meta[property="og:description"]')?.content||'Read the latest article.';
     let image=doc.querySelector('meta[property="og:image"]')?.content||doc.querySelector('.article-body figure img')?.src||doc.querySelector('main figure img')?.src||'';
-    if(url.endsWith('/blog/is-school-keeping-up-with-the-times.html')) image='https://www.liviococozza.com/images/physical-education-psychomotricity.webp?v=20261205-1';
+    if(url.endsWith('/blog/is-school-keeping-up-with-the-times.html')) image='https://www.liviococozza.com/images/1753714699936.jpg?v=20261205-2';
     const txt=(title+' '+desc+' '+url).toLowerCase();
     let category='Methodology';
     if(/water.?polo|polo/.test(txt))category='Water Polo';
