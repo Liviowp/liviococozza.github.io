@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#061a35">
-<meta name="description" content="Swimming Coach & Methodology — coaching insights, swimming, water polo, methodology and PE.">
+<meta name="description" content="APP – Coaching & Teaching | Articles and resources for coaches, teachers and athletes.">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./icon.svg">
-<title>Swimming Coach & Methodology</title>
+<title>APP – Coaching &amp; Teaching | Livio Cocozza</title>
 <style>
 :root{--navy:#061a35;--navy2:#0b2850;--cyan:#24c5e8;--white:#f7fbff;--muted:#9db4ce;--line:rgba(255,255,255,.1);--card:#0d2545}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#061a35 0%,#081f3d 45%,#061a35 100%);color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
@@ -396,18 +396,28 @@ body:before{animation:colorFlow 1.8s ease-in-out infinite alternate!important}
   .app-footer-meta{padding-left:178px;gap:4px;font-size:8px}
 }
 
+.intro-panel,.wps-panel{margin:18px 0;padding:17px;border:1px solid rgba(36,197,232,.25);border-left:3px solid var(--cyan);border-radius:16px;background:linear-gradient(135deg,rgba(18,56,93,.82),rgba(8,31,59,.94));box-shadow:0 8px 24px rgba(0,0,0,.14)}
+.intro-panel h2,.wps-panel h2{margin:5px 0 7px;font-size:17px;line-height:1.2}
+.intro-panel p,.wps-panel p{margin:0;color:#c1d2e6;font-size:12px;line-height:1.6}
+.wps-panel{border-left-color:#e33436;background:linear-gradient(135deg,rgba(110,27,39,.2),rgba(8,31,59,.96) 58%)}
+.wps-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.wps-links a{display:inline-flex;align-items:center;padding:8px 11px;border:1px solid rgba(36,197,232,.28);border-radius:9px;color:#c8f4ff;text-decoration:none;font-size:11px;font-weight:800}
+.wps-links a:first-child{background:var(--cyan);color:#05203d;border-color:var(--cyan)}
+#feed{scroll-margin-top:16px}
 </style>
 <script src="../js/analytics-consent.js" defer></script>
 </head>
 <body>
 <div class="global-atmosphere" aria-hidden="true"><span class="bubble gb1"></span><span class="bubble gb2"></span><span class="bubble gb3"></span><span class="bubble gb4"></span><span class="bubble gb5"></span><span class="bubble gb6"></span><span class="bubble gb7"></span><span class="bubble gb8"></span><span class="lightbeam gbeam1"></span><span class="lightbeam gbeam2"></span></div><div class="app">
-<header class="top"><div class="brand"><div class="logo"><img src="../images/livio-cocozza-logo-trasparente.webp" alt="Livio Cocozza logo"></div><div class="brandtext">LIVIO COCOZZA<small>SWIMMING • WATER POLO • PE</small></div></div><button class="iconbtn" id="notifyBtn" aria-label="Notifications">🔔</button></header>
-<section class="hero"><div class="eyebrow">COACHING • SCIENCE • SPORT</div><h1>The Wave Is in You.</h1><p>Knowledge, experiences and practical insights for coaches, swimmers and sports educators.</p><a class="cta" href="#install">Install the app</a></section>
+<header class="top"><div class="brand"><div class="logo"><img src="../images/livio-cocozza-logo-trasparente.webp" alt="Livio Cocozza logo"></div><div class="brandtext">LIVIO COCOZZA<small>COACHING • TEACHING</small></div></div><button class="iconbtn" id="notifyBtn" aria-label="Notifications">🔔</button></header>
+<section class="hero"><div class="eyebrow">LIVIO COCOZZA • DIGITAL HUB</div><h1>Coaching &amp; Teaching</h1><p>A space for coaches, teachers, athletes and sports enthusiasts to learn, explore ideas and develop through sport.</p><a class="cta" href="#feed">Explore latest articles</a></section>
+<section class="intro-panel"><span class="tag">THE BLOG IS AT THE HEART</span><h2>Learn. Share. Develop.</h2><p>Read articles, professional insights and practical experiences across swimming, water polo and physical education. Explore new ideas, deepen your knowledge and connect coaching with teaching.</p></section>
 <div class="sectionhead topics-head"><h2>Explore topics</h2><div class="topic-audio-controls"><button class="music-toggle" id="musicToggle" aria-label="Play background music" title="Play music">🎵</button><button class="mute-toggle" id="muteToggle" aria-label="Mute music" title="Mute music">🔊</button></div></div>
 <div class="topic-icons" aria-label="Explore sections"><a href="https://liviococozza.com/swimming.html"><span>🏊</span><b>Swimming</b></a><a href="https://liviococozza.com/water-polo.html"><span>🤽</span><b>Water Polo</b></a><a href="https://liviococozza.com/physical-education.html"><span>🎓</span><b>PE & Education</b></a></div>
-<div class="sectionhead"><h2>Latest updates</h2><a id="allBtn" href="https://liviococozza.com/#blog" target="_blank" rel="noopener">View all</a></div>
+<div class="sectionhead" id="feed"><h2>Latest articles</h2><a id="allBtn" href="https://liviococozza.com/#blog" target="_blank" rel="noopener">View all</a></div>
 <div id="feed"></div>
-<div class="sectionhead"><h2>Media & resources</h2></div><div class="quickgrid"><a class="quick" href="https://liviococozza.com/facilities.html"><span class="emoji">🏊‍♂️</span><strong>Facilities</strong><small>Explore swimming pools and aquatic facilities</small></a><a class="quick" href="https://liviococozza.com/projects.html"><span class="emoji">📚</span><strong>Resources</strong><small>Projects, practical materials & useful links</small></a></div><div id="notice" class="notice"></div>
+<section class="wps-panel"><span class="tag">KNOWLEDGE-SHARING PROJECT</span><h2>WPSMethodology</h2><p>Founded in 2017, WPSMethodology shares technical knowledge and practical experiences in swimming and water polo through articles, videos and coaching insights. It is part of a wider conversation about learning, teaching and developing through sport.</p><div class="wps-links"><a href="https://liviococozza.com/#blog">Read the blog</a><a href="https://www.youtube.com/@wpsmethodology" target="_blank" rel="noopener">YouTube</a><a href="https://www.facebook.com/profile.php?id=61595436191128" target="_blank" rel="noopener">Facebook</a></div></section>
+<div class="sectionhead"><h2>More resources</h2></div><div class="quickgrid"><a class="quick" href="https://liviococozza.com/facilities.html"><span class="emoji">🏊‍♂️</span><strong>Facilities</strong><small>Explore swimming pools and aquatic facilities</small></a><a class="quick" href="https://liviococozza.com/projects.html"><span class="emoji">📚</span><strong>Resources</strong><small>Projects, practical materials & useful links</small></a></div><div id="notice" class="notice"></div>
 <footer class="app-footer-meta"><span>Swimming Coach &amp; Methodology</span><a href="https://liviococozza.com">liviococozza.com</a><a href="https://liviococozza.com/privacy-policy.html">Privacy</a><a href="https://liviococozza.com/cookie-policy.html">Cookies</a></footer>
 </div>
 <nav class="bottom social-bottom"><div class="social-nav"><a class="bottom-action contact" href="https://liviococozza.com/#contact" aria-label="Contact"><span class="brandicon">✉</span><small>Contact</small></a>
