@@ -165,6 +165,21 @@
   .services-projects-cta{gap:.7rem!important}
   .services-projects-cta>a{width:min(260px,100%)!important;min-width:min(260px,100%)!important}
 }
+
+/* Remove the decorative blue wave below WPSMethodology and enlarge its actions */
+.contact-section::before{background-image:none!important;filter:none!important;opacity:0!important}
+.services-projects-cta>a{
+  width:280px!important;min-width:280px!important;max-width:280px!important;
+  height:62px!important;min-height:62px!important;max-height:62px!important;
+  font-size:.96rem!important;padding:0 1.15rem!important;gap:.8rem!important;
+}
+.services-projects-cta .wps-desktop-social img{
+  width:36px!important;height:36px!important;min-width:36px!important;
+  max-width:36px!important;max-height:36px!important;flex-basis:36px!important;
+}
+@media(max-width:900px){
+  .services-projects-cta>a{width:min(280px,100%)!important;min-width:min(280px,100%)!important}
+}
 </style>
 <style id="contact-social-vertical-layout">
 @media(min-width:901px){
