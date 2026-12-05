@@ -130,6 +130,21 @@
  #contact .contact-social-logo{width:26px;height:26px;flex-basis:26px}
 }
 
+/* Stack the projects CTA above the two social buttons */
+.services-projects-cta{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;gap:.8rem!important;
+}
+.services-projects-primary-row,.services-projects-social-row{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;gap:1rem!important;
+}
+.services-projects-primary-row>a{width:320px!important;min-width:320px!important;max-width:320px!important}
+.services-projects-social-row>a{width:320px!important;min-width:320px!important;max-width:320px!important}
+@media(max-width:700px){
+ .services-projects-social-row{flex-wrap:wrap!important}
+ .services-projects-primary-row>a,.services-projects-social-row>a{width:min(320px,100%)!important;min-width:min(320px,100%)!important}
+}
 /* Balanced three-button WPSMethodology action row */
 .services-projects-cta{
   display:flex!important;flex-wrap:wrap!important;align-items:center!important;
@@ -693,9 +708,13 @@
         </div>
       </section>
       <div class="services-projects-cta" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.8rem;margin-top:.25rem;">
-        <a href="projects.html" class="btn btn-primary">Explore all projects <span aria-hidden="true">↗</span></a>
-        <a href="https://www.youtube.com/@wpsmethodology" target="_blank" rel="noopener noreferrer" class="btn btn-secondary wps-desktop-social youtube" aria-label="WPSMethodology on YouTube"><img src="images/5155caf2-c37a-4353-b5a2-5440fa6c4c10-photoaidcom-cropped-photoaidcom-cropped.png" alt="" loading="lazy">YouTube</a>
-        <a href="https://www.facebook.com/profile.php?id=61595436191128" target="_blank" rel="noopener noreferrer" class="btn btn-secondary wps-desktop-social facebook" aria-label="WPSMethodology on Facebook"><img src="images/Gemini_Generated_Image_fx68gefx68gefx68-photoaidcom-cropped.jpg" alt="" loading="lazy">Facebook</a>
+        <div class="services-projects-primary-row">
+          <a href="projects.html" class="btn btn-primary">Explore all projects <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="services-projects-social-row">
+          <a href="https://www.youtube.com/@wpsmethodology" target="_blank" rel="noopener noreferrer" class="btn btn-secondary wps-desktop-social youtube" aria-label="WPSMethodology on YouTube"><img src="images/5155caf2-c37a-4353-b5a2-5440fa6c4c10-photoaidcom-cropped-photoaidcom-cropped.png" alt="" loading="lazy">YouTube</a>
+          <a href="https://www.facebook.com/profile.php?id=61595436191128" target="_blank" rel="noopener noreferrer" class="btn btn-secondary wps-desktop-social facebook" aria-label="WPSMethodology on Facebook"><img src="images/Gemini_Generated_Image_fx68gefx68gefx68-photoaidcom-cropped.jpg" alt="" loading="lazy">Facebook</a>
+        </div>
       </div>
     </section>
 
