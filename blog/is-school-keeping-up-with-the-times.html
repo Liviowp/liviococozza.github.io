@@ -21,7 +21,27 @@ html body .article-title-row>a.article-back:hover{background:rgba(0,188,232,.34)
 @media(max-width:700px){html body main.article-page,html body main.article-shell,html body main.article-wrap{width:calc(100% - 2rem)!important;padding:10rem 0 4rem!important}html body .article-title-row{gap:.55rem!important}html body .article-title-row>h1{font-size:clamp(1.65rem,6vw,2.4rem)!important;line-height:1.1!important}html body .article-title-row>a.article-back{font-size:.70rem!important;padding:.42rem .52rem!important}}
 </style>
 
-</head><body><header class="site-nav">
+<style>
+.article-page .article-visual{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  height:auto!important;
+  aspect-ratio:16/9!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  border-radius:clamp(10px,2vw,16px)!important;
+  margin:clamp(1rem,3vw,1.8rem) 0!important;
+}
+@media(max-width:620px){
+  .article-page .article-visual{
+    aspect-ratio:4/3!important;
+    object-fit:cover!important;
+    border-radius:12px!important;
+    margin:1.2rem 0!important;
+  }
+}
+</style></head><body><header class="site-nav">
     <div class="container nav-content">
       <a href="/index.html#hero" class="brand-name" aria-label="Livio Cocozza — Home">
         <img src="/images/livio-cocozza-logo-trasparente.webp" alt="" class="brand-logo">
