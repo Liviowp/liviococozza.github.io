@@ -512,17 +512,19 @@ async function syncBlogPosts(){
   const response=await fetch('/sitemap.xml',{cache:'no-store'});
   if(!response.ok)return;
   const xml=new DOMParser().parseFromString(await response.text(),'application/xml');
-  const entries=[...xml.querySelectorAll('url')].map(node=>({
+  const entries=[...xml.querySelectorAll('url')].map((node,index)=>({
    url:node.querySelector('loc')?.textContent?.trim()||'',
-   lastmod:node.querySelector('lastmod')?.textContent?.trim()||''
+   lastmod:node.querySelector('lastmod')?.textContent?.trim()||'',
+   index
   })).filter(item=>item.url.includes('/blog/'));
-  // Sitemap lastmod is the publication/update source of truth; entries without it retain sitemap order.
+  // Newest lastmod first; when dates match, the latest sitemap entry wins.
   entries.sort((a,b)=>{
    const da=Date.parse(a.lastmod)||0,db=Date.parse(b.lastmod)||0;
-   return db-da;
+   return db-da || b.index-a.index;
   });
-  const latest=entries.slice(0,2).map(item=>item.url);
-  const dynamicPosts=await Promise.all(latest.map(async url=>{
+  const latest=entries.slice(0,2);
+  const dynamicPosts=await Promise.all(latest.map(async item=>{
+   const url=item.url;
    try{
     const page=await fetch(url,{cache:'no-store'});if(!page.ok)return null;
     const doc=new DOMParser().parseFromString(await page.text(),'text/html');
@@ -535,7 +537,7 @@ async function syncBlogPosts(){
     if(/water.?polo|polo/.test(txt))category='Water Polo';
     else if(/physical education|pe teacher|school|student|acrobatics/.test(txt))category='PE';
     else if(/swim|freestyle|stroke|pool/.test(txt))category='Swimming';
-    return {category,title,desc,date:'From blog',url:url+(url.includes('?')?'&':'?')+'v=20261203-1957',image};
+    return {category,title,desc,date:'Latest article',url:url+(url.includes('?')?'&':'?')+'v='+encodeURIComponent(item.lastmod||'latest'),image};
    }catch(e){return null;}
   }));
   const valid=dynamicPosts.filter(Boolean);
