@@ -15,6 +15,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: keep-app-latest-articles-main
+  cancel-in-progress: false
+
 jobs:
   update-and-verify-latest-articles:
     runs-on: ubuntu-latest
@@ -53,6 +57,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add sitemap.xml
             git commit -m "Automatically update blog sitemap"
+            git pull --rebase origin main
             git push
           fi
 
@@ -82,4 +87,50 @@ jobs:
             console.log('Verified:', item.lastmod || 'no date', item.url);
           }
           console.log('PASS: the app has two valid latest article entries.');
+          NODE
+
+      - name: Verify the two newest articles are publicly available
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const xml = fs.readFileSync('sitemap.xml', 'utf8');
+          const entries = xml.split('<url>').slice(1).map((part, index) => {
+            const block = part.split('</url>')[0];
+            const locStart = block.indexOf('<loc>') + 5;
+            const locEnd = block.indexOf('</loc>');
+            const dateStart = block.indexOf('<lastmod>');
+            const dateEnd = block.indexOf('</lastmod>');
+            return { url: locStart >= 5 && locEnd > locStart ? block.slice(locStart, locEnd).trim() : '', lastmod: dateStart >= 0 && dateEnd > dateStart ? block.slice(dateStart + 9, dateEnd).trim() : '', index };
+          }).filter(item => item.url.includes('/blog/'))
+            .sort((a, b) => (Date.parse(b.lastmod) || 0) - (Date.parse(a.lastmod) || 0) || b.index - a.index)
+            .slice(0, 2);
+          function titleOf(html) {
+            const start = html.toLowerCase().indexOf('<title');
+            if (start < 0) return '';
+            const open = html.indexOf('>', start);
+            const end = html.toLowerCase().indexOf('</title>', open);
+            return open >= 0 && end > open ? html.slice(open + 1, end).trim() : '';
+          }
+          async function check(item) {
+            const localPath = new URL(item.url).pathname.slice(1);
+            const expected = titleOf(fs.readFileSync(localPath, 'utf8'));
+            if (!expected) throw new Error('Missing local title: ' + localPath);
+            let lastError = 'not checked';
+            for (let attempt = 1; attempt <= 12; attempt++) {
+              try {
+                const response = await fetch(item.url, { headers: { 'cache-control': 'no-cache' } });
+                const actual = titleOf(await response.text());
+                if (response.ok && actual === expected) { console.log('PUBLIC OK:', response.status, item.url, '|', actual); return; }
+                lastError = 'HTTP ' + response.status + ', title: ' + (actual || '(missing)');
+              } catch (error) { lastError = error.message; }
+              console.log('Waiting for deployment (' + attempt + '/12):', item.url, lastError);
+              await new Promise(resolve => setTimeout(resolve, 10000));
+            }
+            throw new Error('Public page failed verification: ' + item.url + ' | ' + lastError);
+          }
+          (async () => {
+            if (entries.length !== 2) throw new Error('Could not select exactly two latest articles.');
+            for (const item of entries) await check(item);
+            console.log('PASS: both latest articles are live and match the repository.');
+          })().catch(error => { console.error(error); process.exitCode = 1; });
           NODE
