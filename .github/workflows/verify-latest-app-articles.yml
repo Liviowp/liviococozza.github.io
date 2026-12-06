@@ -28,20 +28,18 @@ jobs:
         run: |
           node <<'NODE'
           const fs = require('fs');
-          const path = require('path');
-          const sitemapPath = 'sitemap.xml';
-          let xml = fs.readFileSync(sitemapPath, 'utf8');
+          let xml = fs.readFileSync('sitemap.xml', 'utf8');
           const files = fs.readdirSync('blog', { recursive: true })
             .filter(file => typeof file === 'string' && file.endsWith('.html'))
-            .map(file => 'blog/' + file.replaceAll('\\\\', '/'));
+            .map(file => 'blog/' + file);
           const today = new Date().toISOString().slice(0, 10);
           const missing = files.filter(file => !xml.includes('https://www.liviococozza.com/' + file));
           if (missing.length) {
             const entries = missing.map(file =>
               '  <url><loc>https://www.liviococozza.com/' + file + '</loc><lastmod>' + today + '</lastmod></url>'
-            ).join('\\n');
-            xml = xml.replace('</urlset>', entries + '\\n</urlset>');
-            fs.writeFileSync(sitemapPath, xml);
+            ).join(String.fromCharCode(10));
+            xml = xml.replace('</urlset>', entries + String.fromCharCode(10) + '</urlset>');
+            fs.writeFileSync('sitemap.xml', xml);
             console.log('Added to sitemap:', missing.join(', '));
           } else {
             console.log('Sitemap already includes every published blog HTML file.');
@@ -63,19 +61,23 @@ jobs:
           node <<'NODE'
           const fs = require('fs');
           const xml = fs.readFileSync('sitemap.xml', 'utf8');
-          const entries = [...xml.matchAll(/<url>([\\s\\S]*?)<\\/url>/g)]
-            .map((match, index) => {
-              const block = match[1];
-              const url = block.match(/<loc>(.*?)<\\/loc>/)?.[1]?.trim() || '';
-              const lastmod = block.match(/<lastmod>(.*?)<\\/lastmod>/)?.[1]?.trim() || '';
-              return { url, lastmod, index };
-            })
-            .filter(item => item.url.includes('/blog/'))
+          const entries = xml.split('<url>').slice(1).map((part, index) => {
+            const block = part.split('</url>')[0];
+            const locStart = block.indexOf('<loc>') + 5;
+            const locEnd = block.indexOf('</loc>');
+            const dateStart = block.indexOf('<lastmod>');
+            const dateEnd = block.indexOf('</lastmod>');
+            return {
+              url: locStart >= 5 && locEnd > locStart ? block.slice(locStart, locEnd).trim() : '',
+              lastmod: dateStart >= 0 && dateEnd > dateStart ? block.slice(dateStart + 9, dateEnd).trim() : '',
+              index
+            };
+          }).filter(item => item.url.includes('/blog/'))
             .sort((a, b) => (Date.parse(b.lastmod) || 0) - (Date.parse(a.lastmod) || 0) || b.index - a.index);
 
           if (entries.length < 2) throw new Error('The sitemap contains fewer than two blog articles.');
           for (const item of entries.slice(0, 2)) {
-            const file = item.url.replace(/^https?:\\/\\/[^/]+\\//, '');
+            const file = new URL(item.url).pathname.slice(1);
             if (!fs.existsSync(file)) throw new Error('Latest article is missing: ' + file);
             console.log('Verified:', item.lastmod || 'no date', item.url);
           }
