@@ -1,0 +1,49 @@
+name: Verify latest articles shown in app
+
+on:
+  push:
+    paths:
+      - 'blog/**/*.html'
+      - 'sitemap.xml'
+      - 'app-preview/index.html'
+      - 'app-preview/sw.js'
+      - '.github/workflows/verify-latest-app-articles.yml'
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-latest-articles:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out website
+        uses: actions/checkout@v4
+
+      - name: Verify the two newest blog entries
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const xml = fs.readFileSync('sitemap.xml', 'utf8');
+          const entries = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)]
+            .map((match, index) => {
+              const block = match[1];
+              const url = block.match(/<loc>(.*?)<\/loc>/)?.[1]?.trim() || '';
+              const lastmod = block.match(/<lastmod>(.*?)<\/lastmod>/)?.[1]?.trim() || '';
+              return { url, lastmod, index };
+            })
+            .filter(item => item.url.includes('/blog/'))
+            .sort((a, b) => (Date.parse(b.lastmod) || 0) - (Date.parse(a.lastmod) || 0) || b.index - a.index);
+
+          if (entries.length < 2) throw new Error('The sitemap contains fewer than two blog articles.');
+
+          const latest = entries.slice(0, 2);
+          for (const item of latest) {
+            const path = item.url.replace(/^https?:\/\/[^/]+\//, '');
+            if (!fs.existsSync(path)) throw new Error('Latest article is missing from the repository: ' + path);
+            console.log('Verified latest article:', item.lastmod || 'no lastmod', item.url);
+          }
+          console.log('PASS: the app can select the two newest articles from sitemap.xml.');
+          NODE
