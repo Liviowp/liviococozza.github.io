@@ -117,14 +117,14 @@ jobs:
             const expected = titleOf(fs.readFileSync(localPath, 'utf8'));
             if (!expected) throw new Error('Missing local title: ' + localPath);
             let lastError = 'not checked';
-            for (let attempt = 1; attempt <= 12; attempt++) {
+            for (let attempt = 1; attempt <= 36; attempt++) {
               try {
                 const response = await fetch(item.url, { headers: { 'cache-control': 'no-cache' } });
                 const actual = titleOf(await response.text());
                 if (response.ok && actual === expected) { console.log('PUBLIC OK:', response.status, item.url, '|', actual); return; }
                 lastError = 'HTTP ' + response.status + ', title: ' + (actual || '(missing)');
               } catch (error) { lastError = error.message; }
-              console.log('Waiting for deployment (' + attempt + '/12):', item.url, lastError);
+              console.log('Waiting for deployment (' + attempt + '/36):', item.url, lastError);
               await new Promise(resolve => setTimeout(resolve, 10000));
             }
             throw new Error('Public page failed verification: ' + item.url + ' | ' + lastError);
