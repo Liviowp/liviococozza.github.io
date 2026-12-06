@@ -1,4 +1,4 @@
-const CACHE_NAME = 'scm-preview-shell-v57';
+const CACHE_NAME = 'scm-preview-shell-v58';
 const SHELL = ['./', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {
@@ -19,6 +19,13 @@ self.addEventListener('activate', event => {
 
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET' || new URL(event.request.url).origin !== self.location.origin) return;
+
+  const requestUrl = new URL(event.request.url);
+  // Always retrieve the sitemap and blog articles from the network so the app never shows stale article data.
+  if (requestUrl.pathname === '/sitemap.xml' || requestUrl.pathname.startsWith('/blog/')) {
+    event.respondWith(fetch(event.request, {cache: 'no-store'}));
+    return;
+  }
 
   if (event.request.mode === 'navigate') {
     event.respondWith(
