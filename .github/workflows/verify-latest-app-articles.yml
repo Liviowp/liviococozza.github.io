@@ -1,4 +1,4 @@
-name: Verify latest articles shown in app
+name: Keep app latest articles updated
 
 on:
   push:
@@ -13,37 +13,71 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
-  verify-latest-articles:
+  update-and-verify-latest-articles:
     runs-on: ubuntu-latest
     steps:
       - name: Check out website
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      - name: Verify the two newest blog entries
+      - name: Add newly published articles to sitemap
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const path = require('path');
+          const sitemapPath = 'sitemap.xml';
+          let xml = fs.readFileSync(sitemapPath, 'utf8');
+          const files = fs.readdirSync('blog', { recursive: true })
+            .filter(file => typeof file === 'string' && file.endsWith('.html'))
+            .map(file => 'blog/' + file.replaceAll('\\\\', '/'));
+          const today = new Date().toISOString().slice(0, 10);
+          const missing = files.filter(file => !xml.includes('https://www.liviococozza.com/' + file));
+          if (missing.length) {
+            const entries = missing.map(file =>
+              '  <url><loc>https://www.liviococozza.com/' + file + '</loc><lastmod>' + today + '</lastmod></url>'
+            ).join('\\n');
+            xml = xml.replace('</urlset>', entries + '\\n</urlset>');
+            fs.writeFileSync(sitemapPath, xml);
+            console.log('Added to sitemap:', missing.join(', '));
+          } else {
+            console.log('Sitemap already includes every published blog HTML file.');
+          }
+          NODE
+
+      - name: Commit sitemap updates when needed
+        run: |
+          if ! git diff --quiet -- sitemap.xml; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add sitemap.xml
+            git commit -m "Automatically update blog sitemap"
+            git push
+          fi
+
+      - name: Verify the two newest articles selected by the app
         run: |
           node <<'NODE'
           const fs = require('fs');
           const xml = fs.readFileSync('sitemap.xml', 'utf8');
-          const entries = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)]
+          const entries = [...xml.matchAll(/<url>([\\s\\S]*?)<\\/url>/g)]
             .map((match, index) => {
               const block = match[1];
-              const url = block.match(/<loc>(.*?)<\/loc>/)?.[1]?.trim() || '';
-              const lastmod = block.match(/<lastmod>(.*?)<\/lastmod>/)?.[1]?.trim() || '';
+              const url = block.match(/<loc>(.*?)<\\/loc>/)?.[1]?.trim() || '';
+              const lastmod = block.match(/<lastmod>(.*?)<\\/lastmod>/)?.[1]?.trim() || '';
               return { url, lastmod, index };
             })
             .filter(item => item.url.includes('/blog/'))
             .sort((a, b) => (Date.parse(b.lastmod) || 0) - (Date.parse(a.lastmod) || 0) || b.index - a.index);
 
           if (entries.length < 2) throw new Error('The sitemap contains fewer than two blog articles.');
-
-          const latest = entries.slice(0, 2);
-          for (const item of latest) {
-            const path = item.url.replace(/^https?:\/\/[^/]+\//, '');
-            if (!fs.existsSync(path)) throw new Error('Latest article is missing from the repository: ' + path);
-            console.log('Verified latest article:', item.lastmod || 'no lastmod', item.url);
+          for (const item of entries.slice(0, 2)) {
+            const file = item.url.replace(/^https?:\\/\\/[^/]+\\//, '');
+            if (!fs.existsSync(file)) throw new Error('Latest article is missing: ' + file);
+            console.log('Verified:', item.lastmod || 'no date', item.url);
           }
-          console.log('PASS: the app can select the two newest articles from sitemap.xml.');
+          console.log('PASS: the app has two valid latest article entries.');
           NODE
