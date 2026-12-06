@@ -6,6 +6,7 @@ on:
       - 'blog/**/*.html'
       - 'sitemap.xml'
       - 'app-preview/index.html'
+      - 'index.html'
       - 'app-preview/sw.js'
       - '.github/workflows/verify-latest-app-articles.yml'
   schedule:
