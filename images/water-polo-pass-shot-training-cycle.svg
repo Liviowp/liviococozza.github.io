@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 820" role="img" aria-labelledby="t d">
+<title id="t">Water Polo Pass and Shot: Analytical, Global, Analytical</title>
+<desc id="d">Three stages of training: technical work, game application, and return to focused technical training.</desc>
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#081525"/><stop offset="1" stop-color="#06395b"/></linearGradient>
+ <linearGradient id="water" x2="0" y2="1"><stop stop-color="#1682a8" stop-opacity=".55"/><stop offset="1" stop-color="#062c4b"/></linearGradient>
+ <linearGradient id="red" x2="0" y2="1"><stop stop-color="#fa343b"/><stop offset="1" stop-color="#a90d20"/></linearGradient>
+ <style>
+ .head{font:900 48px Arial,sans-serif;fill:#fff;letter-spacing:1px}.sub{font:800 22px Arial,sans-serif;fill:#fff;letter-spacing:3px}
+ .stage{font:900 34px Arial,sans-serif;fill:#fff;letter-spacing:1px}.foot{font:900 30px Arial,sans-serif;fill:#fff;letter-spacing:2px}
+ .small{font:700 19px Arial,sans-serif;fill:#dcebf5}.red{fill:#e31b2b}
+ </style>
+</defs>
+<rect width="1600" height="820" fill="url(#bg)"/>
+<text x="800" y="65" text-anchor="middle" class="head">WATER POLO  /  PASS &amp; SHOT</text>
+<rect x="0" y="95" width="1600" height="4" fill="#e31b2b"/>
+<g transform="translate(0 110)">
+ <g>
+  <rect x="18" y="0" width="500" height="565" rx="18" fill="#0b2945" stroke="#47728d" stroke-width="2"/>
+  <rect x="18" y="0" width="500" height="70" rx="18" fill="url(#red)"/>
+  <text x="268" y="47" text-anchor="middle" class="stage">ANALYTICAL</text>
+  <rect x="18" y="285" width="500" height="280" fill="url(#water)"/>
+  <path d="M18 285 Q90 275 160 285 T300 285 T440 285 T518 285" fill="none" stroke="#a9eaff" stroke-width="5"/>
+  <!-- proportionate athlete silhouette: head, compact trunk, hips, two bent legs -->
+  <circle cx="248" cy="173" r="31" fill="#f2c9a7"/>
+  <path d="M225 165 Q228 132 260 143 L274 171 L258 181 L230 180Z" fill="#f5f7fb"/>
+  <path d="M220 207 Q250 190 282 207 L303 285 Q267 301 222 282 L204 232Z" fill="#d79c73"/>
+  <path d="M221 220 Q180 208 145 179 L124 158" fill="none" stroke="#d79c73" stroke-width="19" stroke-linecap="round"/>
+  <path d="M280 218 Q325 203 359 177 L382 163" fill="none" stroke="#d79c73" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="388" cy="151" r="25" fill="#f7b51b" stroke="#f8d46c" stroke-width="4"/>
+  <path d="M228 278 Q195 322 162 380 L126 447" fill="none" stroke="#d79c73" stroke-width="24" stroke-linecap="round"/>
+  <path d="M270 281 Q310 320 336 363 L386 408" fill="none" stroke="#d79c73" stroke-width="24" stroke-linecap="round"/>
+  <path d="M126 447 l-25 12 M386 408 l25 8" stroke="#d79c73" stroke-width="13" stroke-linecap="round"/>
+  <path d="M175 334 Q225 360 275 333" fill="none" stroke="#8bdcf3" stroke-width="4" stroke-dasharray="8 8"/>
+  <text x="268" y="510" text-anchor="middle" class="small">TECHNICAL DETAILS</text>
+  <text x="268" y="540" text-anchor="middle" class="small">Legs • balance • ball control</text>
+ </g>
+ <g>
+  <rect x="550" y="0" width="500" height="565" rx="18" fill="#0b2945" stroke="#47728d" stroke-width="2"/>
+  <rect x="550" y="0" width="500" height="70" rx="18" fill="url(#red)"/>
+  <text x="800" y="47" text-anchor="middle" class="stage">GLOBAL</text>
+  <rect x="550" y="285" width="500" height="280" fill="url(#water)"/>
+  <path d="M550 285 Q620 275 690 285 T830 285 T970 285 T1050 285" fill="none" stroke="#a9eaff" stroke-width="5"/>
+  <rect x="900" y="160" width="105" height="105" fill="none" stroke="#d8eaf4" stroke-width="9"/>
+  <path d="M900 160 L1005 160 M900 160 L900 265 M1005 160 L1005 265" stroke="#d8eaf4" stroke-width="6"/>
+  <!-- attacker -->
+  <circle cx="720" cy="184" r="28" fill="#f2c9a7"/>
+  <path d="M700 178 Q703 146 735 155 L748 181 L731 192 L704 190Z" fill="#f5f7fb"/>
+  <path d="M690 215 Q720 198 752 216 L775 285 Q730 302 687 282 L672 238Z" fill="#d79c73"/>
+  <path d="M690 227 Q660 218 634 192 L615 174" fill="none" stroke="#d79c73" stroke-width="18" stroke-linecap="round"/>
+  <path d="M750 226 Q790 211 819 185 L839 168" fill="none" stroke="#d79c73" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="850" cy="154" r="24" fill="#f7b51b" stroke="#f8d46c" stroke-width="4"/>
+  <path d="M695 280 Q665 330 640 382 L600 438 M743 280 Q780 322 808 370 L850 410" fill="none" stroke="#d79c73" stroke-width="23" stroke-linecap="round"/>
+  <!-- defender -->
+  <circle cx="930" cy="220" r="25" fill="#c88e6b"/>
+  <path d="M908 215 Q912 187 939 193 L951 217 L937 228 L912 225Z" fill="#172f54"/>
+  <path d="M905 247 Q931 230 958 249 L973 285 L915 294 L891 266Z" fill="#24476c"/>
+  <path d="M914 250 Q885 224 873 196" fill="none" stroke="#c88e6b" stroke-width="17" stroke-linecap="round"/>
+  <path d="M936 282 Q944 330 967 375" fill="none" stroke="#c88e6b" stroke-width="21" stroke-linecap="round"/>
+  <text x="800" y="510" text-anchor="middle" class="small">GAME SITUATION</text>
+  <text x="800" y="540" text-anchor="middle" class="small">Pressure • timing • decisions</text>
+ </g>
+ <g>
+  <rect x="1082" y="0" width="500" height="565" rx="18" fill="#0b2945" stroke="#47728d" stroke-width="2"/>
+  <rect x="1082" y="0" width="500" height="70" rx="18" fill="url(#red)"/>
+  <text x="1332" y="47" text-anchor="middle" class="stage">ANALYTICAL</text>
+  <rect x="1082" y="285" width="500" height="280" fill="url(#water)"/>
+  <path d="M1082 285 Q1150 275 1220 285 T1360 285 T1500 285 T1582 285" fill="none" stroke="#a9eaff" stroke-width="5"/>
+  <circle cx="1300" cy="173" r="31" fill="#f2c9a7"/>
+  <path d="M1277 165 Q1280 132 1312 143 L1326 171 L1310 181 L1282 180Z" fill="#f5f7fb"/>
+  <path d="M1272 207 Q1302 190 1334 207 L1355 285 Q1319 301 1274 282 L1256 232Z" fill="#d79c73"/>
+  <path d="M1274 220 Q1230 211 1204 183 L1183 163" fill="none" stroke="#d79c73" stroke-width="18" stroke-linecap="round"/>
+  <path d="M1332 218 Q1374 199 1410 170 L1432 151" fill="none" stroke="#d79c73" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="1450" cy="139" r="24" fill="#f7b51b" stroke="#f8d46c" stroke-width="4"/>
+  <path d="M1280 279 Q1247 322 1222 378 L1182 443 M1324 281 Q1363 322 1391 368 L1438 409" fill="none" stroke="#d79c73" stroke-width="23" stroke-linecap="round"/>
+  <path d="M1182 443 l-24 12 M1438 409 l23 8" stroke="#d79c73" stroke-width="13" stroke-linecap="round"/>
+  <path d="M1215 337 Q1300 366 1380 337" fill="none" stroke="#8bdcf3" stroke-width="4" stroke-dasharray="8 8"/>
+  <text x="1332" y="510" text-anchor="middle" class="small">TARGETED CORRECTION</text>
+  <text x="1332" y="540" text-anchor="middle" class="small">Observe • refine • repeat</text>
+ </g>
+</g>
+<rect x="0" y="700" width="1600" height="120" fill="#050d19"/>
+<path d="M533 718 V802 M1066 718 V802" stroke="#71899c" stroke-width="2"/>
+<text x="265" y="775" text-anchor="middle" class="foot">TRAINING</text>
+<text x="800" y="775" text-anchor="middle" class="foot">GAME</text>
+<text x="1332" y="775" text-anchor="middle" class="foot">TRAINING</text>
+<path d="M0 815 H1600" stroke="#e31b2b" stroke-width="5"/>
+</svg>
