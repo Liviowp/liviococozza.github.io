@@ -531,7 +531,7 @@ async function syncBlogPosts(){
     const txt=(title+' '+desc+' '+url).toLowerCase();
     let category='Methodology';
     if(/water.?polo|polo/.test(txt))category='Water Polo';
-    else if(/physical education|pe teacher|school|student|acrobatics/.test(txt))category='PE';
+    else if(/physical education|pe teacher|school|student|acrobatics|well-organised lesson|participation to responsibility/.test(txt))category='PE';
     else if(/swim|freestyle|stroke|pool/.test(txt))category='Swimming';
     else if(/champion|growth|imagination|life/.test(txt))category='People & Life';
     return {category,title,desc,date:'Latest article',url:url+(url.includes('?')?'&':'?')+'v='+encodeURIComponent(item.lastmod||'latest'),image};
