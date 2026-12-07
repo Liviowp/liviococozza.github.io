@@ -337,10 +337,10 @@ section#contact.contact-section{margin-top:-105px!important;padding-top:4.2rem!i
           <li><a href="#journey" class="nav-link" style="opacity:1!important;color:#079DE8!important;-webkit-text-fill-color:#079DE8!important;opacity:1!important;">Experience</a></li>
           
           
+          <li><a href="https://www.youtube.com/@wpsmethodology" class="nav-link" target="_blank" rel="noopener noreferrer" aria-label="WPS Methodology YouTube channel" style="opacity:1!important;color:#079DE8!important;-webkit-text-fill-color:#079DE8!important;opacity:1!important;">Video <span aria-hidden="true" style="color:#ff3333;">▶</span></a></li>
           <li><a href="https://www.liviococozza.com/index.html#blog" class="nav-link" style="opacity:1!important;color:#079DE8!important;-webkit-text-fill-color:#079DE8!important;opacity:1!important;">Blog</a></li>
           <li><a href="#facilities" class="nav-link" style="opacity:1!important;color:#079DE8!important;-webkit-text-fill-color:#079DE8!important;opacity:1!important;">Facilities</a></li>
           <li><a href="#services" class="nav-link" style="opacity:1!important;color:#079DE8!important;-webkit-text-fill-color:#079DE8!important;opacity:1!important;">Projects</a></li>
-          <li><a href="https://www.youtube.com/@wpsmethodology" class="nav-link" target="_blank" rel="noopener noreferrer" aria-label="WPS Methodology YouTube channel" style="opacity:1!important;color:#079DE8!important;-webkit-text-fill-color:#079DE8!important;opacity:1!important;">Video <span aria-hidden="true" style="color:#ff3333;">▶</span></a></li>
           <li class="app-nav-item"><a class="app-nav-link" href="/app-preview/" aria-label="APP – Coaching & Teaching" title="APP – Coaching & Teaching"><svg viewBox="0 0 24 32" fill="none" aria-hidden="true"><rect x="3" y="1.5" width="18" height="29" rx="3.2" stroke="currentColor" stroke-width="1.8"/><path d="M9 4.8h6M10.5 27.3h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>APP</span></a></li>
         </ul>
       </nav>
@@ -920,35 +920,30 @@ section#contact.contact-section{margin-top:-105px!important;padding-top:4.2rem!i
   <script src="js/bubbles.js?v=20261125"></script>
 
 <script>
-/* Automatically show the two newest published articles on the homepage. */
+/* Keep the two most recently published homepage articles explicit.
+   Do not sort by sitemap lastmod: bulk edits can give every article the same date. */
 (async function loadLatestHomepageArticles(){
   const container=document.getElementById('lcLatestBlog');
   if(!container)return;
   const esc=value=>String(value||'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const latestUrls=[
+    '/blog/the-key-to-a-clubs-success-swim-school.html',
+    '/blog/did-you-give-it-your-all.html'
+  ];
   try{
-    const feed=await fetch('/sitemap.xml',{cache:'no-store'});
-    if(!feed.ok)throw new Error('Sitemap unavailable: '+feed.status);
-    const xml=new DOMParser().parseFromString(await feed.text(),'application/xml');
-    const entries=[...xml.querySelectorAll('url')].map((node,index)=>({
-      url:node.querySelector('loc')?.textContent?.trim()||'',
-      date:node.querySelector('lastmod')?.textContent?.trim()||'',
-      index
-    })).filter(item=>item.url.includes('/blog/'))
-      .sort((a,b)=>(Date.parse(b.date)||0)-(Date.parse(a.date)||0)||b.index-a.index)
-      .slice(0,2);
-    const articles=await Promise.all(entries.map(async item=>{
-      const response=await fetch(item.url,{cache:'no-store'});
-      if(!response.ok)throw new Error('Article unavailable: '+item.url+' ('+response.status+')');
+    const articles=await Promise.all(latestUrls.map(async url=>{
+      const response=await fetch(url,{cache:'no-store'});
+      if(!response.ok)throw new Error('Article unavailable: '+url+' ('+response.status+')');
       const doc=new DOMParser().parseFromString(await response.text(),'text/html');
       const title=doc.querySelector('h1')?.textContent?.trim()||doc.querySelector('meta[property="og:title"]')?.content||doc.title;
       const description=doc.querySelector('meta[name="description"]')?.content||doc.querySelector('meta[property="og:description"]')?.content||'Read the latest article.';
       const image=doc.querySelector('meta[property="og:image"]')?.content||doc.querySelector('main img')?.src||'';
-      const text=(title+' '+description+' '+item.url).toLowerCase();
+      const text=(title+' '+description+' '+url).toLowerCase();
       let category='COACHING · SPORT';
       if(/water.?polo|polo/.test(text))category='WATER POLO · COACHING';
       else if(/swim|freestyle|stroke|pool/.test(text))category='SWIMMING · METHODOLOGY';
       else if(/school|education|teacher|student/.test(text))category='EDUCATION · PHYSICAL EDUCATION';
-      return {url:item.url,title,description,image,category};
+      return {url,title,description,image,category};
     }));
     container.innerHTML=articles.map(article=>'<article class="lc-blog-card">'+
       '<a class="lc-blog-card-image" href="'+esc(article.url)+'" aria-label="Read '+esc(article.title)+'">'+
