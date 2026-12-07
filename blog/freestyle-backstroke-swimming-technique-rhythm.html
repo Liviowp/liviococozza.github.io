@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="../css/style.css?v=hero-layer-fix-20261123"><link rel="stylesheet" href="../css/homepage-reference.css?v=article-spacing-20261204">
 <style>
 :root{scroll-behavior:smooth}html,body{width:100%;max-width:100%;overflow-x:hidden}body{background:#071426;color:#eaf2f8;margin:0}
-.article-page{width:min(100% - 3rem,920px);box-sizing:border-box;margin:0 auto;padding:10rem 0 5rem}
+.article-page{width:min(100% - 3rem,920px);box-sizing:border-box;margin:0 auto;padding:4.5rem 0 5rem}
 .article-page h1{font-family:var(--font-heading);font-size:clamp(1.9rem,4.5vw,3.35rem);line-height:1.1;color:#fff;margin:1rem 0;letter-spacing:-.025em}
 .article-page h2{font-family:var(--font-heading);font-size:clamp(1.35rem,3vw,1.8rem);line-height:1.2;color:var(--color-pool-light);margin:2rem 0 1rem}
 .article-page p,.article-page li{color:#cbd5e1;line-height:1.78;font-size:clamp(1rem,1.5vw,1.08rem)}.article-page p{margin:0 0 1.15rem}
@@ -20,13 +20,45 @@
 .article-references{font-size:.94rem!important}.article-references a{overflow-wrap:anywhere}
 .article-title-row{display:flex;flex-direction:row;align-items:flex-start;justify-content:space-between;gap:1rem;margin:0 0 1.1rem}
 .article-title-row h1{flex:1;margin:0}.article-title-row .article-back{margin:.4rem 0 0 auto;white-space:nowrap;padding:.55rem .8rem;border:1px solid #00c8ee;border-radius:8px;background:rgba(0,188,232,.16);color:#fff}
-@media(max-width:700px){.article-page{width:calc(100% - 2rem);padding:9rem 0 3.5rem}.article-title-row{gap:.5rem}.article-title-row h1{font-size:clamp(1.65rem,6vw,2.4rem)}.article-title-row .article-back{font-size:.7rem;padding:.4rem .5rem}.article-hero{object-fit:contain}}
+@media(max-width:700px){.article-page{width:calc(100% - 2rem);padding:2.2rem 0 3.5rem}.article-title-row{gap:.5rem}.article-title-row h1{font-size:clamp(1.65rem,6vw,2.4rem)}.article-title-row .article-back{font-size:.7rem;padding:.4rem .5rem}.article-hero{object-fit:contain}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"Freestyle and Backstroke: Finding the Right Rhythm","description":"A coaching perspective on arm recovery, underwater propulsion, kick rhythm, stroke rate and stroke length in freestyle and backstroke.","image":"https://www.liviococozza.com/images/Infografica%20Nuoto_%20Ritmo%20e%20Tecnica.png?v=20261207","author":{"@type":"Person","name":"Livio Cocozza","url":"https://www.liviococozza.com/"},"publisher":{"@type":"Person","name":"Livio Cocozza","url":"https://www.liviococozza.com/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.liviococozza.com/blog/freestyle-backstroke-swimming-technique-rhythm.html"},"keywords":["freestyle swimming technique","backstroke swimming technique","swimming stroke rate","stroke length","swimming propulsion","freestyle kick technique","backstroke body rotation","swim coaching methodology"],"inLanguage":"en"}
 </script><script src="../js/analytics-consent.js" defer></script>
 </head>
-<body><header class="site-nav"><div class="container nav-content"><a href="../index.html#hero" class="brand-name" aria-label="Livio Cocozza — Home"><img src="../images/livio-cocozza-logo-trasparente.webp" alt="" class="brand-logo"><span class="brand-name-text">Livio Cocozza</span></a><a href="/app-preview/" class="mobile-header-app-link"><span>APP</span></a><div class="nav-stack"><nav><ul class="nav-links"><li><a href="../index.html#hero" class="nav-link">Home</a></li><li><a href="../index.html#philosophy" class="nav-link">About</a></li><li><a href="../index.html#journey" class="nav-link">Experience</a></li><li><a href="../index.html#facilities" class="nav-link">Facilities</a></li><li><a href="../blog.html" class="nav-link active">Blog</a></li><li><a href="../index.html#services" class="nav-link">Projects</a></li><li><a href="https://www.youtube.com/@wpsmethodology" class="nav-link" target="_blank" rel="noopener noreferrer">Video ▶</a></li><li><a href="/app-preview/" class="nav-link">APP</a></li></ul></nav></div></div></header><canvas id="bubblesCanvas" aria-hidden="true"></canvas>
+<body><header class="site-nav">
+    <div class="container nav-content">
+      <a href="/index.html#hero" class="brand-name" aria-label="Livio Cocozza — Home">
+        <img src="/images/livio-cocozza-logo-trasparente.webp" alt="" class="brand-logo">
+        <span class="brand-name-text">Livio Cocozza</span>
+        <svg class="brand-waterline" viewBox="0 0 280 28" aria-hidden="true" focusable="false">
+          <path class="brand-waterline-glow" d="M2 14 C35 3 62 3 92 14 S150 25 180 14 S238 3 278 14"/>
+          <path class="brand-waterline-main" d="M2 14 C35 3 62 3 92 14 S150 25 180 14 S238 3 278 14"/>
+          <path class="brand-waterline-highlight" d="M2 18 C35 8 62 8 92 18 S150 28 180 18 S238 8 278 18"/>
+        </svg>
+      </a>
+      <a href="/app-preview/" class="mobile-header-app-link" aria-label="Open Swimming Coach &amp; Methodology app" title="Open the app"><svg viewBox="0 0 24 32" fill="none" aria-hidden="true"><rect x="3" y="1.5" width="18" height="29" rx="3.2" stroke="currentColor" stroke-width="1.8"/><path d="M9 4.8h6M10.5 27.3h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>APP</span></a>
+
+      <div class="nav-stack">
+      <nav>
+        <ul class="nav-links"><li><a href="/index.html#hero" class="nav-link">Home</a></li><li><a href="/index.html#philosophy" class="nav-link">About</a></li><li><a href="/index.html#journey" class="nav-link">Experience</a></li><li><a href="/index.html#facilities" class="nav-link">Facilities</a></li><li><a href="/blog.html" class="nav-link active">Blog</a></li><li><a href="/index.html#services" class="nav-link">Projects</a></li><li><a href="https://www.youtube.com/@wpsmethodology" class="nav-link" target="_blank" rel="noopener noreferrer">Video <span aria-hidden="true" style="color:#ff3333;">▶</span></a></li><li class="app-nav-item"><a class="app-nav-link" href="/app-preview/" aria-label="APP – Coaching & Teaching" title="APP – Coaching & Teaching"><span>APP</span></a></li></ul>
+      </nav>
+      <div class="aquatic-shortcuts" aria-label="Aquatic sports pages">
+        <a href="/water-polo.html" class="aquatic-shortcut" aria-label="Water Polo page" title="Water Polo">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M10 13c8 2 15 10 17 23M17 7c2 10 11 17 22 18M7 27c10-3 21 1 28 10M30 7c-1 9-7 17-16 22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <span>WATER POLO</span>
+        </a>
+        <a href="/swimming.html" class="aquatic-shortcut" aria-label="Swimming page (coming soon)" title="Swimming page coming soon">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 30c5-3 8-3 12 0s7 3 12 0 8-3 14 0M5 37c5-3 8-3 12 0s7 3 12 0 8-3 14 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="17" cy="12" r="4" fill="currentColor"/><path d="M20 16l8 5-7 5-8-4 7-6 6 1 5-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>SWIMMING</span>
+        </a>
+        <a href="/physical-education.html" class="aquatic-shortcut" aria-label="Physical Education page" title="Physical Education">
+          <span>🤸</span><span>PHYSICAL EDUCATION</span>
+        </a>
+
+      </div>      </div>
+    </div>
+  </header><canvas id="bubblesCanvas" aria-hidden="true"></canvas>
 <main class="article-page">
 <span class="section-label">SWIMMING TECHNIQUE &amp; METHODOLOGY</span>
 <div class="article-title-row"><h1>Freestyle and Backstroke: Finding the Right Rhythm</h1><a class="article-back" href="../blog.html">← Back to Blog</a></div>
