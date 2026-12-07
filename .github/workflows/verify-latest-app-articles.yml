@@ -29,26 +29,40 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Add newly published articles to sitemap
+      - name: Synchronize sitemap publication timestamps from Git history
         run: |
           node <<'NODE'
           const fs = require('fs');
+          const { execFileSync } = require('child_process');
           let xml = fs.readFileSync('sitemap.xml', 'utf8');
           const files = fs.readdirSync('blog', { recursive: true })
             .filter(file => typeof file === 'string' && file.endsWith('.html'))
             .map(file => 'blog/' + file);
-          const today = new Date().toISOString().slice(0, 10);
-          const missing = files.filter(file => !xml.includes('https://www.liviococozza.com/' + file));
-          if (missing.length) {
-            const entries = missing.map(file =>
-              '  <url><loc>https://www.liviococozza.com/' + file + '</loc><lastmod>' + today + '</lastmod></url>'
-            ).join(String.fromCharCode(10));
-            xml = xml.replace('</urlset>', entries + String.fromCharCode(10) + '</urlset>');
-            fs.writeFileSync('sitemap.xml', xml);
-            console.log('Added to sitemap:', missing.join(', '));
-          } else {
-            console.log('Sitemap already includes every published blog HTML file.');
+          const base = 'https://www.liviococozza.com/';
+          const timestampFor = file => {
+            try {
+              return execFileSync('git', ['log', '-1', '--format=%cI', '--', file], { encoding: 'utf8' }).trim();
+            } catch { return ''; }
+          };
+          let added = 0, updated = 0;
+          for (const file of files) {
+            const url = base + file;
+            const timestamp = timestampFor(file);
+            if (!timestamp) continue;
+            const escaped = url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const pattern = new RegExp('<url>([\\s\\S]*?<loc>' + escaped + '</loc>[\\s\\S]*?<lastmod>)([\\s\\S]*?)(</lastmod>[\\s\\S]*?</url>)');
+            if (pattern.test(xml)) {
+              xml = xml.replace(pattern, (_, before, oldValue, after) => {
+                if (oldValue.trim() !== timestamp) updated++;
+                return before + timestamp + after;
+              });
+            } else {
+              xml = xml.replace('</urlset>', '  <url><loc>' + url + '</loc><lastmod>' + timestamp + '</lastmod></url>\\n</urlset>');
+              added++;
+            }
           }
+          fs.writeFileSync('sitemap.xml', xml);
+          console.log('Sitemap synchronized. Updated timestamps:', updated, '| Added articles:', added);
           NODE
 
       - name: Commit sitemap updates when needed
