@@ -547,6 +547,8 @@ async function syncBlogPosts(){
 const notice=document.getElementById('notice');document.getElementById('notifyBtn').addEventListener('click',()=>{notice.textContent='Push notifications are not active yet. This feature will be enabled only when a real notification service is connected.';notice.classList.add('show');});
 
 render();
+// Refresh the two newest blog articles from the live sitemap on every app launch.
+syncBlogPosts();
 const music=document.getElementById('backgroundMusic');const musicToggle=document.getElementById('musicToggle');const musicLabel=document.getElementById('musicLabel');music.volume=0.32;const muteToggle=document.getElementById('muteToggle');music.muted=true;function updateMuteUI(){muteToggle.textContent=music.muted?'🔇':'🔊';muteToggle.classList.toggle('muted',music.muted);muteToggle.setAttribute('aria-label',music.muted?'Enable music':'Mute music');muteToggle.title=music.muted?'Enable music':'Mute music';}muteToggle.addEventListener('click',async()=>{music.muted=!music.muted;if(!music.muted&&music.paused){try{await music.play();}catch(e){music.muted=true;}}updateMuteUI();updateMusicUI();});updateMuteUI();
 function updateMusicUI(){const playing=!music.paused;musicToggle.classList.toggle('playing',playing);musicLabel.textContent=playing?'Pause music':'Play music';musicToggle.setAttribute('aria-label',playing?'Pause background music':'Play background music');}
 musicToggle.addEventListener('click',async()=>{if(music.paused){music.muted=false;updateMuteUI();try{await music.play();}catch(e){musicLabel.textContent='Tap to play';}}else music.pause();updateMusicUI();});music.addEventListener('play',updateMusicUI);music.addEventListener('pause',updateMusicUI);updateMusicUI();
