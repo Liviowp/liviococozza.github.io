@@ -51,6 +51,17 @@ body{background:#071426;color:#eaf2f8}.article-page{max-width:920px;margin:0 aut
 .article-body figure.article-visual figcaption{font-size:.82rem;color:#91aac2;margin-top:.55rem;text-align:center}
 .article-body .references{padding-left:1.3rem}.article-body .references li{margin-bottom:.65rem;overflow-wrap:anywhere}
 @media(max-width:700px){.article-shell{width:calc(100% - 2rem);padding:9rem 0 3rem}.article-title-row{gap:.55rem}.article-title-row>h1{font-size:clamp(1.65rem,6vw,2.4rem);line-height:1.1}.article-title-row>a.article-back{font-size:.70rem;padding:.42rem .52rem}.article-body{font-size:.98rem;line-height:1.75}.article-body h2{font-size:1.35rem}.article-body figure.article-visual{margin:1.2rem 0}.article-body figure.article-visual img{border-radius:10px}}
+
+/* Responsive header refinements for this article: retain the animated signature on tablets and phones. */
+@media (min-width:621px) and (max-width:900px){
+ header.site-nav .brand-waterline{display:block!important;left:clamp(92px,15vw,118px)!important;top:61px!important;width:clamp(190px,27vw,235px)!important;height:22px!important}
+}
+@media (max-width:620px){
+ header.site-nav .brand-waterline{display:block!important;left:76px!important;top:53px!important;width:clamp(170px,52vw,205px)!important;height:19px!important}
+ header.site-nav .brand-name{max-width:calc(100vw - 90px)!important}
+ header.site-nav .aquatic-shortcuts{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:.45rem!important;width:100%!important;margin:.35rem auto 0!important}
+ header.site-nav .aquatic-shortcut{font-size:.65rem!important;padding:.35rem .5rem!important}
+}
 </style>
 </head>
 <body>
