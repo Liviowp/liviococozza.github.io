@@ -516,7 +516,7 @@ async function syncBlogPosts(){
   // Newest lastmod first; when dates match, the latest sitemap entry wins.
   entries.sort((a,b)=>{
    const da=Date.parse(a.lastmod)||0,db=Date.parse(b.lastmod)||0;
-   return db-da || b.index-a.index;
+   return db-da || b.index-a.index || b.url.localeCompare(a.url);
   });
   const latest=entries.slice(0,2);
   const dynamicPosts=await Promise.all(latest.map(async item=>{
