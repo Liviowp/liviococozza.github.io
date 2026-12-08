@@ -1986,10 +1986,10 @@ header.site-nav .brand-name-text .brand-waterline-highlight{
 }
 
 
-/* DEC 2026: wider animated waterline under the full name */
+/* DEC 2026: wider animated waterline aligned beneath the full name */
 header.site-nav .brand-waterline {
-  left: 112px !important;
+  left: 72px !important;
   top: 68px !important;
-  width: clamp(270px, 26vw, 350px) !important;
+  width: clamp(270px, 24vw, 320px) !important;
   height: 30px !important;
 }
