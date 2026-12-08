@@ -492,10 +492,9 @@ document.getElementById('installGuideClose').onclick=()=>installGuide.classList.
 installGuide.addEventListener('click',e=>{if(e.target===installGuide)installGuide.classList.remove('open');});
 window.addEventListener('appinstalled',()=>{setInstalledCTA();});
 const posts=[
-{category:"People & Life",title:"To Be a Champion: Growth Is a Process",desc:"Time, effort, energy and imagination: reflections on learning, personal development and finding your own path.",date:"Latest article",url:"https://www.liviococozza.com/blog/to-be-a-champion-growth-time-effort-energy.html",image:"https://www.liviococozza.com/images/1769675535033.jpg"},
-{category:"Swimming",title:"The Head in Butterfly: Timing, Position and Coordination",desc:"A coaching perspective on head position, breathing and the timing between head movement and arm recovery in butterfly swimming.",date:"Latest article",url:"https://www.liviococozza.com/blog/butterfly-head-timing-position-coordination.html",image:"https://www.liviococozza.com/images/Sequenza%20del%20delfino%20in%20piscina.png"}
+{category:"Careers & Education",title:"The Power of Sports Merchandise",desc:"How club merchandise can make a sport more recognisable and create everyday opportunities for promotion.",date:"Latest article",url:"https://www.liviococozza.com/blog/the-power-of-sports-merchandise.html",image:"https://www.liviococozza.com/images/sports-merchandise-backpacks-final.webp?v=20261209-5"},
+{category:"Sport & Life",title:"The Journey and the Backpack: From Exploration to Discipline",desc:"A personal reflection on childhood, athletic development, water safety, independence and the experiences we carry along the way.",date:"Latest article",url:"https://www.liviococozza.com/blog/the-journey-and-the-backpack.html",image:"https://www.liviococozza.com/images/WhatsApp%20Image%202026-12-02%20at%2007.31.31.jpeg"}
 ];
-posts.splice(2);
 const feed=document.getElementById('feed');let mode="home";let saved=JSON.parse(localStorage.getItem("scm_saved")||"[]");
 function render(){const filtered=mode==="saved"?posts.filter(p=>saved.includes(p.url)):posts;if(mode==="saved"&&!filtered.length){feed.innerHTML='<div class="notice show">No saved articles yet.</div>';return;}feed.innerHTML=filtered.map(p=>'<a href="'+p.url+'" class="feature" style="color:inherit;text-decoration:none">'+(p.image?'<div class="thumb" style="background-image:url(\''+p.image+'\')"></div>':'')+'<div class="postcontent"><span class="tag">'+p.category.toUpperCase()+'</span><h3>'+p.title+'</h3><p>'+p.desc+'</p><div class="meta">'+p.date+' · Read more ↗</div></div></a>').join('');}
 
@@ -507,39 +506,40 @@ async function syncBlogPosts(){
  try{
   const response=await fetch('/sitemap.xml',{cache:'no-store'});
   if(!response.ok)return;
-  const xml=new DOMParser().parseFromString(await response.text(),'application/xml');
-  const entries=[...xml.querySelectorAll('url')].map((node,index)=>({
-   url:node.querySelector('loc')?.textContent?.trim()||'',
-   lastmod:node.querySelector('lastmod')?.textContent?.trim()||'',
-   index
-  })).filter(item=>item.url.includes('/blog/'));
-  // Newest lastmod first; when dates match, the latest sitemap entry wins.
-  entries.sort((a,b)=>{
-   const da=Date.parse(a.lastmod)||0,db=Date.parse(b.lastmod)||0;
-   return db-da || b.index-a.index || b.url.localeCompare(a.url);
+  const sitemap=await response.text();
+  // Parse loc/lastmod pairs directly: the current sitemap contains some repeated and loosely wrapped entries.
+  const matches=[...sitemap.matchAll(/<loc>(.*?)<\/loc>\s*<lastmod>(.*?)<\/lastmod>/gs)];
+  const byUrl=new Map();
+  matches.forEach(match=>{
+   const url=match[1].trim(),lastmod=match[2].trim();
+   if(!url.includes('/blog/'))return;
+   const previous=byUrl.get(url);
+   if(!previous||Date.parse(lastmod)>Date.parse(previous.lastmod))byUrl.set(url,{url,lastmod});
   });
-  const latest=entries.slice(0,2);
+  const latest=[...byUrl.values()].sort((a,b)=>(Date.parse(b.lastmod)||0)-(Date.parse(a.lastmod)||0)).slice(0,2);
   const dynamicPosts=await Promise.all(latest.map(async item=>{
-   const url=item.url;
    try{
-    const page=await fetch(url,{cache:'no-store'});if(!page.ok)return null;
+    const page=await fetch(item.url,{cache:'no-store'});if(!page.ok)return null;
     const doc=new DOMParser().parseFromString(await page.text(),'text/html');
     const title=doc.querySelector('h1')?.textContent?.trim()||doc.querySelector('title')?.textContent?.trim()||'Article';
     const desc=doc.querySelector('meta[name="description"]')?.content||doc.querySelector('meta[property="og:description"]')?.content||'Read the latest article.';
     let image=doc.querySelector('meta[property="og:image"]')?.content||doc.querySelector('.article-body figure img')?.src||doc.querySelector('main figure img')?.src||'';
-    if(url.endsWith('/blog/is-school-keeping-up-with-the-times.html')) image='https://www.liviococozza.com/images/1753714699936.jpg?v=20261205-2';
-    const txt=(title+' '+desc+' '+url).toLowerCase();
+    if(item.url.endsWith('/blog/the-power-of-sports-merchandise.html'))image='https://www.liviococozza.com/images/sports-merchandise-backpacks-final.webp?v=20261209-5';
+    if(item.url.endsWith('/blog/the-journey-and-the-backpack.html'))image='https://www.liviococozza.com/images/WhatsApp%20Image%202026-12-02%20at%2007.31.31.jpeg';
+    const txt=(title+' '+desc+' '+item.url).toLowerCase();
     let category='Methodology';
-    if(/water.?polo|polo/.test(txt))category='Water Polo';
+    if(/merchandise|sponsorship|club branding/.test(txt))category='Careers & Education';
+    else if(/journey and the backpack|sport & life|childhood/.test(txt))category='Sport & Life';
+    else if(/water.?polo|polo/.test(txt))category='Water Polo';
     else if(/physical education|pe teacher|school|student|acrobatics|well-organised lesson|participation to responsibility/.test(txt))category='PE';
     else if(/swim|freestyle|stroke|pool/.test(txt))category='Swimming';
     else if(/champion|growth|imagination|life/.test(txt))category='People & Life';
-    return {category,title,desc,date:'Latest article',url:url+(url.includes('?')?'&':'?')+'v='+encodeURIComponent(item.lastmod||'latest'),image};
+    return {category,title,desc,date:'Latest article',url:item.url+(item.url.includes('?')?'&':'?')+'v='+encodeURIComponent(item.lastmod||'latest'),image};
    }catch(e){return null;}
   }));
   const valid=dynamicPosts.filter(Boolean);
   if(valid.length){posts.splice(0,posts.length,...valid);render();}
- }catch(e){console.warn('Blog sync unavailable; using built-in posts.',e);}
+ }catch(e){console.warn('Blog sync unavailable; using built-in latest posts.',e);}
 }
 const notice=document.getElementById('notice');document.getElementById('notifyBtn').addEventListener('click',()=>{notice.textContent='Push notifications are not active yet. This feature will be enabled only when a real notification service is connected.';notice.classList.add('show');});
 
