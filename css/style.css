@@ -1984,3 +1984,12 @@ header.site-nav .brand-name-text .brand-waterline-highlight{
 @media(prefers-reduced-motion:reduce){
   header.site-nav .brand-name-text .brand-waterline path{animation:none!important}
 }
+
+
+/* DEC 2026: wider animated waterline under the full name */
+header.site-nav .brand-waterline {
+  left: 112px !important;
+  top: 68px !important;
+  width: clamp(270px, 26vw, 350px) !important;
+  height: 30px !important;
+}
