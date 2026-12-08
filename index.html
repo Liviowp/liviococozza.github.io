@@ -941,31 +941,43 @@ section#contact.contact-section{margin-top:-105px!important;padding-top:4.2rem!i
   <script src="js/bubbles.js?v=20261125"></script>
 
 <script>
-/* Keep the two most recently published homepage articles explicit.
-   Do not sort by sitemap lastmod: bulk edits can give every article the same date. */
+/* Load the two newest unique blog articles from the sitemap.
+   The sitemap can contain repeated URLs; keep only the newest entry for each article. */
 (async function loadLatestHomepageArticles(){
   const container=document.getElementById('lcLatestBlog');
   if(!container)return;
   const esc=value=>String(value||'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-  /* Editorially confirmed homepage order: newest first. */
-  const latestUrls=[
-    '/blog/fdirm-intensity-recovery-swimming-water-polo.html',
-    '/blog/school-sport-club-sport-two-goals-educational-responsibility.html'
-  ];
   try{
-    const articles=await Promise.all(latestUrls.map(async url=>{
-      const response=await fetch(url,{cache:'no-store'});
-      if(!response.ok)throw new Error('Article unavailable: '+url+' ('+response.status+')');
+    const response=await fetch('/sitemap.xml',{cache:'no-store'});
+    if(!response.ok)throw new Error('Sitemap unavailable');
+    const xml=await response.text();
+    const matches=[...xml.matchAll(/<loc>(.*?)<\/loc>\s*<lastmod>(.*?)<\/lastmod>/gs)];
+    const byUrl=new Map();
+    matches.forEach(match=>{
+      const url=match[1].trim(),lastmod=match[2].trim();
+      if(!url.includes('/blog/'))return;
+      const previous=byUrl.get(url);
+      if(!previous||Date.parse(lastmod)>Date.parse(previous.lastmod))byUrl.set(url,{url,lastmod});
+    });
+    const latest=[...byUrl.values()].sort((a,b)=>(Date.parse(b.lastmod)||0)-(Date.parse(a.lastmod)||0)).slice(0,2);
+    if(latest.length!==2)throw new Error('Could not identify two latest articles');
+    const articles=await Promise.all(latest.map(async item=>{
+      const response=await fetch(item.url,{cache:'no-store'});
+      if(!response.ok)throw new Error('Article unavailable: '+item.url);
       const doc=new DOMParser().parseFromString(await response.text(),'text/html');
       const title=doc.querySelector('h1')?.textContent?.trim()||doc.querySelector('meta[property="og:title"]')?.content||doc.title;
       const description=doc.querySelector('meta[name="description"]')?.content||doc.querySelector('meta[property="og:description"]')?.content||'Read the latest article.';
-      const image=doc.querySelector('meta[property="og:image"]')?.content||doc.querySelector('main img')?.src||'';
-      const text=(title+' '+description+' '+url).toLowerCase();
+      let image=doc.querySelector('meta[property="og:image"]')?.content||doc.querySelector('main figure img')?.src||'';
+      if(item.url.endsWith('/blog/the-power-of-sports-merchandise.html'))image='https://www.liviococozza.com/images/sports-merchandise-backpacks-final.webp?v=20261209-5';
+      if(item.url.endsWith('/blog/the-journey-and-the-backpack.html'))image='https://www.liviococozza.com/images/WhatsApp%20Image%202026-12-02%20at%2007.31.31.jpeg';
+      const text=(title+' '+description+' '+item.url).toLowerCase();
       let category='COACHING · SPORT';
-      if(/water.?polo|polo/.test(text))category='WATER POLO · COACHING';
+      if(/merchandise|sponsorship|club branding/.test(text))category='CAREERS & EDUCATION';
+      else if(/journey and the backpack|sport & life|childhood/.test(text))category='SPORT & LIFE';
+      else if(/water.?polo|polo/.test(text))category='WATER POLO · COACHING';
       else if(/swim|freestyle|stroke|pool/.test(text))category='SWIMMING · METHODOLOGY';
       else if(/school|education|teacher|student/.test(text))category='EDUCATION · PHYSICAL EDUCATION';
-      return {url,title,description,image,category};
+      return {url:item.url,title,description,image,category,lastmod:item.lastmod};
     }));
     container.innerHTML=articles.map(article=>'<article class="lc-blog-card">'+
       '<a class="lc-blog-card-image" href="'+esc(article.url)+'" aria-label="Read '+esc(article.title)+'">'+
@@ -974,7 +986,7 @@ section#contact.contact-section{margin-top:-105px!important;padding-top:4.2rem!i
       '<h3><a href="'+esc(article.url)+'">'+esc(article.title)+'</a></h3>'+
       '<p>'+esc(article.description)+'</p></div></article>').join('');
   }catch(error){console.warn('Latest homepage articles could not be refreshed:',error);}
-})();
+})();;
 </script>
 
 </body>
