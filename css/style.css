@@ -2278,3 +2278,9 @@ html body header.site-nav .mobile-header-app-link{display:none!important;}
  html body header.site-nav .mobile-header-app-link{display:none!important;}
 }
 @media(prefers-reduced-motion:reduce){html body header.site-nav .brand-waterline path{animation:none!important;}}
+
+/* Place standalone wave directly beneath the wordmark, matching the homepage */
+html body header.site-nav a.brand-name{position:relative!important;}
+html body header.site-nav a.brand-name>svg.brand-waterline{position:absolute!important;left:114px!important;top:calc(50% + 23px)!important;width:280px!important;max-width:280px!important;height:20px!important;margin:0!important;}
+@media(min-width:701px) and (max-width:1100px){html body header.site-nav a.brand-name>svg.brand-waterline{left:88px!important;width:250px!important;max-width:250px!important;top:calc(50% + 19px)!important;}}
+@media(max-width:700px){html body header.site-nav a.brand-name>svg.brand-waterline{left:71px!important;top:calc(50% + 15px)!important;width:190px!important;max-width:190px!important;height:15px!important;}}
