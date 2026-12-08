@@ -92,6 +92,19 @@
       .project-item p{font-size:.78rem}
     }
 
+  
+    /* Final mobile layout correction: keep the page title clear of the fixed navigation */
+    @media(max-width:700px){
+      .projects-page{padding-top:12.5rem!important;padding-left:1rem!important;padding-right:1rem!important}
+      .projects-intro{max-width:100%;margin-top:0!important}
+      .projects-intro .section-label{line-height:1.45;overflow-wrap:anywhere}
+      .projects-intro h1.section-heading{font-size:clamp(1.9rem,8vw,2.4rem)!important;line-height:1.08!important;overflow-wrap:anywhere}
+      .projects-intro p{max-width:100%;font-size:.98rem!important;line-height:1.5!important}
+      .project-item img{width:100%;height:auto!important;max-height:none!important;min-height:0!important;object-fit:contain!important}
+      .project-item figcaption{padding:1rem!important}
+      .project-item h2,.project-item p{max-width:100%;overflow-wrap:anywhere;word-break:normal}
+    }
+    @media(max-width:380px){.projects-page{padding-top:13rem!important}}
   </style>
 
 
