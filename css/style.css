@@ -1935,3 +1935,19 @@ body :is(.btn,.btn-primary,.btn-secondary,.btn-primary:visited,.btn-secondary:vi
 body :is(input,textarea,select,option) {
   color: #F4F8FC;
 }
+
+/* FINAL BRAND WATERLINE FIX — keep the animated waterline visible on every page and screen */
+header.site-nav a.brand-name{position:relative!important;overflow:visible!important}
+header.site-nav .brand-waterline{
+  position:absolute!important;display:block!important;visibility:visible!important;opacity:1!important;
+  left:124px!important;top:68px!important;width:clamp(205px,21vw,280px)!important;height:27px!important;
+  overflow:visible!important;pointer-events:none!important;z-index:5!important;
+}
+header.site-nav .brand-waterline path{fill:none!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+header.site-nav .brand-waterline-glow{stroke:#00bfff!important;stroke-width:8!important;opacity:.22!important;filter:blur(4px)!important;animation:brand-water-back 3.6s ease-in-out infinite alternate!important}
+header.site-nav .brand-waterline-main{stroke:#13bff5!important;stroke-width:2.4!important;filter:drop-shadow(0 0 2px rgba(0,191,255,.35))!important;animation:brand-water-main 2.5s ease-in-out infinite alternate!important}
+header.site-nav .brand-waterline-highlight{stroke:#72eaff!important;stroke-width:1.15!important;opacity:.72!important;animation:brand-water-front 3.1s ease-in-out infinite alternate!important}
+@media(max-width:900px){
+  header.site-nav .brand-waterline{display:block!important;left:clamp(88px,25vw,124px)!important;top:58px!important;width:clamp(150px,42vw,210px)!important;height:22px!important}
+}
+@media(prefers-reduced-motion:reduce){header.site-nav .brand-waterline path{animation:none!important}}
