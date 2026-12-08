@@ -38,6 +38,19 @@ body{background:#071426;color:#eaf2f8}
 .article-visual figcaption{font-size:.82rem;color:#91aac2;margin-top:.55rem;text-align:center}
 .references{padding-left:1.3rem}.references li{margin-bottom:.65rem;overflow-wrap:anywhere}
 @media(max-width:700px){.article-shell{width:calc(100% - 2rem);padding:9rem 0 3rem}.article-title-row{gap:.55rem}.article-title-row h1{font-size:clamp(1.55rem,6vw,2.25rem)}.article-back{font-size:.68rem;padding:.4rem .48rem}.article-body{font-size:.98rem;line-height:1.75}.article-body h2{font-size:1.35rem}.article-visual{margin:1.2rem 0}.article-visual img{border-radius:10px}}
+
+/* Article motion: gentle entrance, image reveal and interactive hover */
+@keyframes articleFadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes articleImageReveal{from{opacity:0;transform:translateY(18px) scale(.985);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+.article-shell{animation:articleFadeUp .8s cubic-bezier(.2,.7,.25,1) both}
+.article-title-row{animation:articleFadeUp .75s .12s cubic-bezier(.2,.7,.25,1) both}
+.article-visual{animation:articleImageReveal 1.05s .28s cubic-bezier(.2,.7,.25,1) both}
+.article-visual img{object-fit:contain!important;height:auto!important;max-height:650px!important;background:#071528!important;transition:transform .45s ease,filter .45s ease}
+.article-visual img:hover{transform:scale(1.012);filter:brightness(1.045)}
+.article-body h2,.article-body p,.article-body ul,.article-body ol{animation:articleFadeUp .7s ease both}
+.article-body h2{animation-delay:.12s}
+.article-body p{animation-delay:.18s}
+@media(prefers-reduced-motion:reduce){.article-shell,.article-title-row,.article-visual,.article-body h2,.article-body p,.article-body ul,.article-body ol{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}.article-visual img{transition:none!important}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"School Sport and Club Sport: Two Different Goals, One Educational Responsibility","description":"A reflection on the different purposes of school sport and club sport, and the shared educational responsibility of teachers and coaches.","image":"https://www.liviococozza.com/images/PE-Lesson-Student-Led-Red-Black.jpg","author":{"@type":"Person","name":"Livio Cocozza","url":"https://www.liviococozza.com/"},"publisher":{"@type":"Person","name":"Livio Cocozza","url":"https://www.liviococozza.com/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.liviococozza.com/blog/school-sport-club-sport-two-goals-educational-responsibility.html"},"keywords":["school sport","club sport","physical education","youth sport development","lifelong physical activity"],"inLanguage":"en","articleSection":"Physical Education & Youth Development"}
@@ -58,7 +71,7 @@ body{background:#071426;color:#eaf2f8}
 <p class="article-deck">A reflection on the different purposes of school sport and club sport, and the shared educational responsibility of teachers and coaches.</p>
 <p class="article-meta">By Livio Cocozza · Physical Education &amp; Youth Development</p>
 <article class="article-body">
-<figure class="article-visual"><img src="../images/PE-Lesson-Student-Led-Red-Black.jpg" alt="Illustration showing school sport and club sport as two different journeys leading towards life" loading="eager"><figcaption>School sport and club sport have different priorities, but share an educational responsibility</figcaption></figure>
+<figure class="article-visual"><img src="../images/PE-Lesson-Student-Led-Red-Black.jpg" alt="Illustration showing school sport and club sport as two different journeys leading towards life" loading="eager" style="object-fit:contain;height:auto;max-height:650px;background:#071528"><figcaption>School sport and club sport have different priorities, but share an educational responsibility</figcaption></figure>
 <p>What is the difference between sport taught and practised in schools and sport developed within clubs? They often involve the same activities, similar teaching methods and, sometimes, the same professionals. Yet their primary objectives are not necessarily the same.</p>
 <p>Having worked both as a PE teacher and as a sports coach, I have often reflected on this distinction. I believe understanding it is essential if we want to give sport its proper role in education and society.</p>
 <h2>School Sport: Preparing for Life</h2>
