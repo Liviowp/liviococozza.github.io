@@ -137,6 +137,15 @@ main.blog-archive .blog-category-nav a,main.blog-archive .blog-category-nav a:vi
   main.blog-archive #careers .category-heading h2{color:#b69aff}
   main.blog-archive #people-life .category-heading h2{color:#ff7785}
 }
+
+/* Keep the complete panoramic image visible in the first School Sport article card */
+@media(min-width:1200px){
+  main.blog-archive .archive-card a[href*="school-sport-club-sport-two-goals-educational-responsibility"] img{
+    object-fit:contain!important;
+    object-position:center!important;
+    background:#071528!important;
+  }
+}
 </style><script src="js/analytics-consent.js" defer></script>
 </head><body><!-- Fullscreen Animated Bubbles Canvas Engine --><canvas id="bubblesCanvas"></canvas><header class="site-nav"><div class="container nav-content"><a href="index.html#hero" class="brand-name" aria-label="Livio Cocozza — Home"><img src="images/livio-cocozza-logo-trasparente.webp" alt="" class="brand-logo"><span class="brand-name-text">Livio Cocozza</span>
         <svg class="brand-waterline" viewBox="0 0 280 28" aria-hidden="true" focusable="false">
