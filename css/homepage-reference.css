@@ -2571,3 +2571,117 @@ header.site-nav .aquatic-shortcut:focus-visible {
     line-height:1.75!important;
   }
 }
+
+
+/* FINAL MOBILE BLOG HEADER — one consistent category / title+back / subtitle
+   composition for every article template, including older article-wrap pages. */
+@media (max-width:700px){
+  html body main.article-page,
+  html body main.article-shell,
+  html body main.article-wrap{
+    box-sizing:border-box!important;
+    width:100%!important;
+    max-width:100%!important;
+    margin:0 auto!important;
+    padding:1.7rem 1rem 3.2rem!important;
+  }
+  html body main.article-page > .section-label,
+  html body main.article-shell > .article-kicker,
+  html body main.article-wrap > .eyebrow,
+  html body main.article-wrap > .section-label,
+  html body main.article-wrap > .article-kicker{
+    display:block!important;
+    margin:0 0 .65rem!important;
+    color:#36d5f3!important;
+    -webkit-text-fill-color:#36d5f3!important;
+    font-size:.78rem!important;
+    line-height:1.45!important;
+    font-weight:850!important;
+    letter-spacing:.18em!important;
+    text-transform:uppercase!important;
+  }
+  html body main.article-page .article-title-row,
+  html body main.article-shell .article-title-row,
+  html body main.article-wrap .article-title-row{
+    display:flex!important;
+    flex-flow:row nowrap!important;
+    align-items:flex-start!important;
+    justify-content:space-between!important;
+    gap:.65rem!important;
+    width:100%!important;
+    margin:0 0 .65rem!important;
+    padding:0!important;
+  }
+  html body main.article-page .article-title-row h1,
+  html body main.article-shell .article-title-row h1,
+  html body main.article-wrap .article-title-row h1{
+    display:block!important;
+    flex:1 1 auto!important;
+    min-width:0!important;
+    width:auto!important;
+    max-width:none!important;
+    margin:0!important;
+    padding:0!important;
+    color:#fff!important;
+    -webkit-text-fill-color:#fff!important;
+    font-size:clamp(1.9rem,7vw,2.5rem)!important;
+    line-height:1.12!important;
+    letter-spacing:-.025em!important;
+  }
+  html body main.article-page .article-title-row .article-back,
+  html body main.article-shell .article-title-row .article-back,
+  html body main.article-wrap .article-title-row .article-back{
+    position:static!important;
+    inset:auto!important;
+    float:none!important;
+    display:inline-flex!important;
+    flex:0 0 auto!important;
+    align-items:center!important;
+    justify-content:center!important;
+    align-self:flex-start!important;
+    width:auto!important;
+    max-width:none!important;
+    margin:.15rem 0 0!important;
+    padding:.62rem .78rem!important;
+    border-radius:10px!important;
+    font-size:.78rem!important;
+    line-height:1.25!important;
+    white-space:nowrap!important;
+  }
+  html body main.article-page .article-title-row + p,
+  html body main.article-shell .article-title-row + p,
+  html body main.article-wrap .article-title-row + p{
+    display:block!important;
+    max-width:100%!important;
+    margin:.65rem 0 2.15rem!important;
+    color:#dce7f1!important;
+    -webkit-text-fill-color:#dce7f1!important;
+    font-size:1.15rem!important;
+    line-height:1.7!important;
+    font-style:italic!important;
+  }
+  html body main.article-page .article-hero,
+  html body main.article-page .article-visual,
+  html body main.article-shell .article-hero,
+  html body main.article-shell .article-visual,
+  html body main.article-wrap .hero-image,
+  html body main.article-wrap .article-hero,
+  html body main.article-wrap .article-visual{
+    display:block!important;
+    width:100%!important;
+    max-width:100%!important;
+    height:auto!important;
+    max-height:none!important;
+    object-fit:contain!important;
+    margin:0 auto 2rem!important;
+    border-radius:14px!important;
+  }
+  html body main.article-wrap > .lead{
+    margin:.65rem 0 2.15rem!important;
+    color:#dce7f1!important;
+    -webkit-text-fill-color:#dce7f1!important;
+    font-size:1.15rem!important;
+    line-height:1.7!important;
+    font-style:italic!important;
+  }
+}
