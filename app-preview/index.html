@@ -504,42 +504,15 @@ function render(){const filtered=mode==="saved"?posts.filter(p=>saved.includes(p
 
 async function syncBlogPosts(){
  try{
-  const response=await fetch('/sitemap.xml',{cache:'no-store'});
-  if(!response.ok)return;
-  const sitemap=await response.text();
-  // Parse loc/lastmod pairs directly: the current sitemap contains some repeated and loosely wrapped entries.
-  const matches=[...sitemap.matchAll(/<loc>(.*?)<\/loc>\s*<lastmod>(.*?)<\/lastmod>/gs)];
-  const byUrl=new Map();
-  matches.forEach(match=>{
-   const url=match[1].trim(),lastmod=match[2].trim();
-   if(!url.includes('/blog/'))return;
-   const previous=byUrl.get(url);
-   if(!previous||Date.parse(lastmod)>Date.parse(previous.lastmod))byUrl.set(url,{url,lastmod});
-  });
-  const latest=[...byUrl.values()].sort((a,b)=>(Date.parse(b.lastmod)||0)-(Date.parse(a.lastmod)||0)).slice(0,2);
-  const dynamicPosts=await Promise.all(latest.map(async item=>{
-   try{
-    const page=await fetch(item.url,{cache:'no-store'});if(!page.ok)return null;
-    const doc=new DOMParser().parseFromString(await page.text(),'text/html');
-    const title=doc.querySelector('h1')?.textContent?.trim()||doc.querySelector('title')?.textContent?.trim()||'Article';
-    const desc=doc.querySelector('meta[name="description"]')?.content||doc.querySelector('meta[property="og:description"]')?.content||'Read the latest article.';
-    let image=doc.querySelector('meta[property="og:image"]')?.content||doc.querySelector('.article-body figure img')?.src||doc.querySelector('main figure img')?.src||'';
-    if(item.url.endsWith('/blog/the-power-of-sports-merchandise.html'))image='https://www.liviococozza.com/images/sports-merchandise-backpacks-final.webp?v=20261209-5';
-    if(item.url.endsWith('/blog/the-journey-and-the-backpack.html'))image='https://www.liviococozza.com/images/WhatsApp%20Image%202026-12-02%20at%2007.31.31.jpeg';
-    const txt=(title+' '+desc+' '+item.url).toLowerCase();
-    let category='Methodology';
-    if(/merchandise|sponsorship|club branding/.test(txt))category='Careers & Education';
-    else if(/journey and the backpack|sport & life|childhood/.test(txt))category='Sport & Life';
-    else if(/water.?polo|polo/.test(txt))category='Water Polo';
-    else if(/physical education|pe teacher|school|student|acrobatics|well-organised lesson|participation to responsibility/.test(txt))category='PE';
-    else if(/swim|freestyle|stroke|pool/.test(txt))category='Swimming';
-    else if(/champion|growth|imagination|life/.test(txt))category='People & Life';
-    return {category,title,desc,date:'Latest article',url:item.url+(item.url.includes('?')?'&':'?')+'v='+encodeURIComponent(item.lastmod||'latest'),image};
-   }catch(e){return null;}
-  }));
-  const valid=dynamicPosts.filter(Boolean);
-  if(valid.length){posts.splice(0,posts.length,...valid);render();}
- }catch(e){console.warn('Blog sync unavailable; using built-in latest posts.',e);}
+  const response=await fetch('/latest-posts.json?v=20261209-1',{cache:'no-store'});
+  if(!response.ok)throw new Error('Latest articles feed unavailable: '+response.status);
+  const latest=await response.json();
+  if(!Array.isArray(latest)||latest.length<1)throw new Error('Latest articles feed is empty');
+  const valid=latest.slice(0,2).filter(p=>p&&p.title&&p.url);
+  if(!valid.length)throw new Error('No valid articles in latest articles feed');
+  posts.splice(0,posts.length,...valid);
+  render();
+ }catch(e){console.warn('Latest articles sync unavailable; using built-in fallback.',e);}
 }
 const notice=document.getElementById('notice');document.getElementById('notifyBtn').addEventListener('click',()=>{notice.textContent='Push notifications are not active yet. This feature will be enabled only when a real notification service is connected.';notice.classList.add('show');});
 
