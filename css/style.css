@@ -2011,3 +2011,6 @@ header.site-nav a.brand-name .brand-name-text .brand-waterline{
 }
 
 
+
+/* Hide the visible author/category byline on every blog article. */
+.article-shell .article-meta{display:none!important;margin:0!important;padding:0!important;height:0!important;}
