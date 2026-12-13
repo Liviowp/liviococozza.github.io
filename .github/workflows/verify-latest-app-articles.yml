@@ -29,41 +29,53 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Synchronize sitemap publication timestamps from Git history
+      - name: Rebuild sitemap as valid XML and synchronize article dates
         run: |
           node <<'NODE'
           const fs = require('fs');
           const { execFileSync } = require('child_process');
-          let xml = fs.readFileSync('sitemap.xml', 'utf8');
-          const files = fs.readdirSync('blog', { recursive: true })
-            .filter(file => typeof file === 'string' && file.endsWith('.html'))
-            .map(file => 'blog/' + file);
+          const file = 'sitemap.xml';
+          const xml = fs.readFileSync(file, 'utf8');
           const base = 'https://www.liviococozza.com/';
-          const timestampFor = file => {
-            try {
-              return execFileSync('git', ['log', '-1', '--format=%cI', '--', file], { encoding: 'utf8' }).trim();
-            } catch { return ''; }
-          };
-          let added = 0, updated = 0;
-          for (const file of files) {
-            const url = base + file;
-            const timestamp = timestampFor(file);
-            if (!timestamp) continue;
-            const escaped = url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-            const pattern = new RegExp('<url>([\\s\\S]*?<loc>' + escaped + '</loc>[\\s\\S]*?<lastmod>)([\\s\\S]*?)(</lastmod>[\\s\\S]*?</url>)');
-            if (pattern.test(xml)) {
-              xml = xml.replace(pattern, (_, before, oldValue, after) => {
-                if (oldValue.trim() !== timestamp) updated++;
-                return before + timestamp + after;
-              });
-            } else {
-              xml = xml.replace('</urlset>', '  <url><loc>' + url + '</loc><lastmod>' + timestamp + '</lastmod></url>\\n</urlset>');
-              added++;
+          const urls = new Set([...xml.matchAll(/<loc>([\\s\\S]*?)<\\/loc>/g)].map(m => m[1].trim()));
+          const blogFiles = fs.readdirSync('blog', { recursive: true })
+            .filter(p => typeof p === 'string' && p.endsWith('.html'))
+            .map(p => 'blog/' + p);
+          for (const path of blogFiles) urls.add(base + path);
+
+          const escapeXml = value => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          const entries = [...urls].sort().map(url => {
+            let lastmod = '';
+            if (url.startsWith(base)) {
+              const path = decodeURIComponent(new URL(url).pathname.slice(1));
+              if (fs.existsSync(path)) {
+                try { lastmod = execFileSync('git', ['log', '-1', '--format=%cI', '--', path], { encoding: 'utf8' }).trim(); }
+                catch {}
+              }
             }
-          }
-          fs.writeFileSync('sitemap.xml', xml);
-          console.log('Sitemap synchronized. Updated timestamps:', updated, '| Added articles:', added);
+            return '  <url>\\n    <loc>' + escapeXml(url) + '</loc>' +
+              (lastmod ? '\\n    <lastmod>' + escapeXml(lastmod) + '</lastmod>' : '') +
+              '\\n  </url>';
+          });
+          fs.writeFileSync(file, '<?xml version="1.0" encoding="UTF-8"?>\\n' +
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n' +
+            entries.join('\\n') + '\\n</urlset>\\n');
+          console.log('Rebuilt sitemap with', entries.length, 'unique URLs.');
           NODE
+
+      - name: Validate sitemap XML structure
+        run: |
+          ruby -r rexml/document -e '
+            doc = REXML::Document.new(File.read("sitemap.xml"))
+            abort "Invalid sitemap root" unless doc.root&.name == "urlset"
+            urls = REXML::XPath.match(doc, "//*[local-name()=\"url\"]")
+            abort "Unexpected empty sitemap" if urls.empty?
+            urls.each do |entry|
+              loc = REXML::XPath.first(entry, "*[local-name()=\"loc\"]")
+              abort "URL entry without loc" unless loc && !loc.text.to_s.strip.empty?
+            end
+            puts "PASS: valid XML with #{urls.length} URL entries."
+          '
 
       - name: Commit sitemap updates when needed
         run: |
@@ -71,7 +83,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add sitemap.xml
-            git commit -m "Automatically update blog sitemap"
+            git commit -m "Automatically rebuild valid blog sitemap"
             git pull --rebase origin main
             git push
           fi
@@ -81,27 +93,19 @@ jobs:
           node <<'NODE'
           const fs = require('fs');
           const xml = fs.readFileSync('sitemap.xml', 'utf8');
-          const entries = xml.split('<url>').slice(1).map((part, index) => {
-            const block = part.split('</url>')[0];
-            const locStart = block.indexOf('<loc>') + 5;
-            const locEnd = block.indexOf('</loc>');
-            const dateStart = block.indexOf('<lastmod>');
-            const dateEnd = block.indexOf('</lastmod>');
-            return {
-              url: locStart >= 5 && locEnd > locStart ? block.slice(locStart, locEnd).trim() : '',
-              lastmod: dateStart >= 0 && dateEnd > dateStart ? block.slice(dateStart + 9, dateEnd).trim() : '',
-              index
-            };
-          }).filter(item => item.url.includes('/blog/'))
-            .sort((a, b) => (Date.parse(b.lastmod) || 0) - (Date.parse(a.lastmod) || 0) || b.index - a.index);
-
-          if (entries.length < 2) throw new Error('The sitemap contains fewer than two blog articles.');
-          for (const item of entries.slice(0, 2)) {
-            const file = new URL(item.url).pathname.slice(1);
-            if (!fs.existsSync(file)) throw new Error('Latest article is missing: ' + file);
-            console.log('Verified:', item.lastmod || 'no date', item.url);
+          const entries = [...xml.matchAll(/<url>([\\s\\S]*?)<\\/url>/g)].map((m, index) => {
+            const block = m[1];
+            const url = (block.match(/<loc>([\\s\\S]*?)<\\/loc>/) || [])[1] || '';
+            const lastmod = (block.match(/<lastmod>([\\s\\S]*?)<\\/lastmod>/) || [])[1] || '';
+            return { url: url.trim(), lastmod: lastmod.trim(), index };
+          }).filter(x => x.url.includes('/blog/'))
+            .sort((a,b) => (Date.parse(b.lastmod)||0)-(Date.parse(a.lastmod)||0) || b.index-a.index);
+          if (entries.length < 2) throw new Error('Fewer than two blog pages in sitemap.');
+          for (const item of entries.slice(0,2)) {
+            const path = new URL(item.url).pathname.slice(1);
+            if (!fs.existsSync(path)) throw new Error('Latest article missing: ' + path);
+            console.log('Verified:', item.url, item.lastmod);
           }
-          console.log('PASS: the app has two valid latest article entries.');
           NODE
 
       - name: Verify the two newest articles are publicly available
@@ -109,43 +113,31 @@ jobs:
           node <<'NODE'
           const fs = require('fs');
           const xml = fs.readFileSync('sitemap.xml', 'utf8');
-          const entries = xml.split('<url>').slice(1).map((part, index) => {
-            const block = part.split('</url>')[0];
-            const locStart = block.indexOf('<loc>') + 5;
-            const locEnd = block.indexOf('</loc>');
-            const dateStart = block.indexOf('<lastmod>');
-            const dateEnd = block.indexOf('</lastmod>');
-            return { url: locStart >= 5 && locEnd > locStart ? block.slice(locStart, locEnd).trim() : '', lastmod: dateStart >= 0 && dateEnd > dateStart ? block.slice(dateStart + 9, dateEnd).trim() : '', index };
-          }).filter(item => item.url.includes('/blog/'))
-            .sort((a, b) => (Date.parse(b.lastmod) || 0) - (Date.parse(a.lastmod) || 0) || b.index - a.index)
-            .slice(0, 2);
-          function titleOf(html) {
-            const start = html.toLowerCase().indexOf('<title');
-            if (start < 0) return '';
-            const open = html.indexOf('>', start);
-            const end = html.toLowerCase().indexOf('</title>', open);
-            return open >= 0 && end > open ? html.slice(open + 1, end).trim() : '';
-          }
+          const entries = [...xml.matchAll(/<url>([\\s\\S]*?)<\\/url>/g)].map(m => {
+            const b = m[1];
+            return { url: ((b.match(/<loc>([\\s\\S]*?)<\\/loc>/)||[])[1]||'').trim(),
+              lastmod: ((b.match(/<lastmod>([\\s\\S]*?)<\\/lastmod>/)||[])[1]||'').trim() };
+          }).filter(x => x.url.includes('/blog/'))
+            .sort((a,b) => (Date.parse(b.lastmod)||0)-(Date.parse(a.lastmod)||0)).slice(0,2);
+          const titleOf = html => { const m=html.match(/<title[^>]*>([\\s\\S]*?)<\\/title>/i); return m ? m[1].trim() : ''; };
           async function check(item) {
-            const localPath = new URL(item.url).pathname.slice(1);
-            const expected = titleOf(fs.readFileSync(localPath, 'utf8'));
-            if (!expected) throw new Error('Missing local title: ' + localPath);
-            let lastError = 'not checked';
-            for (let attempt = 1; attempt <= 36; attempt++) {
+            const path = new URL(item.url).pathname.slice(1);
+            const expected = titleOf(fs.readFileSync(path, 'utf8'));
+            if (!expected) throw new Error('Missing local title: ' + path);
+            let lastError = '';
+            for (let i=1;i<=36;i++) {
               try {
-                const response = await fetch(item.url, { headers: { 'cache-control': 'no-cache' } });
-                const actual = titleOf(await response.text());
-                if (response.ok && actual === expected) { console.log('PUBLIC OK:', response.status, item.url, '|', actual); return; }
-                lastError = 'HTTP ' + response.status + ', title: ' + (actual || '(missing)');
-              } catch (error) { lastError = error.message; }
-              console.log('Waiting for deployment (' + attempt + '/36):', item.url, lastError);
-              await new Promise(resolve => setTimeout(resolve, 10000));
+                const r=await fetch(item.url,{headers:{'cache-control':'no-cache'}});
+                const actual=titleOf(await r.text());
+                if (r.ok && actual===expected) { console.log('PUBLIC OK:',r.status,item.url); return; }
+                lastError='HTTP '+r.status+' / title mismatch';
+              } catch(e) { lastError=e.message; }
+              console.log('Waiting for deployment ('+i+'/36):',item.url,lastError);
+              await new Promise(resolve=>setTimeout(resolve,10000));
             }
-            throw new Error('Public page failed verification: ' + item.url + ' | ' + lastError);
+            throw new Error('Public verification failed: '+item.url+' '+lastError);
           }
-          (async () => {
-            if (entries.length !== 2) throw new Error('Could not select exactly two latest articles.');
-            for (const item of entries) await check(item);
-            console.log('PASS: both latest articles are live and match the repository.');
-          })().catch(error => { console.error(error); process.exitCode = 1; });
+          (async()=>{ if(entries.length!==2) throw new Error('Could not select two latest articles.');
+            for(const item of entries) await check(item);
+            console.log('PASS: both latest articles are live.'); })().catch(e=>{console.error(e);process.exitCode=1;});
           NODE
