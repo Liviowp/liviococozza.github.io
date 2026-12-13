@@ -37,7 +37,7 @@ jobs:
           const file = 'sitemap.xml';
           const xml = fs.readFileSync(file, 'utf8');
           const base = 'https://www.liviococozza.com/';
-          const urls = new Set([...xml.matchAll(/<loc>([\\s\\S]*?)<\\/loc>/g)].map(m => m[1].trim()));
+          const urls = new Set([...xml.matchAll(/<loc>([\s\S]*?)<\/loc>/g)].map(m => m[1].trim()));
           const blogFiles = fs.readdirSync('blog', { recursive: true })
             .filter(p => typeof p === 'string' && p.endsWith('.html'))
             .map(p => 'blog/' + p);
@@ -53,13 +53,13 @@ jobs:
                 catch {}
               }
             }
-            return '  <url>\\n    <loc>' + escapeXml(url) + '</loc>' +
-              (lastmod ? '\\n    <lastmod>' + escapeXml(lastmod) + '</lastmod>' : '') +
-              '\\n  </url>';
+            return '  <url>\n    <loc>' + escapeXml(url) + '</loc>' +
+              (lastmod ? '\n    <lastmod>' + escapeXml(lastmod) + '</lastmod>' : '') +
+              '\n  </url>';
           });
-          fs.writeFileSync(file, '<?xml version="1.0" encoding="UTF-8"?>\\n' +
-            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n' +
-            entries.join('\\n') + '\\n</urlset>\\n');
+          fs.writeFileSync(file, '<?xml version="1.0" encoding="UTF-8"?>\n' +
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+            entries.join('\n') + '\n</urlset>\n');
           console.log('Rebuilt sitemap with', entries.length, 'unique URLs.');
           NODE
 
@@ -93,10 +93,10 @@ jobs:
           node <<'NODE'
           const fs = require('fs');
           const xml = fs.readFileSync('sitemap.xml', 'utf8');
-          const entries = [...xml.matchAll(/<url>([\\s\\S]*?)<\\/url>/g)].map((m, index) => {
+          const entries = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m, index) => {
             const block = m[1];
-            const url = (block.match(/<loc>([\\s\\S]*?)<\\/loc>/) || [])[1] || '';
-            const lastmod = (block.match(/<lastmod>([\\s\\S]*?)<\\/lastmod>/) || [])[1] || '';
+            const url = (block.match(/<loc>([\s\S]*?)<\/loc>/) || [])[1] || '';
+            const lastmod = (block.match(/<lastmod>([\s\S]*?)<\/lastmod>/) || [])[1] || '';
             return { url: url.trim(), lastmod: lastmod.trim(), index };
           }).filter(x => x.url.includes('/blog/'))
             .sort((a,b) => (Date.parse(b.lastmod)||0)-(Date.parse(a.lastmod)||0) || b.index-a.index);
@@ -113,13 +113,13 @@ jobs:
           node <<'NODE'
           const fs = require('fs');
           const xml = fs.readFileSync('sitemap.xml', 'utf8');
-          const entries = [...xml.matchAll(/<url>([\\s\\S]*?)<\\/url>/g)].map(m => {
+          const entries = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(m => {
             const b = m[1];
-            return { url: ((b.match(/<loc>([\\s\\S]*?)<\\/loc>/)||[])[1]||'').trim(),
-              lastmod: ((b.match(/<lastmod>([\\s\\S]*?)<\\/lastmod>/)||[])[1]||'').trim() };
+            return { url: ((b.match(/<loc>([\s\S]*?)<\/loc>/)||[])[1]||'').trim(),
+              lastmod: ((b.match(/<lastmod>([\s\S]*?)<\/lastmod>/)||[])[1]||'').trim() };
           }).filter(x => x.url.includes('/blog/'))
             .sort((a,b) => (Date.parse(b.lastmod)||0)-(Date.parse(a.lastmod)||0)).slice(0,2);
-          const titleOf = html => { const m=html.match(/<title[^>]*>([\\s\\S]*?)<\\/title>/i); return m ? m[1].trim() : ''; };
+          const titleOf = html => { const m=html.match(/<title[^>]*>([\s\S]*?)<\/title>/i); return m ? m[1].trim() : ''; };
           async function check(item) {
             const path = new URL(item.url).pathname.slice(1);
             const expected = titleOf(fs.readFileSync(path, 'utf8'));
