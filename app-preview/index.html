@@ -504,7 +504,7 @@ function render(){const filtered=mode==="saved"?posts.filter(p=>saved.includes(p
 
 async function syncBlogPosts(){
  try{
-  const response=await fetch('/latest-posts.json?v=20261209-1',{cache:'no-store'});
+  const response=await fetch('/latest-posts.json?v=20261215-1',{cache:'no-store'});
   if(!response.ok)throw new Error('Latest articles feed unavailable: '+response.status);
   const latest=await response.json();
   if(!Array.isArray(latest)||latest.length<1)throw new Error('Latest articles feed is empty');
