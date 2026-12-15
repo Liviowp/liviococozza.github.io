@@ -1,18 +1,18 @@
 [
   {
+    "category": "Careers & Education",
+    "title": "The Value of Face-to-Face Communication in the Workplace",
+    "desc": "Why direct conversations, listening and mutual respect still matter when workplace relationships become difficult.",
+    "date": "Latest article",
+    "url": "https://www.liviococozza.com/blog/value-face-to-face-communication-workplace.html",
+    "image": "https://www.liviococozza.com/images/Dialogo%20Tra%20Coach%20e%20Atleta.png"
+  },
+  {
     "category": "Water Polo · Tactics & Coaching Methodology",
     "title": "Water Polo: Understanding the 6-on-5 and 5-on-6",
     "desc": "How to train two attacking triangles in numerical superiority and control passing lanes in numerical inferiority.",
-    "date": "Latest article",
+    "date": "Previous article",
     "url": "https://www.liviococozza.com/blog/water-polo-6-on-5-5-on-6-tactical-principles.html",
     "image": "https://www.liviococozza.com/images/Schema%20tattico%20della%20superiorit%C3%A0%20numerica%20nella%20pallanuoto.png"
-  },
-  {
-    "category": "Water Polo · Coaching & Physical Performance",
-    "title": "Water Polo Is Not Swimming: Why I Question the 400m Test",
-    "desc": "A coaching perspective on why the 400m freestyle does not fully reflect the demands of water polo.",
-    "date": "Previous article",
-    "url": "https://www.liviococozza.com/blog/water-polo-is-not-swimming-400m-test.html",
-    "image": "https://www.liviococozza.com/images/Pallanuoto_%20oltre%20il%20nuoto.png?v=20261209"
   }
 ]
