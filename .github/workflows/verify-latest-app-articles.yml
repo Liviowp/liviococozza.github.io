@@ -45,6 +45,7 @@ jobs:
             'blog/water-polo.html',
             'blog/physical-education.html'
           ]);
+          for (const path of redirectedBlogPaths) urls.delete(base + path);
           const blogFiles = fs.readdirSync('blog', { recursive: true })
             .filter(p => typeof p === 'string' && p.endsWith('.html'))
             .map(p => 'blog/' + p)
