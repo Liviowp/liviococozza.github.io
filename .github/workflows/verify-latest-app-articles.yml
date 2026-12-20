@@ -38,9 +38,18 @@ jobs:
           const xml = fs.readFileSync(file, 'utf8');
           const base = 'https://www.liviococozza.com/';
           const urls = new Set([...xml.matchAll(/<loc>([\s\S]*?)<\/loc>/g)].map(m => m[1].trim()));
+          // These legacy category URLs are permanent redirects to blog.html anchors,
+          // not standalone content pages, so they must never enter the sitemap.
+          const redirectedBlogPaths = new Set([
+            'blog/swimming.html',
+            'blog/water-polo.html',
+            'blog/physical-education.html'
+          ]);
+          for (const path of redirectedBlogPaths) urls.delete(base + path);
           const blogFiles = fs.readdirSync('blog', { recursive: true })
             .filter(p => typeof p === 'string' && p.endsWith('.html'))
-            .map(p => 'blog/' + p);
+            .map(p => 'blog/' + p)
+            .filter(path => !redirectedBlogPaths.has(path));
           for (const path of blogFiles) urls.add(base + path);
 
           const escapeXml = value => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -98,7 +107,7 @@ jobs:
             const url = (block.match(/<loc>([\s\S]*?)<\/loc>/) || [])[1] || '';
             const lastmod = (block.match(/<lastmod>([\s\S]*?)<\/lastmod>/) || [])[1] || '';
             return { url: url.trim(), lastmod: lastmod.trim(), index };
-          }).filter(x => x.url.includes('/blog/'))
+          }).filter(x => x.url.includes('/blog/') && !['/blog/swimming.html','/blog/water-polo.html','/blog/physical-education.html'].includes(new URL(x.url).pathname))
             .sort((a,b) => (Date.parse(b.lastmod)||0)-(Date.parse(a.lastmod)||0) || b.index-a.index);
           if (entries.length < 2) throw new Error('Fewer than two blog pages in sitemap.');
           for (const item of entries.slice(0,2)) {
