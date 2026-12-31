@@ -444,6 +444,79 @@ body:before{animation:colorFlow 1.8s ease-in-out infinite alternate!important}
 .wps-brand-logo{width:42px;height:42px;flex:0 0 42px;object-fit:contain;display:block;border-radius:9px}.wps-brand-logo.youtube-logo{filter:drop-shadow(0 1px 3px rgba(0,0,0,.25))}.wps-brand-logo.facebook-logo{filter:drop-shadow(0 1px 3px rgba(36,197,232,.2))}
 .social-bottom .bottom-action{min-height:58px}
 @media(max-width:360px){.wps-links .wps-social{font-size:12px;padding:10px 6px;gap:7px}}
+
+/* Responsive refinement: phone, tablet and landscape */
+html{min-width:320px;scroll-padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+body{min-height:100svh;background-attachment:scroll!important}
+.app{width:100%;max-width:980px;padding-left:clamp(12px,3vw,28px);padding-right:clamp(12px,3vw,28px);padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+img,svg,video{max-width:100%}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button,.bottom-action,.wps-social{min-height:44px}
+.hero{min-height:clamp(190px,26vw,270px);padding:clamp(20px,4vw,36px);background-position:center;background-size:cover}
+.hero h1{font-size:clamp(26px,4vw,42px);max-width: min(100%,520px)}
+.hero p{font-size:clamp(13px,1.5vw,16px);max-width: min(100%,480px)}
+.topic-icons{grid-template-columns:repeat(3,minmax(0,1fr))}
+.article-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.article-grid .feature{grid-template-columns:minmax(90px,116px) minmax(0,1fr)}
+.article-grid .thumb{width:100%;min-width:0}
+.quickgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.social-bottom .social-nav{max-width:620px}
+@media(min-width:900px){
+ .app{max-width:1040px}
+ .topic-icons{grid-template-columns:repeat(3,minmax(0,1fr));max-width:720px}
+ .article-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ .article-grid .feature{grid-template-columns:130px minmax(0,1fr)}
+ .article-grid .thumb{height:124px;min-height:124px}
+ .wps-panel,.intro-panel{max-width:100%}
+}
+@media(max-width:599px){
+ body{background-attachment:scroll!important}
+ .app{padding-left:12px;padding-right:12px;padding-bottom:calc(108px + env(safe-area-inset-bottom))}
+ .top{padding-top:max(14px,env(safe-area-inset-top));gap:8px}
+ .logo{width:48px;height:56px;flex-basis:48px}
+ .brandtext{font-size:clamp(15px,4.2vw,19px)}
+ .brandtext small{font-size:10px;letter-spacing:.8px}
+ .hero{min-height:190px;padding:20px 16px;border-radius:19px}
+ .hero h1{font-size:clamp(25px,7vw,32px)}
+ .hero .cta{min-height:44px;align-items:center}
+ .topic-icons{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .topic-icons a{min-height:88px;padding:12px 3px;border-radius:14px;gap:7px}
+ .topic-icons span{font-size:clamp(27px,8vw,36px)}
+ .topic-icons b{font-size:clamp(9px,2.8vw,11px);white-space:normal}
+ .article-grid{grid-template-columns:1fr}
+ .article-grid .feature{grid-template-columns:104px minmax(0,1fr);min-height:120px}
+ .article-grid .thumb{width:104px;height:100px;min-height:100px}
+ .quickgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .quick{padding:11px;min-height:96px}
+ .social-bottom .social-nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ .social-bottom .bottom-action{min-height:54px}
+ .social-bottom .bottom-action em{display:none}
+}
+@media(max-width:360px){
+ .app{padding-left:9px;padding-right:9px}
+ .brandtext{font-size:14px}
+ .brandtext small{font-size:9px}
+ .topic-icons{gap:5px}
+ .topic-icons a{min-height:82px}
+ .article-grid .feature{grid-template-columns:92px minmax(0,1fr);gap:8px}
+ .article-grid .thumb{width:92px;height:94px;min-height:94px}
+ .social-bottom{padding-left:7px!important;padding-right:7px!important}
+ .bottom-action small{font-size:8px}
+}
+@media(orientation:landscape) and (max-height:520px){
+ .hero{min-height:150px;padding:16px 20px}
+ .hero h1{font-size:26px}
+ .top{padding-top:10px;padding-bottom:8px}
+ .app{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+}
+@media(hover:none){
+ .topic-icons a:hover,.quick:hover,.contact-link:hover,.social-icon:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ body:before,.global-atmosphere,.hero-atmosphere{display:none!important}
+ .hero,.hero:before,.hero:after,.bubble,.lightbeam,.feature,.quick,.topic-icons a,.topic-icons span,.logo img{animation:none!important;transition:none!important}
+}
+
 </style>
 <script src="../js/analytics-consent.js" defer></script>
 </head>
