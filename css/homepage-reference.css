@@ -2685,3 +2685,42 @@ header.site-nav .aquatic-shortcut:focus-visible {
     font-style:italic!important;
   }
 }
+
+
+/* SITE-WIDE NAVIGATION TAP TARGET FIX — keep header links above visual layers */
+html body header.site-nav {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 2147483000 !important;
+  isolation: isolate !important;
+  pointer-events: auto !important;
+}
+html body header.site-nav .nav-content,
+html body header.site-nav .nav-stack,
+html body header.site-nav nav,
+html body header.site-nav nav ul.nav-links,
+html body header.site-nav nav ul.nav-links li {
+  position: relative !important;
+  z-index: 2147483001 !important;
+  pointer-events: auto !important;
+}
+html body header.site-nav a.brand-name,
+html body header.site-nav a.nav-link,
+html body header.site-nav a.mobile-header-app-link,
+html body header.site-nav a.app-nav-link,
+html body header.site-nav a.aquatic-shortcut {
+  position: relative !important;
+  z-index: 2147483002 !important;
+  pointer-events: auto !important;
+  touch-action: manipulation !important;
+  cursor: pointer !important;
+}
+html body header.site-nav .brand-name::before,
+html body header.site-nav .brand-name::after,
+html body header.site-nav .brand-name-text::before,
+html body header.site-nav .brand-name-text::after,
+html body header.site-nav .brand-waterline,
+html body header.site-nav .brand-waterline *,
+html body #bubblesCanvas {
+  pointer-events: none !important;
+}
