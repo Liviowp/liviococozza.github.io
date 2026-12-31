@@ -517,6 +517,51 @@ button,.bottom-action,.wps-social{min-height:44px}
  .hero,.hero:before,.hero:after,.bubble,.lightbeam,.feature,.quick,.topic-icons a,.topic-icons span,.logo img{animation:none!important;transition:none!important}
 }
 
+
+/* Compact social dock: balanced on mobile, without oversized half-width tiles */
+.social-bottom{
+  padding:7px 12px calc(7px + env(safe-area-inset-bottom))!important;
+  background:rgba(3,15,31,.88)!important;
+  border-top:1px solid rgba(36,197,232,.16)!important;
+  box-shadow:0 -5px 18px rgba(0,0,0,.2)!important;
+}
+.social-bottom .social-nav{
+  width:max-content!important;
+  max-width:100%!important;
+  margin:0 auto!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:12px!important;
+}
+.social-bottom .bottom-action{
+  width:76px!important;
+  min-width:76px!important;
+  min-height:46px!important;
+  height:46px!important;
+  padding:5px 8px!important;
+  gap:2px!important;
+  border-radius:13px!important;
+  background:rgba(13,42,70,.82)!important;
+  border:1px solid rgba(36,197,232,.24)!important;
+  box-shadow:none!important;
+}
+.social-bottom .bottom-action .brandicon{height:20px!important;font-size:17px!important}
+.social-bottom .bottom-action svg{width:19px!important;height:19px!important}
+.social-bottom .bottom-action small{font-size:9px!important;letter-spacing:.1px}
+.social-bottom .bottom-action.contact{
+  background:rgba(36,197,232,.13)!important;
+  color:#8cecff!important;
+  border-color:rgba(36,197,232,.48)!important;
+}
+.social-bottom .bottom-action.contact small{color:#dffaff!important}
+.social-bottom .bottom-action:active{transform:scale(.96)!important;background:rgba(36,197,232,.2)!important}
+.app{padding-bottom:calc(94px + env(safe-area-inset-bottom))!important}
+@media(max-width:360px){
+ .social-bottom .bottom-action{width:70px!important;min-width:70px!important}
+ .social-bottom .social-nav{gap:10px!important}
+}
+
 </style>
 <script src="../js/analytics-consent.js" defer></script>
 </head>
