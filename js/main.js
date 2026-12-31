@@ -60,19 +60,3 @@
         closeMediaModal();
       }
     }
-
-
-/* SITE NAVIGATION FALLBACK
-   Explicitly route taps on the shared header links. This protects mobile
-   navigation from other page scripts while preserving normal anchor URLs. */
-document.addEventListener('click', function (event) {
-  const link = event.target && event.target.closest
-    ? event.target.closest('header.site-nav a[href]')
-    : null;
-  if (!link || link.target === '_blank' || event.defaultPrevented) return;
-  const destination = link.href;
-  if (!destination) return;
-  event.preventDefault();
-  event.stopImmediatePropagation();
-  window.location.assign(destination);
-}, true);
