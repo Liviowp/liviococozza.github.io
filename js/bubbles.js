@@ -7,10 +7,16 @@
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const speedScale = reduced ? 0.45 : 1;
-  let width = 0, height = 0, running = false;
+  const isSmallScreen = window.matchMedia('(max-width: 700px)').matches;
+  const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.25);
+  const bubbleCount = isSmallScreen ? 14 : 26;
+  let width = 0, height = 0, running = false, lastFrame = 0;
   const resize = () => {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.round(width * pixelRatio);
+    canvas.height = Math.round(height * pixelRatio);
+    ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
   };
   resize();
   window.addEventListener('resize', resize, { passive: true });
@@ -36,14 +42,16 @@
       ctx.beginPath();
       ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
       ctx.fillStyle = `rgba(56,189,248,${this.alpha})`;
-      ctx.shadowBlur = 7;
+      ctx.shadowBlur = 3;
       ctx.shadowColor = 'rgba(56,189,248,0.35)';
       ctx.fill();
     }
   }
-  const bubbles = Array.from({ length: 38 }, () => new Bubble());
-  function frame() {
+  const bubbles = Array.from({ length: bubbleCount }, () => new Bubble());
+  function frame(timestamp) {
     if (document.hidden) { running = false; return; }
+    if (timestamp - lastFrame < 33) { requestAnimationFrame(frame); return; }
+    lastFrame = timestamp;
     ctx.clearRect(0, 0, width, height);
     bubbles.forEach(b => { b.update(); b.draw(); });
     requestAnimationFrame(frame);
