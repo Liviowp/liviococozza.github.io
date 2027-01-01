@@ -1,0 +1,69 @@
+name: Validate GitHub Pages migration readiness
+
+on:
+  push:
+    branches:
+      - github-pages-migration-check
+    paths:
+      - 'blog/**/*.html'
+      - 'blog.html'
+      - 'latest-posts.json'
+      - 'sitemap.xml'
+      - 'app-preview/**'
+      - 'index.html'
+      - '.github/workflows/validate-github-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-static-site:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out website
+        uses: actions/checkout@v4
+
+      - name: Validate required files and blog category anchors
+        run: |
+          set -eu
+          test -f index.html
+          test -f blog.html
+          test -f sitemap.xml
+          test -f latest-posts.json
+          test -f app-preview/index.html
+          test -f app-preview/manifest.json
+          test -f app-preview/sw.js
+          grep -q 'id="swimming"' blog.html
+          grep -q 'id="water-polo"' blog.html
+          grep -q 'id="physical-education"' blog.html
+          test -f blog/swimming.html
+          test -f blog/water-polo.html
+          test -f blog/physical-education.html
+          grep -q 'blog.html#swimming' blog/swimming.html
+          grep -q 'blog.html#water-polo' blog/water-polo.html
+          grep -q 'blog.html#physical-education' blog/physical-education.html
+          echo "PASS: core site, app, blog anchors and category redirects exist."
+
+      - name: Validate JSON and sitemap XML
+        run: |
+          node -e "JSON.parse(require('fs').readFileSync('latest-posts.json','utf8')); console.log('PASS: latest-posts.json is valid JSON.')"
+          ruby -r rexml/document -e '
+            doc = REXML::Document.new(File.read("sitemap.xml"))
+            abort "Invalid sitemap root" unless doc.root&.name == "urlset"
+            urls = REXML::XPath.match(doc, "//*[local-name()=\"url\"]")
+            abort "Unexpected empty sitemap" if urls.empty?
+            urls.each do |entry|
+              loc = REXML::XPath.first(entry, "*[local-name()=\"loc\"]")
+              abort "URL entry without loc" unless loc && !loc.text.to_s.strip.empty?
+            end
+            puts "PASS: sitemap XML with #{urls.length} URL entries."
+          '
+
+      - name: Check app and site do not reference Netlify-specific runtime
+        run: |
+          if grep -RniE 'netlify\.app|netlify\.com/functions|netlify-identity|netlify.toml' index.html blog.html app-preview; then
+            echo "Review: Netlify-specific reference found in site/app files."
+            exit 1
+          fi
+          echo "PASS: no obvious Netlify-specific runtime references in homepage, blog index or app."
