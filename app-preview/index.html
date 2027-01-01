@@ -573,9 +573,26 @@ button,.bottom-action,.wps-social{min-height:44px}
 
 </style>
 <script src="../js/analytics-consent.js" defer></script>
+<style id="app-mobile-tablet-bubble-update">
+/* Faster, richer bubble movement across phone and tablet layouts */
+.global-atmosphere .bubble{animation-duration:calc(var(--speed,1)*.72s)!important}
+.gb1{--speed:10}.gb2{--speed:6}.gb3{--speed:12}.gb4{--speed:7}
+.gb5{--speed:5}.gb6{--speed:9}.gb7{--speed:6}.gb8{--speed:11}
+.gb9{left:10%;bottom:-7vh;width:28px;height:28px;--speed:6;animation-delay:-2s}
+.gb10{left:46%;bottom:-9vh;width:54px;height:54px;--speed:8;animation-delay:-5s}
+.gb11{right:39%;bottom:-6vh;width:20px;height:20px;--speed:5;animation-delay:-1s}
+.gb12{right:3%;bottom:-11vh;width:44px;height:44px;--speed:9;animation-delay:-4s}
+@media(max-width:600px){
+ .global-atmosphere .bubble{animation-duration:calc(var(--speed,1)*.82s)!important}
+ .gb1,.gb3,.gb6,.gb8{width:clamp(34px,10vw,62px);height:clamp(34px,10vw,62px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .global-atmosphere .bubble{animation:none!important;display:none!important}
+}
+</style>
 </head>
 <body>
-<div class="global-atmosphere" aria-hidden="true"><span class="bubble gb1"></span><span class="bubble gb2"></span><span class="bubble gb3"></span><span class="bubble gb4"></span><span class="bubble gb5"></span><span class="bubble gb6"></span><span class="bubble gb7"></span><span class="bubble gb8"></span><span class="lightbeam gbeam1"></span><span class="lightbeam gbeam2"></span></div><div class="app">
+<div class="global-atmosphere" aria-hidden="true"><span class="bubble gb1"></span><span class="bubble gb2"></span><span class="bubble gb3"></span><span class="bubble gb4"></span><span class="bubble gb5"></span><span class="bubble gb6"></span><span class="bubble gb7"></span><span class="bubble gb8"></span><span class="bubble gb9"></span><span class="bubble gb10"></span><span class="bubble gb11"></span><span class="bubble gb12"></span><span class="lightbeam gbeam1"></span><span class="lightbeam gbeam2"></span></div><div class="app">
 <header class="top"><div class="brand"><div class="logo"><img src="../images/livio-cocozza-logo-trasparente.webp" alt="Livio Cocozza logo"></div><div class="brandtext">LIVIO COCOZZA<small>COACHING • TEACHING</small></div></div><button class="iconbtn" id="notifyBtn" aria-label="Notifications">🔔</button></header>
 <section class="hero"><div class="eyebrow">LIVIO COCOZZA • DIGITAL HUB</div><h1>Coaching &amp; Teaching</h1><p>A space for coaches, teachers, athletes and sports enthusiasts to learn, explore ideas and develop through sport.</p><a class="cta" href="#install">Install the app</a><a class="hero-read-link" href="#latest-articles">Explore latest articles ↓</a></section>
 <section class="intro-panel"><span class="tag">THE BLOG IS AT THE HEART</span><h2>Learn. Share. Develop.</h2><p>Read articles, professional insights and practical experiences across swimming, water polo and physical education. Explore new ideas, deepen your knowledge and connect coaching with teaching.</p></section>
