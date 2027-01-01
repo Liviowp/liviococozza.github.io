@@ -6,10 +6,10 @@
   if (!ctx) return;
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const speedScale = reduced ? 0.45 : 1;
+  const speedScale = reduced ? 0.45 : 1.65;
   const isSmallScreen = window.matchMedia('(max-width: 700px)').matches;
   const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.25);
-  const bubbleCount = isSmallScreen ? 14 : 26;
+  const bubbleCount = isSmallScreen ? 20 : 38;
   let width = 0, height = 0, running = false, lastFrame = 0;
   const resize = () => {
     width = window.innerWidth;
@@ -26,7 +26,7 @@
       this.x = Math.random() * width;
       this.y = initial ? Math.random() * height : height + Math.random() * 80;
       this.r = Math.random() * 5 + 1.8;
-      this.speed = (Math.random() * 0.9 + 0.35) * speedScale;
+      this.speed = (Math.random() * 1.0 + 0.65) * speedScale;
       this.alpha = Math.random() * 0.38 + 0.14;
       this.phase = Math.random() * Math.PI * 2;
       this.swing = Math.random() * 0.012 * speedScale;
@@ -35,7 +35,7 @@
     update() {
       this.y -= this.speed;
       this.phase += this.swing;
-      this.x += Math.sin(this.phase) * 0.35 * speedScale;
+      this.x += Math.sin(this.phase) * 0.42 * speedScale;
       if (this.y < -12) this.reset();
     }
     draw() {
@@ -50,7 +50,7 @@
   const bubbles = Array.from({ length: bubbleCount }, () => new Bubble());
   function frame(timestamp) {
     if (document.hidden) { running = false; return; }
-    if (timestamp - lastFrame < 33) { requestAnimationFrame(frame); return; }
+    if (timestamp - lastFrame < 16) { requestAnimationFrame(frame); return; }
     lastFrame = timestamp;
     ctx.clearRect(0, 0, width, height);
     bubbles.forEach(b => { b.update(); b.draw(); });
