@@ -590,6 +590,80 @@ button,.bottom-action,.wps-social{min-height:44px}
  .global-atmosphere .bubble{animation:none!important;display:none!important}
 }
 </style>
+
+<style id="compact-unified-bottom-dock">
+/* Unified Contact + LinkedIn dock: compact, centred and visually continuous */
+.social-bottom{
+  padding:0 16px calc(7px + env(safe-area-inset-bottom))!important;
+  background:linear-gradient(180deg,rgba(3,15,31,.02),rgba(3,15,31,.94) 24%)!important;
+  border-top:0!important;
+  box-shadow:none!important;
+}
+.social-bottom .social-nav{
+  width:min(100%,520px)!important;
+  max-width:520px!important;
+  height:54px!important;
+  margin:0 auto!important;
+  display:flex!important;
+  align-items:stretch!important;
+  justify-content:stretch!important;
+  gap:0!important;
+  overflow:hidden!important;
+  border:1px solid rgba(36,197,232,.78)!important;
+  border-radius:22px!important;
+  background:linear-gradient(110deg,rgba(5,43,69,.97),rgba(5,29,55,.98) 52%,rgba(5,43,69,.97))!important;
+  box-shadow:0 0 0 1px rgba(36,197,232,.10),0 0 22px rgba(0,190,230,.16),inset 0 1px 0 rgba(150,245,255,.16)!important;
+  position:relative!important;
+}
+.social-bottom .social-nav:before{
+  content:""!important;
+  position:absolute!important;
+  left:8%!important;right:8%!important;top:-8px!important;
+  height:12px!important;border-radius:50%!important;
+  background:#27e6f4!important;filter:blur(11px)!important;
+  opacity:.34!important;pointer-events:none!important;
+}
+.social-bottom .bottom-action{
+  box-sizing:border-box!important;
+  width:50%!important;min-width:0!important;max-width:none!important;
+  height:52px!important;min-height:52px!important;
+  padding:0 10px!important;margin:0!important;
+  display:flex!important;flex-direction:row!important;
+  align-items:center!important;justify-content:center!important;
+  gap:10px!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+  color:#e8f7ff!important;text-decoration:none!important;
+}
+.social-bottom .bottom-action.linkedin{
+  border-left:1px solid rgba(70,206,235,.42)!important;
+}
+.social-bottom .bottom-action .brandicon{
+  width:24px!important;height:24px!important;flex:0 0 24px!important;
+  display:grid!important;place-items:center!important;
+  font-size:22px!important;line-height:1!important;color:#6ce8ff!important;
+}
+.social-bottom .bottom-action svg{width:24px!important;height:24px!important}
+.social-bottom .bottom-action small{
+  display:block!important;font-size:13px!important;line-height:1!important;
+  font-weight:800!important;letter-spacing:.1px!important;color:#e8f7ff!important;
+}
+.social-bottom .bottom-action em{display:none!important}
+.social-bottom .bottom-action.contact,
+.social-bottom .bottom-action.contact small{color:#e8f7ff!important}
+.social-bottom .bottom-action:active{transform:scale(.97)!important;background:rgba(36,197,232,.12)!important}
+.app{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
+@media(max-width:360px){
+  .social-bottom{padding-left:12px!important;padding-right:12px!important}
+  .social-bottom .social-nav{height:50px!important}
+  .social-bottom .bottom-action{height:48px!important;min-height:48px!important;gap:7px!important}
+  .social-bottom .bottom-action small{font-size:12px!important}
+}
+@media(min-width:700px){
+  .social-bottom{padding-left:22px!important;padding-right:22px!important}
+  .social-bottom .social-nav{width:min(100%,560px)!important}
+}
+</style>
+
 </head>
 <body>
 <div class="global-atmosphere" aria-hidden="true"><span class="bubble gb1"></span><span class="bubble gb2"></span><span class="bubble gb3"></span><span class="bubble gb4"></span><span class="bubble gb5"></span><span class="bubble gb6"></span><span class="bubble gb7"></span><span class="bubble gb8"></span><span class="bubble gb9"></span><span class="bubble gb10"></span><span class="bubble gb11"></span><span class="bubble gb12"></span><span class="lightbeam gbeam1"></span><span class="lightbeam gbeam2"></span></div><div class="app">
