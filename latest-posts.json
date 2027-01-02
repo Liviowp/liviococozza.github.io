@@ -1,9 +1,17 @@
 [
   {
+    "category": "Swimming · Technique & Biomechanics",
+    "title": "Backstroke – Finding Balance and Direction",
+    "desc": "How arm action, body rotation and a coordinated kick help backstroke swimmers maintain balance and direction.",
+    "date": "Latest article",
+    "url": "https://www.liviococozza.com/blog/backstroke-finding-balance-and-direction.html",
+    "image": "https://www.liviococozza.com/images/file_0000000025049210a898fbe46ab8085f.png"
+  },
+  {
     "category": "People, Sport & Life · Coaching Values",
     "title": "Discipline in Sport: What Does It Really Mean?",
     "desc": "Punctuality, respect, responsibility and the daily habits that help athletes grow.",
-    "date": "Latest article",
+    "date": "Previous article",
     "url": "https://www.liviococozza.com/blog/discipline-in-sport-what-does-it-really-mean.html",
     "image": "https://www.liviococozza.com/images/file_00000000f10091f4b3e050b2cf7bbd60.png"
   },
@@ -11,7 +19,7 @@
     "category": "Sport & Life",
     "title": "Action and Reaction: Every Choice Has a Consequence",
     "desc": "How our actions shape outcomes in sport, education, work and everyday life.",
-    "date": "Previous article",
+    "date": "Earlier article",
     "url": "https://www.liviococozza.com/blog/action-and-reaction-every-choice-has-a-consequence.html",
     "image": "https://www.liviococozza.com/images/Azione%20e%20reazione_%20sport%20e%20vita%20quotidiana.png"
   }
